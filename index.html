@@ -225,8 +225,8 @@ body.dark .gcard.on{background:var(--y);border-color:var(--y)}body.dark .gcard.o
 .ver{font-size:9.5px;font-weight:800;color:var(--tx3);background:var(--card2);border-radius:5px;padding:1px 5px;vertical-align:middle;letter-spacing:0}
 body .wrap{max-width:1880px}
 #ovEvo .mhead p,#ovGraf .mhead p,#ovRes .mhead p,#ovParc .mhead p{text-transform:none}
-.toprow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-bottom:12px;align-items:stretch}
-.compc{padding:10px 16px}.compc .legend{flex:0 1 460px;max-width:460px}.compc h3{margin-bottom:4px}.compc .donut-wrap{grid-template-columns:120px minmax(0,1fr)}
+.toprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:12px;align-items:stretch}
+.compc{padding:10px 16px;order:1}.toprow .pcards{order:2}.compc .legend{flex:0 1 460px;max-width:460px}.compc h3{margin-bottom:4px}.compc .donut-wrap{grid-template-columns:120px minmax(0,1fr)}
 .ctiles.side{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:0}.ctiles.side .ctile{cursor:pointer}
 .catbars.big{max-height:68vh}
 #ovCat .mhead p{text-transform:none}
@@ -464,6 +464,20 @@ body.dark .estb.on{color:#c4b5fd}
 .ist.dup{background:var(--card2);color:var(--tx2);border:1px solid var(--line)}
 .ist.est{background:#7c3aed14;color:#6d28d9}
 .ist.cr{background:rgba(220,38,38,.08);color:var(--red)}
+.krow{display:grid;grid-template-columns:28px minmax(0,1fr) 60px minmax(0,170px) 96px 100px;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;font-size:12.5px;cursor:pointer}
+.krow.head{font-size:10.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px;cursor:default}
+.krow:not(.head):nth-child(odd){background:var(--card2)}
+.krow.off{opacity:.45}.krow.off .d{text-decoration:line-through}
+.krow .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.krow .kc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;color:var(--tx2);text-transform:uppercase;font-weight:700}
+.ktools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px}
+.kchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 9px;font:inherit;font-size:11.5px;font-weight:700;color:var(--tx2);cursor:pointer}
+.kchip small{font-size:10px;background:var(--card2);border-radius:6px;padding:0 5px;color:var(--tx3)}
+.kchip:hover{border-color:var(--yd)}.kchip.all{background:#111;border-color:#111;color:var(--y)}.kchip.part{background:var(--ytint);border-color:var(--yd);color:var(--y3)}
+.kchip.all small{background:#333;color:#ddd}
+.ktyp{font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;text-align:center;white-space:nowrap}
+.ktyp.est{background:#7c3aed14;color:#6d28d9}.ktyp.parc{background:var(--ytint);color:var(--y3)}.ktyp.rec{background:rgba(8,145,178,.1);color:var(--cyan)}.ktyp.vis{background:var(--card2);color:var(--tx2)}
+@media(max-width:700px){.krow{grid-template-columns:24px minmax(0,1fr) 84px}.krow .kp,.krow .kc,.krow .ktyp{display:none}}
 @media(max-width:700px){#ovImp .form{grid-template-columns:1fr 1fr!important}.sres-h{flex-wrap:wrap}.irow{grid-template-columns:24px minmax(0,1fr) 80px}.irow>span:nth-child(2),.irow>span:nth-child(4),.irow>span:nth-child(6){display:none}}
 .pcin{flex:none;width:58px;border:1px dashed transparent;background:transparent;color:var(--y3);font:inherit;font-size:11.5px;font-weight:800;text-align:center;padding:3px 4px;border-radius:7px;outline:none}
 .pcin::placeholder{color:var(--tx3);font-weight:500;opacity:0}
@@ -645,7 +659,7 @@ body.locked .more{display:none}
   <div class="top">
     <div class="brand">
       <div class="logo">R$</div>
-      <div class="bt"><h1>Controle Financeiro <small class="ver" title="Versão do app">v40</small></h1><p id="srcInfo">Previsto × Realizado</p></div>
+      <div class="bt"><h1>Controle Financeiro <small class="ver" title="Versão do app">v42</small></h1><p id="srcInfo">Previsto × Realizado</p></div>
     </div>
   <div class="monthbar" id="mbar">
     <button class="navbtn" id="prev">‹</button>
@@ -749,7 +763,7 @@ body.locked .more{display:none}
     </div>
   </div>
 </div>
-<div class="ov" id="ovImp">
+<div class="ov" id="ovImp" style="z-index:32">
   <div class="modal" style="width:min(1000px,100%)">
     <div class="mhead"><div class="cardico"></div><div><h2>Importar fatura do banco</h2><p>CSV · OFX · Excel exportado pelo banco</p></div><button class="close" data-close="ovImp">✕</button></div>
     <div class="mbody">
@@ -773,6 +787,25 @@ body.locked .more{display:none}
       <div class="tlist" id="iList" style="max-height:44vh"><div class="empty">Escolha o arquivo exportado pelo banco (CSV, OFX ou Excel).</div></div>
       <div class="mfoot"><span class="note" id="iNote"></span><button class="btn primary" id="iGo" disabled>⤓ Importar selecionados</button></div>
       <datalist id="dlCards2"></datalist><datalist id="dlWho2"></datalist>
+    </div>
+  </div>
+</div>
+<div class="ov" id="ovKeep" style="z-index:45">
+  <div class="modal" style="width:min(940px,100%)">
+    <div class="mhead"><div class="cardico"></div><div><h2>Manter itens que já estavam na fatura?</h2><p id="kSub" style="text-transform:none"></p></div><button class="close" data-close="ovKeep">✕</button></div>
+    <div class="mbody">
+      <p class="hint" id="kInfo" style="margin:0 0 10px;font-size:12.5px;color:var(--tx2)"></p>
+      <div class="ktools">
+        <button class="btn" id="kAll">☑ Marcar todos</button><button class="btn" id="kNone">☐ Desmarcar todos</button><button class="btn" id="kInv">⇄ Inverter</button>
+        <input class="search" id="kQ" placeholder="Buscar…" style="flex:1;min-width:160px;margin:0">
+        <button class="btn" id="kVisOn" title="Marca só os itens que aparecem com a busca">☑ Visíveis</button><button class="btn" id="kVisOff" title="Desmarca só os itens que aparecem com a busca">☐ Visíveis</button>
+      </div>
+      <div class="ktools"><span class="fc-l">Por tipo</span><span id="kTypes" style="display:contents"></span></div>
+      <div class="ktools"><span class="fc-l">Por categoria</span><span id="kCats" style="display:contents"></span></div>
+      <div class="krow head"><span></span><span>Descrição</span><span style="text-align:center">Parcela</span><span>Categoria</span><span style="text-align:center">Tipo</span><span style="text-align:right">Valor</span></div>
+      <div class="tlist" id="kList" style="max-height:42vh"></div>
+      <div class="mfoot"><span class="note" id="kNote"></span><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="kBack">‹ Voltar</button><button class="btn primary" id="kGo">✓ Importar</button></span></div>
+      <p class="hint" style="margin-top:8px">Clique no chip de um tipo ou categoria para marcar/desmarcar todos os itens dele. Uma cópia da fatura é salva em ☰ Dados › Versões anteriores antes de importar.</p>
     </div>
   </div>
 </div>
@@ -2879,13 +2912,59 @@ $('iFile').onchange=async e=>{
 };
 ['iCD','iCT','iCV','iInv','iMonth'].forEach(id=>$(id).addEventListener('change',()=>{ if(IMP.kind) impAnalyze(); }));
 $('iCard').addEventListener('change',()=>{ if(IMP.kind) impAnalyze(); }); $('iCard').addEventListener('input',()=>{ $('iGo').disabled=!IMP.items?.some(x=>x.sel)||!$('iCard').value.trim(); });
+/* itens da fatura que NÃO vieram no arquivo do banco: o usuário escolhe quais manter */
+let KEEP={m:null,card:'',items:[],q:''};
+const kTipo=t=>t.est?'est':t.rec?'rec':splitP(t.d).p?'parc':'vis';
+const KTN={est:'Previsões',parc:'Parceladas',rec:'Recorrentes',vis:'À vista'};
 $('iGo').onclick=()=>{
+  const m=DATA.find(d=>d.key===$('iMonth').value); if(!m) return; if(m.closed) return toast('🔒 Esse mês está fechado — reabra para importar');
+  const cardIn=$('iCard').value.trim().toUpperCase(); const card=allCards().find(c=>norm(c)===norm(cardIn))||cardIn; const cn=norm(card);
+  const exist=m.tx.filter(t=>norm(t.card)===cn);
+  const sel=IMP.items.filter(x=>x.sel);
+  const matched=new Set(sel.filter(x=>x.st==='dup').map(x=>x.match));
+  const tks=new Set(sel.filter(x=>x.st!=='dup').map(x=>firstTok(x.d)));
+  const cand=exist.map((t,i)=>({i,t})).filter(o=>!matched.has(o.i) && !(o.t.est && tks.has(firstTok(o.t.d))));
+  if(!cand.length) return impCommit(new Set());
+  KEEP={m,card,q:'',items:cand.map(o=>({i:o.i,d:splitP(o.t.d).d,p:splitP(o.t.d).p,v:n0(o.t.v),cat:String(o.t.cat||'').trim().toUpperCase(),tp:kTipo(o.t),ok:!!o.t.ok,keep:true}))};
+  $('kSub').textContent=`${card} · fatura de ${MES[m.m]}/${m.y}`;
+  $('kInfo').innerHTML=`O arquivo do banco tem <b>${sel.filter(x=>x.st!=='dup').length} lançamento(s) novo(s)</b> e <b>${matched.size}</b> que já estavam na fatura. Os <b>${cand.length}</b> itens abaixo estavam na fatura mas <b>não aparecem no arquivo</b>. Deixe marcados os que deseja <b>manter</b>; os desmarcados serão <b>removidos</b> desta fatura.`;
+  $('kQ').value=''; renderKeep(); openOv('ovKeep');
+};
+function kVisible(){ const q=norm(KEEP.q); return KEEP.items.filter(x=>!q||norm(x.d+' '+x.cat+' '+x.p+' '+KTN[x.tp]).includes(q)); }
+function kChip(label,L,attr,ic){ const on=L.filter(x=>x.keep).length; const cls=on===L.length?'all':on?'part':'';
+  return `<button class="kchip ${cls}" ${attr} title="${on===L.length?'Desmarcar':'Marcar'} todos">${ic?ic+' ':''}${esc(label)} <small>${on}/${L.length}</small></button>`; }
+function renderKeep(){
+  const L=KEEP.items, V=kVisible();
+  $('kTypes').innerHTML=Object.keys(KTN).filter(k=>L.some(x=>x.tp===k)).map(k=>kChip(KTN[k],L.filter(x=>x.tp===k),`data-kt="${k}"`)).join('')
+    + (L.some(x=>x.ok)?kChip('Conferidos',L.filter(x=>x.ok),'data-kok="1"','✓'):'');
+  const cats=[...new Set(L.map(x=>x.cat))].sort((a,b)=>(a?0:1)-(b?0:1)||a.localeCompare(b));
+  $('kCats').innerHTML=cats.map(c=>kChip(c||'Sem categoria',L.filter(x=>x.cat===c),`data-kc="${esc(c)}"`,c?(catOf(c)?.ic||'🏷️'):'')).join('');
+  $('kList').innerHTML=V.length?V.map(x=>`<div class="krow ${x.keep?'':'off'}" data-k="${L.indexOf(x)}"><input type="checkbox" ${x.keep?'checked':''}><span class="d" title="${esc(x.d)}">${esc(x.d)}</span><span class="kp" style="text-align:center;color:var(--y3);font-weight:700">${x.p||'—'}</span>
+    <span class="kc">${x.cat?(catOf(x.cat)?.ic||'🏷️')+' '+esc(x.cat):'<span style="color:var(--tx3);text-transform:none;font-weight:500">sem categoria</span>'}</span><span class="ktyp ${x.tp}">${KTN[x.tp].replace(/s$/,'').replace('Previsõe','Previsão')}</span><b class="num" style="text-align:right">${fmt(x.v)}</b></div>`).join('')
+    :'<div class="empty">Nenhum item com essa busca.</div>';
+  const k=L.filter(x=>x.keep), r=L.filter(x=>!x.keep);
+  $('kNote').innerHTML=`Manter <b>${k.length}</b> (${fmt(k.reduce((s,x)=>s+x.v,0))}) · Remover <b style="color:${r.length?'var(--red)':'inherit'}">${r.length}</b> (${fmt(r.reduce((s,x)=>s+x.v,0))})`;
+  $('kGo').textContent=r.length?`✓ Importar e remover ${r.length} item(ns)`:'✓ Importar mantendo todos';
+}
+const kSet=(L,v)=>{ L.forEach(x=>x.keep=v); renderKeep(); };
+const kToggle=L=>kSet(L,!L.every(x=>x.keep));
+$('kAll').onclick=()=>kSet(KEEP.items,true); $('kNone').onclick=()=>kSet(KEEP.items,false);
+$('kInv').onclick=()=>{ KEEP.items.forEach(x=>x.keep=!x.keep); renderKeep(); };
+$('kVisOn').onclick=()=>kSet(kVisible(),true); $('kVisOff').onclick=()=>kSet(kVisible(),false);
+$('kQ').oninput=e=>{ KEEP.q=e.target.value; renderKeep(); };
+$('kTypes').onclick=e=>{ const b=e.target.closest('.kchip'); if(!b) return; kToggle(KEEP.items.filter(x=>b.dataset.kok?x.ok:x.tp===b.dataset.kt)); };
+$('kCats').onclick=e=>{ const b=e.target.closest('.kchip'); if(!b) return; kToggle(KEEP.items.filter(x=>x.cat===b.dataset.kc)); };
+$('kList').onclick=e=>{ const r=e.target.closest('.krow[data-k]'); if(!r) return; const x=KEEP.items[+r.dataset.k]; x.keep=!x.keep; renderKeep(); };
+$('kBack').onclick=()=>closeOv('ovKeep');
+$('kGo').onclick=()=>{ closeOv('ovKeep'); impCommit(new Set(KEEP.items.filter(x=>!x.keep).map(x=>x.i))); };
+function impCommit(removeIdx){
   const m=DATA.find(d=>d.key===$('iMonth').value); if(!m) return; if(m.closed) return toast('🔒 Esse mês está fechado — reabra para importar');
   const cardIn=$('iCard').value.trim().toUpperCase(); const card=allCards().find(c=>norm(c)===norm(cardIn))||cardIn; const cn=norm(card);
   const who=$('iWho').value.trim().toUpperCase(); const okDup=$('iOkDup').checked, okNew=$('iOkNew').checked;
   takeSnap('antes de importar fatura '+card+' '+m.key);
   const list=m.tx.filter(t=>norm(t.card)===cn).map(t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec}));
   const exist=list.slice(); const before=list.reduce((s,t)=>s+n0(t.v),0);
+  const rem=[...removeIdx].map(i=>list[i]).filter(Boolean);
   let nNew=0,nDup=0; const settled=[];
   for(const x of IMP.items.filter(x=>x.sel)){
     if(x.st==='dup'){ if(okDup) exist[x.match].ok=true; nDup++; continue; }
@@ -2893,10 +2972,11 @@ $('iGo').onclick=()=>{
     const st=settleEst(list,tx); if(st) settled.push(st.d);
     list.push(tx); nNew++;
   }
+  if(rem.length) for(let i=list.length-1;i>=0;i--) if(rem.includes(list[i])) list.splice(i,1);
   TXED[m.key+'|'+cn]=list; saveTx();
   bumpCard(m,card,r2(list.reduce((s,t)=>s+n0(t.v),0)-before));
   closeOv('ovImp'); refreshAll(); if(FCARD && norm(FCARD)===cn) openFatura(FCARD);
-  toast(`✓ ${nNew} lançamento(s) importado(s) · ${nDup} já existiam${settled.length?` · previsões baixadas: ${[...new Set(settled)].join(', ')}`:''}`);
+  toast(`✓ ${nNew} lançamento(s) importado(s) · ${nDup} já existiam${rem.length?` · ${rem.length} item(ns) removido(s)`:''}${settled.length?` · previsões baixadas: ${[...new Set(settled)].join(', ')}`:''}`);
 };
 $('dImp').onclick=()=>{ closeOv('ovData'); openImport('',DATA[cur]?.key); };
 $('fImp').onclick=()=>openImport(FCARD,DATA[cur].key);
