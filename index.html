@@ -454,6 +454,12 @@ body.dark .estb.on{color:#c4b5fd}
 .vrow:hover{background:var(--card2)}
 .iopts{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--tx2);margin:2px 0 10px}
 .iopts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.imode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.imode label{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:9px 11px;cursor:pointer;font-size:12px;color:var(--tx2)}
+.imode label b{display:block;color:var(--tx);font-size:12.5px}
+.imode label:has(input:checked){border-color:var(--yd);background:var(--ytint)}
+.imode label.sub:has(input:checked){border-color:var(--red);background:rgba(220,38,38,.06)}
+@media(max-width:700px){.imode{grid-template-columns:1fr}}
 .irow{display:grid;grid-template-columns:28px 78px minmax(0,1fr) 64px 100px 170px;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;font-size:12.5px}
 .irow.head{font-size:10.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
 .irow:not(.head):nth-child(odd){background:var(--card2)}
@@ -777,6 +783,10 @@ body.locked .more{display:none}
         <label>Coluna da data<select id="iCD"></select></label>
         <label>Coluna da descrição<select id="iCT"></select></label>
         <label>Coluna do valor<select id="iCV"></select></label>
+      </div>
+      <div class="imode">
+        <label><input type="radio" name="iMode" value="mesclar" checked><span><b>Mesclar com a fatura atual</b>acrescenta os novos, reconhece os já lançados e deixa você escolher quais itens antigos manter</span></label>
+        <label class="sub"><input type="radio" name="iMode" value="substituir"><span><b>Importar e substituir a fatura atual</b>a fatura fica igual ao arquivo do banco; nas faturas seguintes ficam só as previsões + as próximas parcelas e recorrentes desta</span></label>
       </div>
       <div class="iopts">
         <label><input type="checkbox" id="iInv"> Inverter sinal dos valores</label>
@@ -1496,9 +1506,10 @@ async function fixDupsAll(){
   saveTx(); refreshAll(); toast(`✓ ${tot} duplicado(s) removido(s) de ${plan.length} fatura(s)`);
 }
 // altera as faturas seguintes do mesmo cartão: fn(listaDoMes, k) muta a lista
-function forwardTx(card,fn){
-  const cn=norm(card); let n=0; if(!cn) return 0;
-  for(let k=1;cur+k<DATA.length;k++){ const d=DATA[cur+k]; if(d.closed) continue;
+function forwardTx(card,fn){ return forwardFrom(cur,card,fn); }
+function forwardFrom(from,card,fn){
+  const cn=norm(card); let n=0; if(!cn||from<0) return 0;
+  for(let k=1;from+k<DATA.length;k++){ const d=DATA[from+k]; if(d.closed) continue;
     const list=d.tx.filter(x=>norm(x.card)===cn).map(x=>({d:x.d,v:x.v,who:x.who,cat:x.cat||'',rep:x.rep||'',card:x.card,ok:!!x.ok,est:!!x.est,rec:!!x.rec}));
     const before=JSON.stringify(list), tb=list.reduce((s,x)=>s+n0(x.v),0);
     fn(list,k,d);
@@ -2884,6 +2895,7 @@ function openImport(card,mkey){
   $('iMonth').innerHTML=DATA.map(d=>`<option value="${d.key}">${MES[d.m]}/${d.y}${d.closed?' 🔒':''}</option>`).join('');
   $('iMonth').value=mkey||DATA[cur].key; $('iCard').value=card||''; if(!$('iWho').value) $('iWho').value='ZE';
   $('iFile').value=''; IMP={rows:[],items:[]}; $('iMap').style.display='none'; $('iList').innerHTML='<div class="empty">Escolha o arquivo exportado pelo banco (CSV, OFX ou Excel).</div>'; $('iNote').textContent=''; $('iGo').disabled=true;
+  const rm=document.querySelector('input[name=iMode][value=mesclar]'); if(rm) rm.checked=true;
   openOv('ovImp');
 }
 $('iFile').onchange=async e=>{
@@ -2924,6 +2936,14 @@ $('iGo').onclick=()=>{
   const matched=new Set(sel.filter(x=>x.st==='dup').map(x=>x.match));
   const tks=new Set(sel.filter(x=>x.st!=='dup').map(x=>firstTok(x.d)));
   const cand=exist.map((t,i)=>({i,t})).filter(o=>!matched.has(o.i) && !(o.t.est && tks.has(firstTok(o.t.d))));
+  if(document.querySelector('input[name=iMode]:checked')?.value==='substituir'){
+    const all=exist.map((t,i)=>i).filter(i=>!matched.has(i)); const tot=all.reduce((s2,i)=>s2+n0(exist[i].v),0);
+    const nNew=sel.filter(x=>x.st!=='dup').length; const mi=DATA.indexOf(m);
+    const fut=DATA.slice(mi+1).filter(d=>!d.closed).map(d=>({d,n:d.tx.filter(t=>norm(t.card)===norm(card)&&!t.est).length})).filter(x=>x.n);
+    const nFut=fut.reduce((a,x)=>a+x.n,0);
+    if(!confirm(`SUBSTITUIR a fatura ${card} de ${MES[m.m]}/${m.y} pelo arquivo do banco?\n\n• ${matched.size} item(ns) já lançados serão mantidos (com categoria e conferência)\n• ${nNew} item(ns) novo(s) serão incluídos\n• ${all.length} item(ns) que não estão no arquivo serão REMOVIDOS (${fmt(tot)}), inclusive previsões\n\nFATURAS SEGUINTES deste cartão${fut.length?` (${fut.length} mês(es): ${MES[fut[0].d.m]}/${fut[0].d.y} em diante)`:''}:\n• ${nFut} item(ns) que não são previsão serão APAGADOS\n• as previsões são mantidas\n• as próximas parcelas e as assinaturas recorrentes desta fatura serão lançadas de novo\n(meses fechados não são alterados)\n\nUma cópia de tudo fica em ☰ Dados › Versões anteriores.`)) return;
+    return impCommit(new Set(all),true);
+  }
   if(!cand.length) return impCommit(new Set());
   KEEP={m,card,q:'',items:cand.map(o=>({i:o.i,d:splitP(o.t.d).d,p:splitP(o.t.d).p,v:n0(o.t.v),cat:String(o.t.cat||'').trim().toUpperCase(),tp:kTipo(o.t),ok:!!o.t.ok,keep:true}))};
   $('kSub').textContent=`${card} · fatura de ${MES[m.m]}/${m.y}`;
@@ -2957,7 +2977,7 @@ $('kCats').onclick=e=>{ const b=e.target.closest('.kchip'); if(!b) return; kTogg
 $('kList').onclick=e=>{ const r=e.target.closest('.krow[data-k]'); if(!r) return; const x=KEEP.items[+r.dataset.k]; x.keep=!x.keep; renderKeep(); };
 $('kBack').onclick=()=>closeOv('ovKeep');
 $('kGo').onclick=()=>{ closeOv('ovKeep'); impCommit(new Set(KEEP.items.filter(x=>!x.keep).map(x=>x.i))); };
-function impCommit(removeIdx){
+function impCommit(removeIdx,replace){
   const m=DATA.find(d=>d.key===$('iMonth').value); if(!m) return; if(m.closed) return toast('🔒 Esse mês está fechado — reabra para importar');
   const cardIn=$('iCard').value.trim().toUpperCase(); const card=allCards().find(c=>norm(c)===norm(cardIn))||cardIn; const cn=norm(card);
   const who=$('iWho').value.trim().toUpperCase(); const okDup=$('iOkDup').checked, okNew=$('iOkNew').checked;
@@ -2965,18 +2985,30 @@ function impCommit(removeIdx){
   const list=m.tx.filter(t=>norm(t.card)===cn).map(t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec}));
   const exist=list.slice(); const before=list.reduce((s,t)=>s+n0(t.v),0);
   const rem=[...removeIdx].map(i=>list[i]).filter(Boolean);
-  let nNew=0,nDup=0; const settled=[];
+  let nNew=0,nDup=0; const settled=[], fwd=[];
+  const addFwd=(d,v,cat,rep,w)=>{ const sp=splitP(d); const mm=String(sp.p||'').match(/^(\d+)\/(\d+)$/); if(mm && +mm[1]<+mm[2]) fwd.push({base:sp.d,a:+mm[1],N:+mm[2],v:n0(v),cat:cat||'',rep:rep||'',who:w||who}); };
   for(const x of IMP.items.filter(x=>x.sel)){
-    if(x.st==='dup'){ if(okDup) exist[x.match].ok=true; nDup++; continue; }
-    const tx={d:joinP(x.d,x.p),v:x.v,who,card,ok:okNew};
+    if(x.st==='dup'){ const e=exist[x.match]; if(okDup) e.ok=true; addFwd(e.d,e.v,e.cat,e.rep,e.who); nDup++; continue; }
+    const tx={d:joinP(x.d,x.p),v:x.v,who,card,ok:okNew}; addFwd(tx.d,tx.v,'','',who);
     const st=settleEst(list,tx); if(st) settled.push(st.d);
     list.push(tx); nNew++;
   }
   if(rem.length) for(let i=list.length-1;i>=0;i--) if(rem.includes(list[i])) list.splice(i,1);
   TXED[m.key+'|'+cn]=list; saveTx();
   bumpCard(m,card,r2(list.reduce((s,t)=>s+n0(t.v),0)-before));
+  let nFwd=0, nDel=0, mFwd=0;
+  if(replace){ // refaz as faturas seguintes: mantém só as previsões e relança parcelas/recorrentes desta fatura
+    const F=list.filter(t=>!t.est).map(t=>{ const sp=splitP(t.d); const mm=String(sp.p||'').match(/^(\d+)\/(\d+)$/);
+      if(mm) return +mm[1]<+mm[2]?{k:'p',base:sp.d,a:+mm[1],N:+mm[2],v:n0(t.v),cat:t.cat||'',rep:t.rep||'',who:t.who||who}:null;
+      return t.rec?{k:'r',d:t.d,v:n0(t.v),cat:t.cat||'',rep:t.rep||'',who:t.who||who}:null; }).filter(Boolean);
+    mFwd=forwardFrom(DATA.indexOf(m),card,(L,k)=>{ for(let i=L.length-1;i>=0;i--) if(!L[i].est){ L.splice(i,1); nDel++; }
+      for(const f of F){ if(f.k==='p'){ const pa=f.a+k; if(pa>f.N) continue; L.push({d:joinP(f.base,`${pa}/${f.N}`),v:f.v,who:f.who,cat:f.cat,rep:f.rep,card}); nFwd++; }
+        else { L.push({d:f.d,v:f.v,who:f.who,cat:f.cat,rep:f.rep,card,rec:true}); nFwd++; } } });
+  } else mFwd=fwd.length?forwardFrom(DATA.indexOf(m),card,(L,k)=>{ for(const f of fwd){ const pa=f.a+k; if(pa>f.N) continue; const pp=`${pa}/${f.N}`, nb=norm(f.base), tk=firstTok(f.base);
+      const ja=L.some(x=>{ const sp=splitP(x.d); return sp.p===pp && (norm(sp.d)===nb || (firstTok(sp.d)===tk && Math.abs(n0(x.v)-f.v)<0.011)); });
+      if(ja) continue; L.push({d:joinP(f.base,pp),v:f.v,who:f.who,cat:f.cat,rep:f.rep,card}); nFwd++; } }):0;
   closeOv('ovImp'); refreshAll(); if(FCARD && norm(FCARD)===cn) openFatura(FCARD);
-  toast(`✓ ${nNew} lançamento(s) importado(s) · ${nDup} já existiam${rem.length?` · ${rem.length} item(ns) removido(s)`:''}${settled.length?` · previsões baixadas: ${[...new Set(settled)].join(', ')}`:''}`);
+  toast(`✓ ${nNew} lançamento(s) importado(s) · ${nDup} já existiam${rem.length?` · ${rem.length} item(ns) removido(s)`:''}${settled.length?` · previsões baixadas: ${[...new Set(settled)].join(', ')}`:''}${replace?` · faturas seguintes refeitas (${mFwd} mês(es): ${nDel} item(ns) apagado(s), ${nFwd} parcela(s)/recorrente(s) lançada(s); previsões mantidas)`:nFwd?` · ${nFwd} parcela(s) futura(s) lançada(s) em ${mFwd} mês(es) seguinte(s)`:''}`);
 };
 $('dImp').onclick=()=>{ closeOv('ovData'); openImport('',DATA[cur]?.key); };
 $('fImp').onclick=()=>openImport(FCARD,DATA[cur].key);
