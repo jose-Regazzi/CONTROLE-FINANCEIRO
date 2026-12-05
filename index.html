@@ -106,7 +106,8 @@ body.dark .kpi.sel{border-color:var(--y);box-shadow:0 0 0 1.5px var(--y),var(--s
 .kpi .bar{height:6px}
 
 /* bottom grid */
-.grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.grid2>*{min-width:0}.vpan,.vcal,.vlist{min-width:0;max-width:100%}
 .card h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:12px}
 .card h3 .pill{margin-left:auto;font-size:11px;font-weight:700;color:var(--tx3)}
 .items{display:grid;gap:2px;max-height:470px;overflow:auto;padding-right:4px}
@@ -543,7 +544,7 @@ body.locked #copyPrev{display:none}
 .duebtn{border:0;background:transparent;cursor:pointer;font-size:12px;opacity:0;padding:2px;flex:none}
 .item:hover .duebtn{opacity:.7}.duebtn:hover{opacity:1!important}
 body.locked .duebtn{display:none}
-@media(min-width:701px){.item:not(.inv):not(.bank){grid-template-columns:1fr 120px 120px 118px}}
+@media(min-width:701px){.item:not(.inv):not(.bank){grid-template-columns:minmax(140px,1fr) minmax(76px,110px) minmax(76px,110px) minmax(90px,112px)}}
 .crd{display:grid;grid-template-columns:minmax(0,2fr) 90px 90px 120px 130px 40px;gap:8px;align-items:center;padding:6px 8px;border-radius:10px}
 .crd.head{font-size:10.5px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.5px}
 .crd:not(.head):hover{background:var(--card2)}
