@@ -575,6 +575,33 @@ body.dark .ctile.on{border-color:var(--y);box-shadow:0 0 0 1.5px var(--y)}
 .ct-v{font-size:15px;font-weight:900;letter-spacing:-.3px}
 .ct-s{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:10.5px;color:var(--tx3);flex-wrap:wrap}
 .ct-s .due{font-size:9.5px;padding:2px 6px}
+.vpan{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.vph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}.vph h3{margin:0;flex:1}
+.vsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.vs{border:1px solid var(--line);border-radius:11px;padding:6px 9px;background:var(--card);cursor:pointer;display:grid;gap:1px;min-width:0}
+.vs small{font-size:10px;font-weight:800;color:var(--tx3);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs b{font-size:15px;font-weight:900}.vs span{font-size:10.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs.late{border-color:rgba(220,38,38,.35);background:rgba(220,38,38,.06)}.vs.late b{color:var(--red)}
+.vs.soon{border-color:rgba(202,138,4,.4);background:var(--ytint)}.vs.ok b{color:var(--green)}
+.vs:hover{border-color:var(--yd)}.vs.on{box-shadow:0 0 0 1.5px #111}
+.vcal{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:thin}
+.vd{flex:none;width:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:4px 0 5px;text-align:center;cursor:pointer;position:relative;font:inherit;color:var(--tx)}
+.vd small{display:block;font-size:9px;font-weight:800;color:var(--tx3);text-transform:uppercase}
+.vd b{display:block;font-size:13px;font-weight:900}
+.vd i{display:flex;justify-content:center;gap:2px;height:6px;margin-top:2px}.vd i em{width:5px;height:5px;border-radius:50%;display:block}
+.vd.wk{background:var(--card2)}.vd.today{border-color:#111;box-shadow:inset 0 0 0 1px #111}.vd.sel{background:#111;color:var(--y)}.vd.sel small{color:#bbb}
+.vd.has{border-color:var(--yd)}.vd.past:not(.has){opacity:.55}
+.vlist{display:grid;gap:3px;max-height:330px;overflow:auto}
+.vgh{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--tx2);padding:8px 4px 3px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.vgh.late{color:var(--red)}.vgh.today{color:var(--y3)}
+.vrow2{display:grid;grid-template-columns:minmax(0,1fr) auto 96px auto;gap:8px;align-items:center;padding:6px 8px;border-radius:9px;font-size:12.5px;cursor:pointer}
+.vrow2:hover{background:var(--card2)}.vrow2 .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.vrow2 .t small{font-weight:600;color:var(--tx3);margin-left:4px}.vrow2.paid{opacity:.6}.vrow2.paid .t{text-decoration:line-through}
+.vtag{font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:var(--card2);color:var(--tx2);white-space:nowrap}
+.vtag.in{background:rgba(21,128,61,.1);color:var(--green)}
+.vpay{border:1px solid rgba(21,128,61,.4);background:rgba(21,128,61,.08);color:var(--green);font:inherit;font-size:10.5px;font-weight:800;border-radius:8px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.vpay:hover{background:var(--green);color:#fff}
+@media(max-width:700px){.vsum{grid-template-columns:repeat(3,minmax(0,1fr))}.vrow2{grid-template-columns:minmax(0,1fr) 84px auto}.vrow2 .vtag{display:none}}
 .ctile .bar{height:4px;margin-top:2px}
 .ct-open{position:absolute;top:6px;right:6px;border:0;background:#111;color:var(--y);font:inherit;font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:6px;cursor:pointer;opacity:0;transition:.15s}
 .ctile:hover .ct-open,.ctile.on .ct-open{opacity:1}
@@ -739,6 +766,12 @@ body.locked .more{display:none}
     <div class="card">
       <h3>💳 Cartões do mês <small style="font-weight:600;color:var(--tx3);font-size:11px">clique para abrir a fatura</small><button class="mini" id="txCfg" style="margin-left:auto" title="Cadastrar, renomear, apagar e configurar cartões">⚙ Configurar cartões</button></h3>
       <div class="ctiles side" id="cardTabs"></div>
+      <div class="vpan">
+        <div class="vph"><h3>📅 Vencimentos</h3><div class="seg" id="vSeg"><button data-v="mes">Este mês</button><button data-v="30">Próximos 30 dias</button><button data-v="atr">Atrasados</button></div></div>
+        <div class="vsum" id="vSum"></div>
+        <div class="vcal" id="vCal"></div>
+        <div class="vlist" id="vList"></div>
+      </div>
       <div hidden><span id="txCount"></span><input id="txSearch"><div id="txList"></div></div>
     </div>
   </div>
@@ -2011,6 +2044,59 @@ function renderTx(){
     :'<div class="empty">Nenhum lançamento de cartão</div>';
 }
 
+/* ---------- PAINEL DE VENCIMENTOS (dinâmico) ---------- */
+let VMODE='mes', VDAY='';
+const VSEC={cartoes:'Fatura',fixas:'Fixa',variaveis:'Variável',entradas:'Entrada',descontos:'Desconto',reposicoes:'Reposição'};
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+function vLabel(dd,due){ if(dd===0) return 'Hoje'; if(dd===1) return 'Amanhã'; if(dd===-1) return 'Ontem'; const d=parseISO(due);
+  return dd<0 ? `${WD[d.getDay()]} ${fmtDM(due)} · há ${-dd} dias` : `${WD[d.getDay()]} ${fmtDM(due)} · em ${dd} dias`; }
+function setPaid(mk,key,date){ const m=DATA.find(d=>d.key===mk); if(!m) return; if(m.closed) return toast('🔒 Mês fechado — reabra para editar');
+  EDITS[key]={...(EDITS[key]||{}),pago:date||null}; saveEdits(); rebuild(); setTimeout(()=>{ try{ syncAlerts(); }catch(e){} },300);
+  toast(date?'✓ Marcado como pago':'Pagamento desfeito'); }
+function renderVenc(){
+  if(!$('vList')) return; const m=DATA[cur]; if(!m) return;
+  const lim=+(lsGet('cf_alertdays')||3); const all=collectDues();
+  document.querySelectorAll('#vSeg button').forEach(b=>b.classList.toggle('on',b.dataset.v===VMODE));
+  const late=all.filter(x=>!x.pago&&x.dd<0), hoje=all.filter(x=>!x.pago&&x.dd===0), sem=all.filter(x=>!x.pago&&x.dd>=0&&x.dd<=7);
+  const mes=all.filter(x=>x.mk===m.key), mesPend=mes.filter(x=>!x.pago), mesPago=mes.filter(x=>x.pago);
+  const S=a=>fmt(a.reduce((t,x)=>t+n0(x.val),0));
+  $('vSum').innerHTML=`<div class="vs late" data-go="atr"><small>Atrasados</small><b>${late.length}</b><span>${S(late)}</span></div>
+    <div class="vs soon" data-go="30"><small>Vence hoje</small><b>${hoje.length}</b><span>${S(hoje)}</span></div>
+    <div class="vs" data-go="30"><small>Próx. 7 dias</small><b>${sem.length}</b><span>${S(sem)}</span></div>
+    <div class="vs" data-go="mes"><small>Pendente no mês</small><b>${mesPend.length}</b><span>${S(mesPend)}</span></div>
+    <div class="vs ok" data-go="mes"><small>Pago no mês</small><b>${mesPago.length}</b><span>${S(mesPago)}</span></div>`;
+  $('vSum').querySelectorAll('.vs').forEach(e=>e.onclick=()=>{ VMODE=e.dataset.go; VDAY=''; renderVenc(); });
+  // faixa de dias
+  const days=[]; const t0=new Date(); t0.setHours(0,0,0,0);
+  if(VMODE==='mes'){ const last=new Date(m.y,m.m+1,0).getDate(); for(let d=1;d<=last;d++) days.push(isoD(new Date(m.y,m.m,d))); }
+  else if(VMODE==='30'){ for(let k=0;k<31;k++) days.push(isoD(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+k))); }
+  let base = VMODE==='mes' ? mes : VMODE==='30' ? all.filter(x=>!x.pago&&x.dd>=0&&x.dd<=30) : late;
+  if(VMODE==='mes'){ // inclui itens deste mês com vencimento fora dele (ex.: fatura que vence no mês seguinte)
+    const fora=mes.filter(x=>!days.includes(x.due)); if(fora.length) fora.forEach(x=>{ if(!days.includes(x.due)) days.push(x.due); }); days.sort(); }
+  const by={}; base.forEach(x=>(by[x.due]=by[x.due]||[]).push(x));
+  const today=todayISO();
+  $('vCal').style.display=VMODE==='atr'?'none':'';
+  $('vCal').innerHTML=days.map(d=>{ const L=by[d]||[]; const dt=parseISO(d); const wk=dt.getDay()===0||dt.getDay()===6;
+    const dots=L.slice(0,4).map(x=>`<em style="background:${x.pago?'var(--green)':x.dd<0?'var(--red)':x.dd<=lim?'var(--yd)':'var(--tx3)'}"></em>`).join('');
+    return `<button class="vd ${wk?'wk':''} ${d===today?'today':''} ${d===VDAY?'sel':''} ${L.length?'has':''} ${d<today?'past':''}" data-d="${d}" title="${fmtDM(d)}${L.length?' · '+L.length+' vencimento(s) · '+S(L):''}"><small>${WD[dt.getDay()]}</small><b>${dt.getDate()}</b><i>${dots}</i></button>`; }).join('');
+  $('vCal').querySelectorAll('.vd').forEach(b=>b.onclick=()=>{ VDAY=VDAY===b.dataset.d?'':b.dataset.d; renderVenc(); });
+  const sel=$('vCal').querySelector('.vd.sel')||$('vCal').querySelector('.vd.today'); if(sel) sel.scrollIntoView({block:'nearest',inline:'center'});
+  // lista agrupada por data
+  let L=VDAY?(by[VDAY]||[]):base.slice(); L.sort((a,b)=>a.due.localeCompare(b.due)||(a.pago?1:0)-(b.pago?1:0));
+  const groups=[]; L.forEach(x=>{ const g=groups[groups.length-1]; if(g&&g.due===x.due) g.L.push(x); else groups.push({due:x.due,dd:x.dd,L:[x]}); });
+  const row=x=>{ const inc=x.sec==='entradas'; return `<div class="vrow2 ${x.pago?'paid':''}" data-mk="${x.mk}" data-id="${esc(x.id)}">
+      <span class="t" title="${esc(x.title)}">${esc(x.title)}<small>${MES[DATA.find(d=>d.key===x.mk).m]}</small></span>
+      <span class="vtag ${inc?'in':''}">${VSEC[x.sec]||x.sec}</span><b class="num" style="text-align:right;${inc?'color:var(--green)':''}">${fmt(x.val)}</b>
+      ${x.pago?`<button class="due ok" data-undo="1" title="Pago em ${fmtDM(x.pago)} — clique para desfazer">✓ ${fmtDM(x.pago)}</button>`:`<button class="vpay" data-pay="1" title="Marcar como pago hoje">✓ ${inc?'Recebido':'Pago'}</button>`}</div>`; };
+  $('vList').innerHTML = groups.length ? groups.map(g=>`<div class="vgh ${!g.L.every(x=>x.pago)&&g.dd<0?'late':g.dd===0?'today':''}"><span>${vLabel(g.dd,g.due)}</span><span>${S(g.L)}</span></div>`+g.L.map(row).join('')).join('')
+    : `<div class="empty">${VMODE==='atr'?'Nenhum vencimento atrasado 🎉':VDAY?'Nada vence neste dia.':'Nenhum vencimento. Cadastre datas em 📅 nas despesas e em 💳 Cartões.'}</div>`;
+  $('vList').querySelectorAll('.vrow2').forEach(r=>r.onclick=e=>{ const mk=r.dataset.mk, id=r.dataset.id;
+    if(e.target.closest('[data-pay]')) return setPaid(mk,id,todayISO());
+    if(e.target.closest('[data-undo]')) return setPaid(mk,id,'');
+    const i=DATA.findIndex(d=>d.key===mk); if(i<0) return; if(i!==cur){ cur=i; render(); } openDue(id); });
+}
+document.querySelectorAll('#vSeg button').forEach(b=>b.onclick=()=>{ VMODE=b.dataset.v; VDAY=''; renderVenc(); });
+
 let PYR=null;
 const yrChips=(id,fn)=>{ const ys=[...new Set(DATA.map(d=>d.y))]; const y=PYR||DATA[cur].y; $(id).innerHTML=ys.map(v=>`<button class="${v===y?'on':''}" data-y="${v}">${v}</button>`).join(''); $(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{ PYR=+b.dataset.y; fn(); }); return y; };
 function monthCats(m){ const G={}; const add=(c,v)=>{ if(!v) return; const k=String(c||'').trim().toUpperCase(); G[k]=(G[k]||0)+v; };
@@ -3016,7 +3102,7 @@ $('fImp').onclick=()=>openImport(FCARD,DATA[cur].key);
 function render(){
   const empty=!DATA.length; $('main').style.display=empty?'none':''; $('mbar').style.display=empty?'none':''; $('welcome').style.display=empty?'':'none';
   if(empty){ $('srcInfo').textContent='sem dados'; return; }
-  renderNav(); renderHero(); renderKpis(); renderDetail(); renderDonut(); renderTx(); if($('ovEvo').classList.contains('on')) renderChart(); ['ovGraf','ovRes','ovParc'].forEach(id=>{ if($(id).classList.contains('on')) PANEL[id](); }); applyLock(); try{ paintBadge(); }catch(e){}
+  renderNav(); renderHero(); renderKpis(); renderDetail(); renderDonut(); renderTx(); try{ renderVenc(); }catch(e){ console.error(e); } if($('ovEvo').classList.contains('on')) renderChart(); ['ovGraf','ovRes','ovParc'].forEach(id=>{ if($(id).classList.contains('on')) PANEL[id](); }); applyLock(); try{ paintBadge(); }catch(e){}
   const ne=Object.keys(EDITS).length+Object.keys(TXED).length;
   paintSync();
   $('foot').innerHTML=`Fonte: ${INFO}`;
