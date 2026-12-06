@@ -619,7 +619,22 @@ body.dark .ct-open{background:var(--y);color:#111}
 .dtb{flex:none;border:0;background:transparent;cursor:pointer;font:inherit;font-size:12px;opacity:.35;padding:2px 3px;border-radius:6px;display:inline-flex;align-items:center;gap:3px}
 .dtb span{font-size:10.5px;font-weight:700;color:var(--tx2)}
 .dtb.on{opacity:1;background:var(--card2)}.trow:hover .dtb{opacity:1}.dtb:hover{background:var(--ytint)}
-.pdtag{flex:none;font-size:10px;font-weight:800;color:#6d28d9;background:#7c3aed14;border-radius:6px;padding:1px 6px;white-space:nowrap}
+.pdtag{flex:none;font-size:10px;font-weight:800;color:#6d28d9;background:#7c3aed14;border-radius:6px;padding:1px 6px;white-space:nowrap;border:0;cursor:pointer;font-family:inherit}
+.pdtag:hover{background:#7c3aed;color:#fff}
+.pdlink{flex:none;border:1px dashed #7c3aed66;background:transparent;color:#6d28d9;cursor:pointer;font:inherit;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;opacity:0;white-space:nowrap}
+.trow:hover .pdlink{opacity:1}.pdlink:hover{background:#7c3aed;color:#fff;border-style:solid}
+.pdkids{flex:none;border:0;background:#7c3aed;color:#fff;cursor:pointer;font:inherit;font-size:10px;font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap}
+.pdkids:hover{filter:brightness(1.15)}
+.pdpop{display:none;position:fixed;z-index:210;width:340px;max-height:420px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.2);padding:10px;flex-direction:column;gap:6px}
+.pdpop h4{font-size:12.5px;font-weight:900;margin:0}.pdpop p{font-size:11px;color:var(--tx3);margin:0;line-height:1.4}
+.pdpop .pdl{overflow:auto;display:grid;gap:3px;max-height:280px}
+.pdi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:6px 9px;cursor:pointer;text-align:left;font:inherit;font-size:12px;color:var(--tx)}
+.pdi:hover{border-color:#7c3aed;background:#7c3aed0d}.pdi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pdi small{grid-column:1/-1;color:var(--tx3);font-size:10.5px}
+.pdi.on{border-color:#7c3aed;background:#7c3aed14}.pdi.nb{cursor:default}
+.pdpop .pdft{display:flex;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:6px}
+.pdpop .pdft button{border:0;background:transparent;font:inherit;font-size:11.5px;font-weight:800;color:var(--tx3);cursor:pointer;padding:4px 6px;border-radius:6px}.pdpop .pdft button:hover{background:var(--card2);color:var(--tx)}
+.pdpop .pdft button.dg{color:var(--red)}
+.ipd{width:100%;margin-top:3px;font:inherit;font-size:11px;border:1px solid #7c3aed55;border-radius:7px;padding:2px 4px;background:var(--card);color:#6d28d9}
 .more{width:28px;height:28px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--tx2);font-weight:900;cursor:pointer;font-size:15px;line-height:1}
 .more:hover{border-color:var(--yd);background:var(--ytint)}
 .recb{font:inherit;font-size:10.5px;font-weight:800;color:#0e7490;background:#0891b214;border:1px solid #0891b240;border-radius:7px;padding:3px 6px;cursor:pointer;white-space:nowrap}
@@ -949,6 +964,7 @@ body.locked .more{display:none}
 <div class="ov" id="ovParc" style="z-index:40"><div class="modal" style="width:min(1100px,100%)">
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">🧾</div><div><h2 id="parcH">Compras parceladas</h2><p id="parcSub"></p></div><button class="close" data-close="ovParc">✕</button></div>
   <div class="mbody"><div class="pcsum" id="parcSum"></div><div class="rtwrap" id="parcTbl"></div></div></div></div>
+<div class="pdpop" id="pdPop"></div>
 <div class="catpop" id="catPop"><input id="cpQ" placeholder="Buscar ou criar categoria…" autocomplete="off"><div id="cpL"></div><div class="cpf"><button id="cpClr">✕ Sem categoria</button><button id="cpCfg">⚙ Gerenciar</button></div></div>
 <div class="ov" id="ovCats" style="z-index:57">
   <div class="modal" style="width:min(520px,100%)">
@@ -1298,6 +1314,12 @@ const catIcon=n=>n?(catOf(n)?.ic||'🏷️'):'';
 let CATRULE={}; try{ CATRULE=JSON.parse(localStorage.getItem('cf_catrule')||'{}'); }catch(e){}
 const saveRule=()=>{ try{ localStorage.setItem('cf_catrule',JSON.stringify(CATRULE)); }catch(e){} };
 const ruleKey=d=>norm(splitP(String(d||'')).d);
+/* cópia de um lançamento de cartão sem perder campos (data da compra, vínculo com previsão, id) */
+const txCopy=t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec,...(t.dt?{dt:t.dt}:{}),...(t.pd?{pd:t.pd,pdv:n0(t.pdv)}:{}),...(t.id?{id:t.id}:{})});
+/* regras: descrição do lançamento → previsão a que ele pertence (lembradas para as próximas importações) */
+let PDRULE={}; try{ PDRULE=JSON.parse(localStorage.getItem('cf_pdrule')||'{}'); }catch(e){}
+const savePdRule=()=>{ try{ localStorage.setItem('cf_pdrule',JSON.stringify(PDRULE)); }catch(e){} };
+const newPid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function setRule(d,cat){ const k=ruleKey(d); if(!k) return; if(cat) CATRULE[k]=cat; else delete CATRULE[k]; saveRule(); }
 function ensureCat(n){ n=String(n||'').trim().toUpperCase(); if(!n||catOf(n)) return false; TCATS.push({n,ic:'🏷️'}); saveCats(); return true; }
 const saveCards=()=>{ try{ localStorage.setItem('cf_cards',JSON.stringify(CARDCFG)); }catch(e){} touched(); };
@@ -1531,7 +1553,7 @@ async function fixDupsFatura(){
 async function fixDupsAll(){
   const plan=[]; let tot=0;
   for(const m of DATA){ if(m.closed) continue; for(const c of [...new Set(m.tx.map(t=>t.card))]){ const cn=norm(c);
-    const list=m.tx.filter(t=>norm(t.card)===cn).map(t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec}));
+    const list=m.tx.filter(t=>norm(t.card)===cn).map(txCopy);
     const d=findDups(list); if(d.length){ plan.push({m,c,cn,list,d}); tot+=d.length; } } }
   if(!tot) return toast('✓ Nenhum duplicado encontrado nas faturas');
   const ok=await askChoice('Duplicados nas faturas',`${tot} lançamento(s) repetido(s) em ${plan.length} fatura(s):\n\n${plan.slice(0,10).map(p=>`• ${MES[p.m.m]}/${p.m.y} · ${p.c}: ${p.d.length}`).join('\n')}${plan.length>10?'\n• …':''}\n\nFica 1 de cada (o conferido, se houver). Meses fechados não são alterados.`,[{t:`🧹 Remover ${tot} duplicado(s)`,v:1,cls:'primary'}]);
@@ -1544,7 +1566,7 @@ function forwardTx(card,fn){ return forwardFrom(cur,card,fn); }
 function forwardFrom(from,card,fn){
   const cn=norm(card); let n=0; if(!cn||from<0) return 0;
   for(let k=1;from+k<DATA.length;k++){ const d=DATA[from+k]; if(d.closed) continue;
-    const list=d.tx.filter(x=>norm(x.card)===cn).map(x=>({d:x.d,v:x.v,who:x.who,cat:x.cat||'',rep:x.rep||'',card:x.card,ok:!!x.ok,est:!!x.est,rec:!!x.rec}));
+    const list=d.tx.filter(x=>norm(x.card)===cn).map(txCopy);
     const before=JSON.stringify(list), tb=list.reduce((s,x)=>s+n0(x.v),0);
     fn(list,k,d);
     if(JSON.stringify(list)!==before){ n++; TXED[d.key+'|'+cn]=list; bumpCard(d,card,r2(list.reduce((s,x)=>s+n0(x.v),0)-tb)); }
@@ -1612,7 +1634,7 @@ function removeTxForward(card,t){
   const cn=norm(card), base=norm(splitP(t.d).d), p=splitP(t.d).p; const [a,N]=p?p.split('/').map(Number):[0,0];
   let n=0;
   for(let k=1;cur+k<DATA.length;k++){ const d=DATA[cur+k]; if(d.closed) continue;
-    const list=d.tx.filter(x=>norm(x.card)===cn).map(x=>({d:x.d,v:x.v,who:x.who,cat:x.cat||'',rep:x.rep||'',card:x.card,ok:!!x.ok,est:!!x.est,rec:!!x.rec}));
+    const list=d.tx.filter(x=>norm(x.card)===cn).map(txCopy);
     const before=list.reduce((s,x)=>s+n0(x.v),0);
     const keep=list.filter(x=>{ const sp=splitP(x.d); if(norm(sp.d)!==base) return true;
       if(p){ return !(sp.p===`${a+k}/${N}`); } return !!sp.p; });
@@ -2435,7 +2457,7 @@ function renderFatura(rows){
   const idx=FLIST.map((t,i)=>i).filter(i=>flt(FLIST[i])&&(!q||norm(FLIST[i].d).includes(q)||norm(FLIST[i].cat).includes(q)||norm(FLIST[i].rep).includes(q))).sort(cmp);
   const rowH=i=>{const t=FLIST[i]; return `<div class="trow ${t.ok?'okrow':''} ${t.est?'estrow':''}" data-i="${i}">
       <button class="chk ${t.ok?'on':''}" title="${t.ok?'Conferido — clique para desmarcar':'Marcar como conferido'}">✓</button>
-      <span style="display:flex;align-items:center;gap:6px;min-width:0"><input class="ein" data-f="d" value="${esc(splitP(t.d).d)}" placeholder="Descrição" style="flex:1;min-width:0"><button class="dtb ${t.dt?'on':''}" title="${t.dt?'Comprado em '+fmtDM(t.dt)+' — clique para alterar':'Data da compra'}">📅${t.dt?`<span>${fmtDM(t.dt)}</span>`:''}</button><span class="estw"><button class="estb ${t.est?'on':''}" title="${t.est?'É uma PREVISÃO (estimativa). Clique para tornar real.':'Marcar como previsão (estimativa)'}">previsão</button>${t.est?`<button class="estadd" title="Lançar uma compra desta previsão (o valor sai da previsão)">＋</button>`:''}</span>${t.pd?`<span class="pdtag" title="Valor abatido da previsão de origem">◷ −${fmt(t.pdv)}</span>`:''}</span>
+      <span style="display:flex;align-items:center;gap:6px;min-width:0"><input class="ein" data-f="d" value="${esc(splitP(t.d).d)}" placeholder="Descrição" style="flex:1;min-width:0"><button class="dtb ${t.dt?'on':''}" title="${t.dt?'Comprado em '+fmtDM(t.dt)+' — clique para alterar':'Data da compra'}">📅${t.dt?`<span>${fmtDM(t.dt)}</span>`:''}</button><span class="estw"><button class="estb ${t.est?'on':''}" title="${t.est?'É uma PREVISÃO (estimativa). Clique para tornar real.':'Marcar como previsão (estimativa)'}">previsão</button>${t.est?`<button class="estadd" title="Lançar uma compra desta previsão (o valor sai da previsão)">＋</button>`:''}</span>${t.pd?`<button class="pdtag" title="Abatido da previsão “${esc(pdParName(t))}” — clique para ver, trocar ou desvincular">◷ −${fmt(t.pdv)}</button>`:t.est?(pdKids(t).length?`<button class="pdkids" title="Lançamentos já abatidos desta previsão — clique para ver">⤵ ${pdKids(t).length} · −${fmt(pdKids(t).reduce((a,x)=>a+n0(x.pdv),0))}</button>`:''):`<button class="pdlink" title="Associar este lançamento a uma previsão (o valor sai da previsão)">◷ previsão</button>`}</span>
       ${t.rec?`<button class="recb" title="Compra recorrente (assinatura) — repete todo mês">🔁 mensal</button>`:`<input class="ein pc" data-f="p" value="${esc(splitP(t.d).p)}" placeholder="—" title="Ex.: 3/10 (vazio = à vista)">`}
       <span class="who catw"><button class="catbtn ${t.cat?'on':''}" title="Categoria — clique para escolher">${t.cat?`<i>${catIcon(t.cat)}</i>${esc(t.cat)}`:'＋ categoria'}</button></span>
       <button class="repb ${t.rep?'on':''}" title="${t.rep?'Repor em: '+esc(t.rep)+' — clique para alterar':'Marcar para repor (cria/soma um item em Reposições)'}">↺<span class="rl"> ${t.rep?esc(t.rep):'repor'}</span></button>
@@ -2508,6 +2530,34 @@ function insertAfter(i,fromEst){ const p=FLIST[i]; if(!p) return;
   FLIST.splice(i+1,0,nt); $('fSearch').value=''; commitFatura(); renderFatura(true);
   const r=[...$('fList').querySelectorAll('.trow')].find(x=>+x.dataset.i===i+1);
   if(r){ const inp=r.querySelector(fromEst?'input[data-f=v]':'input[data-f=d]'); inp&&(inp.focus(),inp.select()); r.scrollIntoView({block:'nearest'}); } }
+function pdParName(t){ const p=FLIST.find(x=>x.est&&x.id===t.pd); return p?splitP(p.d).d:'(previsão removida)'; }
+function pdKids(p){ return p.id?FLIST.filter(x=>x.pd===p.id):[]; }
+function pdOpen(anchor,html){ const P=$('pdPop'); P.innerHTML=html; P.style.display='flex'; const r=anchor.getBoundingClientRect(), w=340, h=Math.min(420,innerHeight-20);
+  P.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px'; P.style.top=(r.bottom+h>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+'px'; return P; }
+function pdClose(){ $('pdPop').style.display='none'; }
+document.addEventListener('mousedown',e=>{ if($('pdPop').style.display==='flex' && !e.target.closest('#pdPop,.pdlink,.pdtag,.pdkids')) pdClose(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape' && $('pdPop').style.display==='flex'){ pdClose(); e.stopPropagation(); } },true);
+function pdUnlink(t){ if(!t.pd) return; const par=FLIST.find(x=>x.est&&x.id===t.pd); if(par) par.v=r2(n0(par.v)+n0(t.pdv)); delete t.pd; delete t.pdv; }
+function pdLinkTo(i,j){ const t=FLIST[i], p=FLIST[j]; if(!t||!p) return; pdUnlink(t); if(!p.id) p.id=newPid(); t.pd=p.id; t.pdv=0; applyPd(t);
+  const k=ruleKey(t.d); if(k){ PDRULE[k]=ruleKey(p.d); savePdRule(); }
+  pdClose(); commitFatura(); renderFatura(true);
+  toast(`◷ ${fmt(t.pdv)} abatido de “${splitP(p.d).d}”${n0(t.v)>n0(t.pdv)?` (a previsão só tinha ${fmt(t.pdv)})`:''} · nas próximas importações “${splitP(t.d).d}” já vai para esta previsão`); }
+/* lançamento real → escolher a previsão */
+function pdChoose(anchor,i){ const t=FLIST[i]; const ests=FLIST.map((x,j)=>({x,j})).filter(o=>o.x.est);
+  const P=pdOpen(anchor,`<h4>◷ Associar a uma previsão</h4><p><b>${esc(splitP(t.d).d)}</b> · ${fmt(t.v)} — o valor é abatido da previsão escolhida. O app lembra a escolha nas próximas importações.</p>
+    <div class="pdl">${ests.length?ests.map(o=>{ const k=pdKids(o.x); return `<button class="pdi ${t.pd&&o.x.id===t.pd?'on':''}" data-j="${o.j}"><b>${esc(splitP(o.x.d).d)}</b><span class="num">${fmt(o.x.v)}</span><small>${k.length?`já abatidos: ${k.length} · ${fmt(k.reduce((a,x)=>a+n0(x.pdv),0))} · previsto original ${fmt(n0(o.x.v)+k.reduce((a,x)=>a+n0(x.pdv),0))}`:'nada abatido ainda'}</small></button>`; }).join(''):'<p>Esta fatura não tem previsões. Marque um item como “previsão” ou use ⚙ Previsões fixas.</p>'}</div>
+    <div class="pdft">${t.pd?'<button class="dg" data-un="1">✕ Desvincular</button>':'<span></span>'}<button data-x="1">Fechar</button></div>`);
+  P.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pdLinkTo(i,+b.dataset.j));
+  const un=P.querySelector('[data-un]'); if(un) un.onclick=()=>{ pdUnlink(t); const k=ruleKey(t.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } pdClose(); commitFatura(); renderFatura(true); toast('Desvinculado — o valor voltou para a previsão'); };
+  P.querySelector('[data-x]').onclick=pdClose; }
+/* previsão → ver o que já foi abatido dela */
+function pdShowKids(anchor,j){ const p=FLIST[j]; const K=pdKids(p); const ab=K.reduce((a,x)=>a+n0(x.pdv),0);
+  const P=pdOpen(anchor,`<h4>⤵ Abatidos de “${esc(splitP(p.d).d)}”</h4><p>Previsto original <b>${fmt(n0(p.v)+ab)}</b> · abatido <b>${fmt(ab)}</b> · resta <b>${fmt(p.v)}</b></p>
+    <div class="pdl">${K.map(x=>{ const i=FLIST.indexOf(x); return `<div class="pdi nb"><b>${esc(splitP(x.d).d)}${splitP(x.d).p?' · '+splitP(x.d).p:''}</b><span class="num">−${fmt(x.pdv)}</span><small>${x.dt?'compra '+fmtDM(x.dt)+' · ':''}valor do lançamento ${fmt(x.v)} · <a href="#" data-go="${i}">ir para o item</a> · <a href="#" data-un="${i}" style="color:var(--red)">desvincular</a></small></div>`; }).join('')}</div>
+    <div class="pdft"><span></span><button data-x="1">Fechar</button></div>`);
+  P.querySelectorAll('[data-un]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const x=FLIST[+a.dataset.un]; pdUnlink(x); const k=ruleKey(x.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } pdClose(); commitFatura(); renderFatura(true); toast('Desvinculado — o valor voltou para a previsão'); });
+  P.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); pdClose(); const r=[...$('fList').querySelectorAll('.trow')].find(x=>+x.dataset.i===+a.dataset.go); if(r){ r.scrollIntoView({block:'center'}); r.style.outline='2px solid #7c3aed'; setTimeout(()=>r.style.outline='',1600); } });
+  P.querySelector('[data-x]').onclick=pdClose; }
 function applyPd(t){ if(!t.pd) return; const par=FLIST.find(x=>x.est&&x.id===t.pd); if(!par){ t.pdv=0; return; }
   par.v=r2(n0(par.v)+n0(t.pdv)); const ded=Math.max(0,Math.min(n0(par.v),n0(t.v))); par.v=r2(n0(par.v)-ded); t.pdv=ded; }
 let FDI=-1;
@@ -2533,6 +2583,9 @@ $('fList').addEventListener('change',e=>{
 });
 $('fList').addEventListener('click',e=>{
   if(DATA[cur]?.closed && e.target.closest('.chk,.del,.estb,.more,.recb,.repb,.addr,.estadd,.dtb')) return toast('🔒 Mês fechado — reabra para editar');
+  if(DATA[cur]?.closed && e.target.closest('.pdlink,.pdtag')) return toast('🔒 Mês fechado — reabra para editar');
+  const pl=e.target.closest('.pdlink,.pdtag'); if(pl){ pdChoose(pl,+pl.closest('.trow').dataset.i); return; }
+  const pk=e.target.closest('.pdkids'); if(pk){ pdShowKids(pk,+pk.closest('.trow').dataset.i); return; }
   const mo=e.target.closest('.more,.recb'); if(mo){ txMenu(+mo.closest('.trow').dataset.i); return; }
   const rb=e.target.closest('.repb'); if(rb){ openRep(+rb.closest('.trow').dataset.i); return; }
   const cb=e.target.closest('.catbtn'); if(cb){ const i=+cb.closest('.trow').dataset.i; openCatPop(cb,FLIST[i].cat,c=>{ FLIST[i].cat=c; setRule(FLIST[i].d,c); commitFatura(); renderFatura(true); if(c) toast(`${catIcon(c)} ${c} — aplicado também nos lançamentos com o mesmo nome nos outros meses`); }); return; }
@@ -2689,7 +2742,7 @@ $('nGo').onclick=()=>{
   const settled=[];
   for(const x of r.plan){
     const m=DATA.find(d=>d.key===x.key), cn=norm(known);
-    const list=m.tx.filter(t=>norm(t.card)===cn).map(t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec}));
+    const list=m.tx.filter(t=>norm(t.card)===cn).map(txCopy);
     const before=list.reduce((s,t)=>s+n0(t.v),0);
     const st=settleEst(list,{d:x.d,v:x.v}); if(st) settled.push(st.d);
     list.push({d:x.d,v:x.v,who,card:known,...(x.rec?{rec:true}:{})}); TXED[m.key+'|'+cn]=list;
@@ -2789,7 +2842,7 @@ function applyState(o,mt){
   if(DATA.length) takeSnap('antes de receber dados da nuvem');
   SUPPRESS=true;
   try{
-    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); }
+    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); }
     lsSet('cf_raw',JSON.stringify(RAW)); lsSet('cf_info',INFO); saveEdits(); saveTx(); saveCustom(); saveOrder();
   } finally { SUPPRESS=false; }
   lsSet('cf_mtime',String(mt)); lsSet('cf_synced',String(mt)); if(SESS) lsSet('cf_owner',SESS.uid);
@@ -2852,7 +2905,7 @@ const T0=Date.now(); window.addEventListener('storage',e=>{ if(e.key==='cf_mtime
 window.addEventListener('online',()=>{ if(SESS) sbPull(false); });
 setTimeout(()=>{ $('sbUrl').value=SB.url||''; $('sbKey').value=SB.key||''; if(SB_DEFAULT_URL&&SB_DEFAULT_KEY) document.querySelectorAll('.sbcfg').forEach(l=>l.style.display='none'); if(SESS){ $('sbEmail').value=SESS.email||''; sbPull(false); } paintSync(); },50);
 
-function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE}; }
+function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE,pdrule:PDRULE}; }
 function backupFile(){
   const d=new Date(), nm=`controle_financeiro_backup_${d.toISOString().slice(0,10)}.json`;
   return new File([JSON.stringify(backupObj())],nm,{type:'application/json'});
@@ -2865,7 +2918,7 @@ $('bkFile').onchange=async e=>{
   try{
     const o=JSON.parse(await f.text()); if(o.app!=='controle-financeiro'||!o.raw) throw new Error('arquivo não é um backup do app');
     if(DATA.length && !confirm('Substituir os dados deste aparelho pelo backup de '+new Date(o.date).toLocaleString('pt-BR')+'?')) return;
-    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); }
+    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); }
     try{ localStorage.setItem('cf_raw',JSON.stringify(RAW)); localStorage.setItem('cf_info',INFO); }catch(_){} touched();
     saveEdits(); saveTx(); saveCustom();
     DATA=parseAll(RAW); ensureMonths(); consolidate(); fixCardPrev(); pickDefault(); closeOv('ovData'); render(); toast(`✓ Backup carregado · ${DATA.length} meses`);
@@ -2951,6 +3004,7 @@ function impAnalyze(){
   const m=DATA.find(d=>d.key===$('iMonth').value); const card=$('iCard').value.trim().toUpperCase();
   const exist=m?m.tx.filter(t=>norm(t.card)===norm(card)).map(t=>({...t,_used:false})):[];
   const used=new Set();
+  IMP.prevs=[...new Map(exist.filter(t=>t.est).map(t=>[ruleKey(t.d),splitP(t.d).d])).entries()];
   IMP.items=base.map(b=>{ const v=r2(inv?-b.v:b.v); const sp=splitImpP(b.desc);
     const it={date:String(b.date).slice(0,10),d:sp.d,p:sp.p,v,sel:true,st:'new'};
     if(v<=0){ it.st='cr'; it.sel=false; return it; }
@@ -2958,7 +3012,9 @@ function impAnalyze(){
     let hit=exist.findIndex((t,i)=>!used.has(i)&&!t.est&&Math.abs(n0(t.v)-v)<0.011&&(firstTok(t.d)===tk||(sp.p&&splitP(t.d).p===sp.p)));
     if(hit<0){ const c=exist.map((t,i)=>i).filter(i=>!used.has(i)&&!exist[i].est&&Math.abs(n0(exist[i].v)-v)<0.011); if(c.length===1 && base.filter(x=>Math.abs(Math.abs(x.v)-v)<0.011).length===1) hit=c[0]; }
     if(hit>=0){ used.add(hit); it.st='dup'; it.match=hit; return it; }
-    const e=exist.find(t=>t.est&&firstTok(t.d)===tk); if(e){ it.st='est'; it.estName=splitP(e.d).d; }
+    const rk=PDRULE[ruleKey(it.d)]; const er=rk?exist.find(t=>t.est&&ruleKey(t.d)===rk):null;
+    if(er){ it.st='est'; it.estName=splitP(er.d).d; it.pdKey=rk; it.byRule=true; return it; }
+    const e=exist.find(t=>t.est&&firstTok(t.d)===tk); if(e){ it.st='est'; it.estName=splitP(e.d).d; it.pdKey=ruleKey(e.d); }
     return it; });
   // sinal invertido provável?
   const pos=base.filter(b=>b.v>0).length, neg=base.length-pos;
@@ -2969,9 +3025,12 @@ function impRender(){
   const L=IMP.items; const lab={new:'novo',dup:'já lançado',est:'novo · baixa previsão',cr:'crédito/pagamento — ignorado'};
   $('iList').innerHTML = L.length ? L.map((x,i)=>`<div class="irow ${x.sel?'':'off'}"><input type="checkbox" data-i="${i}" ${x.sel?'checked':''}>
     <span class="num">${esc(x.date)}</span><span class="d" title="${esc(x.d)}">${esc(x.d)}</span><span style="text-align:center;color:var(--y3);font-weight:700">${x.p||'—'}</span>
-    <b class="num" style="text-align:right">${fmt(x.v)}</b><span class="ist ${x.st}" title="${x.estName?'previsão: '+esc(x.estName):''}">${lab[x.st]}${x.estName?' ('+esc(x.estName)+')':''}</span></div>`).join('')
+    <b class="num" style="text-align:right">${fmt(x.v)}</b><span><span class="ist ${x.st}" title="${x.estName?'previsão: '+esc(x.estName):''}">${lab[x.st]}${x.estName?' ('+esc(x.estName)+')':''}${x.byRule?' · ✓ associação lembrada':''}</span>${(x.st==='new'||x.st==='est')&&(IMP.prevs||[]).length?`<select class="ipd" data-pi="${i}" title="Associar a uma previsão desta fatura (o app lembra nas próximas vezes)"><option value="">◷ associar a previsão…</option>${IMP.prevs.map(([k,n])=>`<option value="${esc(k)}" ${x.pdKey===k?'selected':''}>◷ ${esc(n)}</option>`).join('')}</select>`:''}</span></div>`).join('')
     : '<div class="empty">Nenhum lançamento reconhecido no arquivo.</div>';
   $('iList').querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{ IMP.items[+c.dataset.i].sel=c.checked; impRender(); });
+  $('iList').querySelectorAll('select.ipd').forEach(sl=>sl.onchange=()=>{ const x=IMP.items[+sl.dataset.pi]; const k=sl.value;
+    if(k){ x.st='est'; x.pdKey=k; x.estName=(IMP.prevs.find(p=>p[0]===k)||[])[1]||''; x.manual=true; x.byRule=false; } else { x.st='new'; delete x.pdKey; x.estName=''; x.manual=true; x.byRule=false; }
+    impRender(); });
   const sel=L.filter(x=>x.sel), nNew=sel.filter(x=>x.st!=='dup').length, nDup=sel.filter(x=>x.st==='dup').length;
   $('iNote').innerHTML = L.length ? `${sel.length} selecionado(s): <b>${nNew} novo(s)</b> (${fmt(sel.filter(x=>x.st!=='dup').reduce((s,x)=>s+x.v,0))}) · ${nDup} já lançado(s) · total do arquivo ${fmt(L.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0))}${$('iNote').dataset.hint?` <br><b style="color:var(--red)">${$('iNote').dataset.hint}</b>`:''}` : '';
   $('iGo').disabled = !sel.length || !$('iCard').value.trim();
@@ -3069,7 +3128,7 @@ function impCommit(removeIdx,replace){
   const cardIn=$('iCard').value.trim().toUpperCase(); const card=allCards().find(c=>norm(c)===norm(cardIn))||cardIn; const cn=norm(card);
   const who=$('iWho').value.trim().toUpperCase(); const okDup=$('iOkDup').checked, okNew=$('iOkNew').checked;
   takeSnap('antes de importar fatura '+card+' '+m.key);
-  const list=m.tx.filter(t=>norm(t.card)===cn).map(t=>({d:t.d,v:t.v,who:t.who,cat:t.cat||'',rep:t.rep||'',card:t.card,ok:!!t.ok,est:!!t.est,rec:!!t.rec}));
+  const list=m.tx.filter(t=>norm(t.card)===cn).map(txCopy);
   const exist=list.slice(); const before=list.reduce((s,t)=>s+n0(t.v),0);
   const rem=[...removeIdx].map(i=>list[i]).filter(Boolean);
   let nNew=0,nDup=0; const settled=[], fwd=[];
@@ -3077,7 +3136,10 @@ function impCommit(removeIdx,replace){
   for(const x of IMP.items.filter(x=>x.sel)){
     if(x.st==='dup'){ const e=exist[x.match]; if(okDup) e.ok=true; addFwd(e.d,e.v,e.cat,e.rep,e.who); nDup++; continue; }
     const tx={d:joinP(x.d,x.p),v:x.v,who,card,ok:okNew}; addFwd(tx.d,tx.v,'','',who);
-    const st=settleEst(list,tx); if(st) settled.push(st.d);
+    if(x.pdKey){ const e=list.find(t=>t.est&&ruleKey(t.d)===x.pdKey&&n0(t.v)>0.009)||list.find(t=>t.est&&ruleKey(t.d)===x.pdKey);
+      if(e){ if(!e.id) e.id=newPid(); tx.pd=e.id; tx.pdv=r2(Math.max(0,Math.min(n0(e.v),n0(tx.v)))); e.v=r2(n0(e.v)-tx.pdv); settled.push(splitP(e.d).d); }
+      if(x.manual||x.byRule){ const k=ruleKey(tx.d); if(k){ PDRULE[k]=x.pdKey; savePdRule(); } } }
+    else if(x.manual){ const k=ruleKey(tx.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } }
     list.push(tx); nNew++;
   }
   if(rem.length) for(let i=list.length-1;i>=0;i--) if(rem.includes(list[i])) list.splice(i,1);
