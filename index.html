@@ -319,6 +319,11 @@ body.dark .link .go{background:var(--y);color:#111}
 .mhead .cardico::after{content:"";position:absolute;left:8px;top:11px;width:12px;height:9px;border-radius:2px;background:rgba(0,0,0,.35)}
 .mhead h2{font-size:19px;font-weight:900;letter-spacing:-.3px}
 .mhead p{font-size:12px;color:var(--y);font-weight:700;text-transform:capitalize}
+.fmes{display:flex;align-items:center;gap:4px;margin-left:18px;background:rgba(255,255,255,.08);border-radius:12px;padding:4px;flex:none}
+.fmes button{width:30px;height:30px;border-radius:9px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:16px;font-weight:800;cursor:pointer}
+.fmes button:hover:not(:disabled){background:var(--y);color:#111}.fmes button:disabled{opacity:.3;cursor:default}
+.fmes select{background:#111;color:var(--y);border:1px solid rgba(250,204,21,.4);border-radius:9px;font:inherit;font-weight:800;font-size:13px;padding:5px 8px;cursor:pointer;max-width:230px}
+@media(max-width:700px){.fmes{margin-left:8px}.fmes select{max-width:120px;font-size:12px}.fmes button{width:26px;height:26px}}
 .mhead .close{margin-left:auto;background:rgba(255,255,255,.1);border:0;color:#fff;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer}
 .mhead .close:hover{background:var(--y);color:#111}
 .mbody{padding:18px 22px 22px}
@@ -1044,7 +1049,7 @@ body.locked .more{display:none}
 </div>
 <div class="ov" id="ov">
   <div class="modal">
-    <div class="mhead"><div class="cardico"></div><div><h2 id="fTitle">Fatura</h2><p id="fSub"></p></div><button class="btn" id="fCfg" style="margin-left:auto;background:rgba(255,255,255,.1);color:#fff;border-color:transparent;box-shadow:none" title="Editar as previsões desta fatura e aplicar nesta e/ou nas próximas">◷ Configurar previsões</button><button class="close" id="fClose" style="margin-left:8px" title="Fechar (Esc)">✕</button></div>
+    <div class="mhead"><div class="cardico"></div><div><h2 id="fTitle">Fatura</h2><p id="fSub"></p></div><div class="fmes" title="Alternar entre as faturas deste cartão"><button id="fMPrev" title="Fatura anterior">‹</button><select id="fMSel"></select><button id="fMNext" title="Próxima fatura">›</button></div><button class="btn" id="fCfg" style="margin-left:auto;background:rgba(255,255,255,.1);color:#fff;border-color:transparent;box-shadow:none" title="Editar as previsões desta fatura e aplicar nesta e/ou nas próximas">◷ Configurar previsões</button><button class="close" id="fClose" style="margin-left:8px" title="Fechar a fatura">✕</button></div>
     <div class="mbody">
       <div class="mk">
         <div class="card"><small>Total da fatura</small><div class="v num" id="fTot">—</div></div>
@@ -2447,14 +2452,19 @@ function openFatura(card){
   FBASE=fTotal(); $('fSearch').value=''; $('ov').classList.add('on'); document.body.style.overflow='hidden';
   renderFatura(true);
 }
+function fGoMonth(i){ if(!FCARD||i<0||i>=DATA.length||i===cur) return; const card=FCARD; cur=i; render(); openFatura(card); }
+function fillFMes(){ const sel=$('fMSel'); if(!sel||!FCARD) return; const cn=norm(FCARD);
+  sel.innerHTML=DATA.map((d,i)=>{ const L=d.tx.filter(t=>norm(t.card)===cn); const tot=L.reduce((s2,t)=>s2+n0(t.v),0);
+    return `<option value="${i}" ${i===cur?'selected':''}>${MES[d.m]}/${d.y}${d.closed?' 🔒':''} · ${L.length?fmt(tot):'vazia'}</option>`; }).join('');
+  $('fMPrev').disabled=cur<=0; $('fMNext').disabled=cur>=DATA.length-1; }
 function closeFatura(){ $('ov').classList.remove('on'); document.body.style.overflow=''; FCARD=null; }
 function openOv(id){ $(id).classList.add('on'); document.body.style.overflow='hidden'; }
 function closeOv(id){ $(id).classList.remove('on'); if(!document.querySelector('.ov.on')) document.body.style.overflow=''; }
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeOv(b.dataset.close));
-['ovExp','ovData','ovImp','ovCfg','ovCmp','ovDue','ovAlert','ovCards','ovConv'].forEach(id=>$(id).addEventListener('mousedown',e=>{ if(e.target.id===id) closeOv(id); }));
+/* clicar fora dos formulários não fecha: só o ✕ */
 function fTotal(){ return Math.round(FLIST.reduce((a,t)=>a+n0(t.v),0)*100)/100; }
 function renderFatura(rows){
-  setTimeout(applyLock,0);
+  setTimeout(applyLock,0); fillFMes();
   const m=DATA[cur], it=cardItem(m,FCARD);
   $('fPrev').title=it?'':'Este cartão não tem linha neste mês; ela é criada ao lançar.';
   $('fTitle').textContent=FCARD;
@@ -2600,13 +2610,23 @@ function pdChoose(anchor,i){ const t=FLIST[i]; const ests=FLIST.map((x,j)=>({x,j
   P.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>pdLinkTo(i,+b.dataset.j));
   const un=P.querySelector('[data-un]'); if(un) un.onclick=()=>{ pdUnlink(t); const k=ruleKey(t.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } pdClose(); commitFatura(); renderFatura(true); toast('Desvinculado — o valor voltou para a previsão'); };
   P.querySelector('[data-x]').onclick=pdClose; }
-/* previsão → ver o que já foi abatido dela */
-function pdShowKids(anchor,j){ const p=FLIST[j]; const K=pdKids(p); const ab=K.reduce((a,x)=>a+n0(x.pdv),0);
-  const P=pdOpen(anchor,`<h4>⤵ Abatidos de “${esc(splitP(p.d).d)}”</h4><p>Previsto original <b>${fmt(n0(p.v)+ab)}</b> · abatido <b>${fmt(ab)}</b> · resta <b>${fmt(p.v)}</b></p>
-    <div class="pdl">${K.map(x=>{ const i=FLIST.indexOf(x); return `<div class="pdi nb"><b>${esc(splitP(x.d).d)}${splitP(x.d).p?' · '+splitP(x.d).p:''}</b><span class="num">−${fmt(x.pdv)}</span><small>${x.dt?'compra '+fmtDM(x.dt)+' · ':''}valor do lançamento ${fmt(x.v)} · <a href="#" data-go="${i}">ir para o item</a> · <a href="#" data-un="${i}" style="color:var(--red)">desvincular</a></small></div>`; }).join('')}</div>
-    <div class="pdft"><span></span><button data-x="1">Fechar</button></div>`);
-  P.querySelectorAll('[data-un]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const x=FLIST[+a.dataset.un]; pdUnlink(x); const k=ruleKey(x.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } pdClose(); commitFatura(); renderFatura(true); toast('Desvinculado — o valor voltou para a previsão'); });
-  P.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); pdClose(); const r=[...$('fList').querySelectorAll('.trow')].find(x=>+x.dataset.i===+a.dataset.go); if(r){ r.scrollIntoView({block:'center'}); r.style.outline='2px solid #7c3aed'; setTimeout(()=>r.style.outline='',1600); } });
+/* previsão → ver o que já foi abatido dela (a janela fica aberta ao desvincular/vincular de novo) */
+let PDK={j:-1,gone:[]};
+function pdShowKids(anchor,j){ PDK={j,gone:[]}; pdOpen(anchor,''); pdKidsRender(); }
+function pdKidsRender(){ const P=$('pdPop'); const p=FLIST[PDK.j]; if(!p||!p.est){ pdClose(); return; }
+  const K=pdKids(p); const ab=K.reduce((a,x)=>a+n0(x.pdv),0); const G=PDK.gone.filter(x=>!x.pd&&FLIST.includes(x));
+  const row=(x,ligado)=>{ const i=FLIST.indexOf(x); return `<div class="pdi nb" style="${ligado?'':'opacity:.6;border-style:dashed'}"><b>${esc(splitP(x.d).d)}${splitP(x.d).p?' · '+splitP(x.d).p:''}</b><span class="num">${ligado?'−'+fmt(x.pdv):'desvinculado'}</span>
+    <small>${x.dt?'compra '+fmtDM(x.dt)+' · ':''}valor do lançamento ${fmt(x.v)} · <a href="#" data-go="${i}">ir para o item</a> · ${ligado?`<a href="#" data-un="${i}" style="color:var(--red)">desvincular</a>`:`<a href="#" data-re="${i}" style="color:#6d28d9">↺ vincular de novo</a>`}</small></div>`; };
+  P.innerHTML=`<h4>⤵ Abatidos de “${esc(splitP(p.d).d)}”</h4><p>Previsto original <b>${fmt(n0(p.v)+ab)}</b> · abatido <b>${fmt(ab)}</b> · resta <b>${fmt(p.v)}</b></p>
+    <div class="pdl">${K.map(x=>row(x,true)).join('')}${G.map(x=>row(x,false)).join('')}${!K.length&&!G.length?'<p>Nenhum lançamento abatido desta previsão.</p>':''}</div>
+    <div class="pdft"><span></span><button data-x="1">Fechar</button></div>`;
+  P.querySelectorAll('[data-un]').forEach(a=>a.onclick=e=>{ e.preventDefault(); e.stopPropagation(); if(DATA[cur]?.closed) return toast('🔒 Mês fechado — reabra para editar');
+    const x=FLIST[+a.dataset.un]; const back=n0(x.pdv); pdUnlink(x); const k=ruleKey(x.d); if(k&&PDRULE[k]){ delete PDRULE[k]; savePdRule(); } if(!PDK.gone.includes(x)) PDK.gone.push(x);
+    commitFatura(); renderFatura(true); pdKidsRender(); toast(`Desvinculado — ${fmt(back)} voltou para a previsão`); });
+  P.querySelectorAll('[data-re]').forEach(a=>a.onclick=e=>{ e.preventDefault(); e.stopPropagation(); if(DATA[cur]?.closed) return toast('🔒 Mês fechado — reabra para editar');
+    const x=FLIST[+a.dataset.re]; const q=FLIST[PDK.j]; if(!q.id) q.id=newPid(); x.pd=q.id; x.pdv=0; applyPd(x); const k=ruleKey(x.d); if(k){ PDRULE[k]=ruleKey(q.d); savePdRule(); }
+    commitFatura(); renderFatura(true); pdKidsRender(); toast(`◷ ${fmt(x.pdv)} abatido de novo`); });
+  P.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const r=[...$('fList').querySelectorAll('.trow')].find(x=>+x.dataset.i===+a.dataset.go); if(r){ r.scrollIntoView({block:'center'}); r.style.outline='2px solid #7c3aed'; setTimeout(()=>r.style.outline='',1600); } });
   P.querySelector('[data-x]').onclick=pdClose; }
 function applyPd(t){ if(!t.pd) return; const par=FLIST.find(x=>x.est&&x.id===t.pd); if(!par){ t.pdv=0; return; }
   par.v=r2(n0(par.v)+n0(t.pdv)); const ded=Math.max(0,Math.min(n0(par.v),n0(t.v))); par.v=r2(n0(par.v)-ded); t.pdv=ded; }
@@ -2730,13 +2750,11 @@ $('cvGo').onclick=()=>{ const a=parseInt($('cvA').value,10), N=parseInt($('cvN')
   if(!(N>=2&&N<=72)) return toast('Total de parcelas entre 2 e 72'); if(!(a>=1&&a<=N)) return toast('A parcela deve estar entre 1 e o total'); if(!v||v<=0) return toast('Informe o valor');
   closeOv('ovConv'); convParcel(CONVI,a,N,$('cvM').value,v); };
 $('fCfg').onclick=openCfg;
+$('fMSel').onchange=e=>fGoMonth(+e.target.value);
+$('fMPrev').onclick=()=>fGoMonth(cur-1); $('fMNext').onclick=()=>fGoMonth(cur+1);
 $('fCmp').onclick=()=>openCmp(FCARD);
-$('ov').addEventListener('mousedown',e=>{ if(e.target.id==='ov') closeFatura(); });
-document.addEventListener('keydown',e=>{
-  if(e.key!=='Escape' || e.target.classList?.contains('ein')) return;
-  for(const id of ['ovAsk','ovConv','ovDue','ovCmp','ovCfg','ovImp','ovExp','ovAlert','ovCards','ovData']) if($(id).classList.contains('on')){ closeOv(id); return; }
-  if(FCARD) closeFatura();
-});
+/* clicar fora da fatura também não fecha */
+/* Esc NÃO fecha a fatura nem os formulários: só o botão ✕ / Fechar (evita perder o que estava fazendo) */
 /* ---------- NOVA DESPESA PARCELADA ---------- */
 const mkKey=(y,m)=>MES[m]+'_'+y;
 const addM=(y,m,k)=>{ const t=y*12+m+k; return [Math.floor(t/12), t%12]; };
