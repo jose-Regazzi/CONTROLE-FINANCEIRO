@@ -1629,20 +1629,35 @@ function cancelFwd(i,quitar){
   refreshAll(); renderFatura(true);
   toast(quitar?`✓ Quitação de ${fmt(extra)} lançada nesta fatura · ${n} fatura(s) seguinte(s) limpa(s)`:`✓ ${sp.d} cancelado a partir do próximo mês${n?` (${n} fatura(s))`:''}`);
 }
+/* mesmo lançamento nas faturas seguintes: recorrente de mesmo nome, ou a parcela seguinte da mesma série */
+function sameFwdMatch(t){ const sp=splitP(t.d), nb=norm(sp.d); const [a,N]=sp.p?sp.p.split('/').map(Number):[0,0];
+  return (x,k)=>{ if(x.est) return false; const q=splitP(x.d); if(norm(q.d)!==nb) return false; return sp.p ? q.p===`${a+k}/${N}` : !q.p; }; }
+function countSameDiff(i){ const t=FLIST[i], m=sameFwdMatch(t), cn=norm(FC()); let n=0;
+  for(let k=1;cur+k<DATA.length;k++){ const d=DATA[cur+k]; if(d.closed) continue; if(d.tx.some(x=>norm(x.card)===cn&&m(x,k)&&Math.abs(n0(x.v)-n0(t.v))>0.004)) n++; } return n; }
+function convSame(i){
+  const t=FLIST[i], base=splitP(t.d).d, m=sameFwdMatch(t), v=n0(t.v); let itens=0;
+  takeSnap('antes de igualar '+base+' nas faturas seguintes');
+  const n=forwardTx(FC(),(list,k)=>{ for(const x of list) if(m(x,k)&&Math.abs(n0(x.v)-v)>0.004){ x.v=v; itens++; } });
+  refreshAll(); renderFatura(true);
+  toast(n?`🟰 ${base}: ${fmt(v)} aplicado em ${n} fatura(s) seguinte(s)`:`${base} já tem ${fmt(v)} em todas as faturas seguintes`);
+}
 async function txMenu(i){
   const t=FLIST[i]; if(!t) return; if(DATA[cur]?.closed) return toast('🔒 Mês fechado — reabra para editar');
   const sp=splitP(t.d), base=sp.d||'(sem descrição)';
   let opts=[], tipo;
+  const nDif=(sp.p||t.rec)?countSameDiff(i):0;
+  const igual={t:`🟰 Igualar ${fmt(t.v)} nas faturas seguintes${nDif?` (${nDif} com valor diferente)`:' (já estão iguais)'}`,v:'same',cls:nDif?'primary':''};
   if(sp.p){ const [a,N]=sp.p.split('/').map(Number); tipo=`parcelada ${sp.p}`;
-    opts=[{t:`✂ Cancelar parcelas seguintes (${N-a} restante(s))`,v:'cancel'},{t:`💰 Quitar/antecipar: lançar ${fmt(n0(t.v)*(N-a))} nesta fatura`,v:'quitar'},
+    opts=[...(N>a?[igual]:[]),{t:`✂ Cancelar parcelas seguintes (${N-a} restante(s))`,v:'cancel'},{t:`💰 Quitar/antecipar: lançar ${fmt(n0(t.v)*(N-a))} nesta fatura`,v:'quitar'},
           {t:'🔁 Converter em recorrente (assinatura)',v:'rec'},{t:'Converter em compra única (só esta fatura)',v:'single'},{t:'✎ Alterar parcelamento…',v:'parc'}]; }
   else if(t.rec){ tipo='recorrente (assinatura)';
-    opts=[{t:'✂ Cancelar assinatura a partir do próximo mês',v:'cancel',cls:'primary'},{t:'Converter em parcelada…',v:'parc'},{t:'Converter em compra única (só esta fatura)',v:'single'}]; }
+    opts=[igual,{t:'✂ Cancelar assinatura a partir do próximo mês',v:'cancel',cls:nDif?'':'primary'},{t:'Converter em parcelada…',v:'parc'},{t:'Converter em compra única (só esta fatura)',v:'single'}]; }
   else { tipo=t.est?'previsão':'compra à vista';
     opts=[{t:'🔁 Tornar recorrente (assinatura mensal)',v:'rec',cls:'primary'},{t:'Converter em parcelada…',v:'parc'}]; }
   const op=await askChoice(base,`${tipo} · ${fmt(t.v)}\nO que deseja fazer? As faturas seguintes serão ajustadas automaticamente.`,opts,FCARD);
   if(!op) return;
   if(op==='rec') return convRec(i);
+  if(op==='same') return convSame(i);
   if(op==='single') return convSingle(i);
   if(op==='cancel') return cancelFwd(i,false);
   if(op==='quitar') return cancelFwd(i,true);
