@@ -238,6 +238,15 @@ body .wrap{max-width:1880px}
 .pcard{padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;border-radius:14px;transition:.15s}
 .pcard:hover{border-color:var(--yd);transform:translateY(-1px);background:var(--ytint)}
 .pcard .pc-ic{font-size:20px}.pcard b{font-size:13px;font-weight:900}.pcard small{font-size:10.5px;color:var(--tx3)}
+.fhbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fhcards{display:flex;gap:6px;flex-wrap:wrap}
+.fhc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--tx2);cursor:pointer}
+.fhc i{width:10px;height:10px;border-radius:3px;display:inline-block}.fhc:hover{border-color:var(--yd)}
+.fhc.on{background:#111;border-color:#111;color:var(--y)}body.dark .fhc.on{background:var(--y);color:#111}
+.fhchk{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--tx2);cursor:pointer;margin-left:6px}
+#fhSvg text{fill:var(--tx3);font-size:11px}#fhSvg rect.bar{cursor:pointer}#fhSvg rect.bar:hover{opacity:.8}
+.rtab td.clk{cursor:pointer}.rtab td.clk:hover{background:var(--ytint);text-decoration:underline}
+.rtab tr.fut td{color:var(--tx2)}.rtab tr.now td{background:var(--ytint);font-weight:800}
 .yrchips{display:flex;gap:6px;margin-bottom:10px}.yrchips button{border:1px solid var(--line);background:var(--card);font:inherit;font-size:12px;font-weight:800;padding:4px 12px;border-radius:9px;cursor:pointer}.yrchips button.on{background:#111;color:var(--y);border-color:#111}
 .glegend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:12px}.glegend span{display:inline-flex;align-items:center;gap:6px}.glegend i{width:10px;height:10px;border-radius:3px;display:inline-block}
 .rtwrap{overflow:auto;max-height:66vh}
@@ -785,7 +794,7 @@ body.locked .more{display:none}
       <div class="items" id="detItems"></div>
     </div>
     <div class="card">
-      <h3>💳 Cartões do mês <small style="font-weight:600;color:var(--tx3);font-size:11px">clique para abrir a fatura</small><button class="mini" id="txCfg" style="margin-left:auto" title="Cadastrar, renomear, apagar e configurar cartões">⚙ Configurar cartões</button></h3>
+      <h3>💳 Cartões do mês <small style="font-weight:600;color:var(--tx3);font-size:11px">clique para abrir a fatura</small><button class="mini" id="txHist" style="margin-left:auto" title="Faturas de todos os cartões mês a mês, com gráfico">📊 Faturas no tempo</button><button class="mini" id="txCfg" title="Cadastrar, renomear, apagar e configurar cartões">⚙ Configurar cartões</button></h3>
       <div class="ctiles side" id="cardTabs"></div>
       <div class="vpan">
         <div class="vph"><h3>📅 Vencimentos</h3><div class="seg" id="vSeg"><button data-v="mes">Este mês</button><button data-v="30">Próximos 30 dias</button><button data-v="atr">Atrasados</button></div></div>
@@ -967,6 +976,17 @@ body.locked .more{display:none}
 <div class="ov" id="ovRes" style="z-index:40"><div class="modal" style="width:min(1300px,100%)">
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">📋</div><div><h2>Resumo ao longo do tempo</h2><p>valores previstos · realizado quando houver · clique na linha para abrir o mês</p></div><button class="close" data-close="ovRes">✕</button></div>
   <div class="mbody"><div class="yrchips" id="resYrs"></div><div class="rtwrap" id="resTbl"></div></div></div></div>
+<div class="ov" id="ovFat" style="z-index:40"><div class="modal" style="width:min(1300px,100%)">
+  <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">📊</div><div><h2>Faturas ao longo do tempo</h2><p id="fhSub" style="text-transform:none"></p></div><button class="close" data-close="ovFat">✕</button></div>
+  <div class="mbody">
+    <div class="fhbar"><span class="seg-l">Cartão</span><div class="fhcards" id="fhCards"></div></div>
+    <div class="fhbar"><span class="seg-l">Período</span><div class="seg" id="fhPer"><button data-p="12">12 meses</button><button data-p="24">24 meses</button><button data-p="all">Tudo</button></div>
+      <label class="fhchk"><input type="checkbox" id="fhEst" checked> separar previsões</label></div>
+    <div class="pcsum" id="fhSum"></div>
+    <div class="card" style="padding:12px;margin-bottom:12px"><svg id="fhSvg" style="width:100%;height:300px"></svg><div class="glegend" id="fhLeg"></div></div>
+    <div class="rtwrap" id="fhTbl"></div>
+    <p class="hint" style="margin-top:8px">Clique numa barra ou num valor da tabela para abrir aquela fatura. Meses futuros (barras mais claras) já trazem as parcelas, recorrentes e previsões lançadas.</p>
+  </div></div></div>
 <div class="ov" id="ovParc" style="z-index:40"><div class="modal" style="width:min(1100px,100%)">
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">🧾</div><div><h2 id="parcH">Compras parceladas</h2><p id="parcSub"></p></div><button class="close" data-close="ovParc">✕</button></div>
   <div class="mbody"><div class="pcsum" id="parcSum"></div><div class="rtwrap" id="parcTbl"></div></div></div></div>
@@ -2758,6 +2778,69 @@ $('fCmp').onclick=()=>openCmp(FCARD);
 /* ---------- NOVA DESPESA PARCELADA ---------- */
 const mkKey=(y,m)=>MES[m]+'_'+y;
 const addM=(y,m,k)=>{ const t=y*12+m+k; return [Math.floor(t/12), t%12]; };
+/* ---------- FATURAS AO LONGO DO TEMPO ---------- */
+let FH={card:'TODOS',per:'24'};
+const FHC=['#111111','#ca8a04','#2563eb','#db2777','#059669','#7c3aed','#0891b2','#ea580c','#65a30d','#9333ea'];
+function fhCards(){ return allCards().filter(c=>!(CARDCFG[norm(c)]||{}).deleted); }
+function fhColor(c){ const L=fhCards(); const i=L.findIndex(x=>norm(x)===norm(c)); return FHC[(i<0?0:i)%FHC.length]; }
+function openFatHist(){ FH.card='TODOS'; renderFatHist(); openOv('ovFat'); }
+function fhMonths(){ const now=DATA.findIndex(d=>d.key===mkKey(new Date().getFullYear(),new Date().getMonth())); const c=now<0?cur:now;
+  if(FH.per==='all') return DATA.map((d,i)=>i);
+  const n=+FH.per; let a=Math.max(0,c-Math.floor(n/2)), b=Math.min(DATA.length-1,a+n-1); a=Math.max(0,b-n+1); const out=[]; for(let i=a;i<=b;i++) out.push(i); return out; }
+function fhVal(d,card){ const L=d.tx.filter(t=>card==='TODOS'||norm(t.card)===norm(card)); const est=L.filter(t=>t.est).reduce((s,t)=>s+n0(t.v),0), tot=L.reduce((s,t)=>s+n0(t.v),0); return {tot:r2(tot),est:r2(est),real:r2(tot-est),n:L.length}; }
+function renderFatHist(){
+  const cards=fhCards(); const sepE=$('fhEst').checked;
+  $('fhCards').innerHTML=`<button class="fhc ${FH.card==='TODOS'?'on':''}" data-c="TODOS">Todos</button>`+cards.map(c=>`<button class="fhc ${norm(FH.card)===norm(c)?'on':''}" data-c="${esc(c)}"><i style="background:${fhColor(c)}"></i>${esc(c)}</button>`).join('');
+  $('fhCards').querySelectorAll('.fhc').forEach(b=>b.onclick=()=>{ FH.card=b.dataset.c; renderFatHist(); });
+  document.querySelectorAll('#fhPer button').forEach(b=>{ b.classList.toggle('on',b.dataset.p===FH.per); b.onclick=()=>{ FH.per=b.dataset.p; renderFatHist(); }; });
+  const idx=fhMonths(); const nowKey=mkKey(new Date().getFullYear(),new Date().getMonth()); const nowI=DATA.findIndex(d=>d.key===nowKey);
+  const isFut=i=>nowI>=0?i>nowI:false;
+  const one=FH.card!=='TODOS';
+  // séries: por cartão (Todos) ou real × previsão (um cartão)
+  const series = one ? (sepE?[{k:'real',n:'Lançado',c:fhColor(FH.card)},{k:'est',n:'Previsão',c:'#7c3aed'}]:[{k:'tot',n:FH.card,c:fhColor(FH.card)}])
+                     : cards.filter(c=>idx.some(i=>fhVal(DATA[i],c).tot)).map(c=>({card:c,n:c,c:fhColor(c)}));
+  const cell=(i,sr)=>{ const d=DATA[i]; if(sr.card) return fhVal(d,sr.card).tot; return fhVal(d,FH.card)[sr.k]; };
+  const tots=idx.map(i=>fhVal(DATA[i],FH.card).tot);
+  // resumo
+  const past=idx.filter(i=>nowI<0||i<nowI), fut=idx.filter(i=>isFut(i));
+  const media=past.length?past.reduce((s,i)=>s+fhVal(DATA[i],FH.card).tot,0)/past.length:0;
+  const mx=idx.reduce((b,i)=>fhVal(DATA[i],FH.card).tot>(b?fhVal(DATA[b],FH.card).tot:-1)?i:b,null);
+  const atual=nowI>=0?fhVal(DATA[nowI],FH.card):null;
+  const futT=fut.reduce((s,i)=>s+fhVal(DATA[i],FH.card).tot,0), futE=fut.reduce((s,i)=>s+fhVal(DATA[i],FH.card).est,0);
+  $('fhSub').textContent=`${one?FH.card:'todos os cartões'} · ${idx.length?MES[DATA[idx[0]].m]+'/'+DATA[idx[0]].y+' a '+MES[DATA[idx[idx.length-1]].m]+'/'+DATA[idx[idx.length-1]].y:''}`;
+  $('fhSum').innerHTML=`<div class="pcs tot"><small>Fatura deste mês</small><b class="num">${atual?fmt(atual.tot):'—'}</b><span>${atual?`${atual.n} lanç.${atual.est?` · previsões ${fmt(atual.est)}`:''}`:''}</span></div>
+    <div class="pcs"><small>Média mensal (meses passados)</small><b class="num">${fmt(media)}</b><span>${past.length} mês(es) no período</span></div>
+    <div class="pcs"><small>Maior fatura</small><b class="num">${mx!=null?fmt(fhVal(DATA[mx],FH.card).tot):'—'}</b><span>${mx!=null?MES[DATA[mx].m]+'/'+DATA[mx].y:''}</span></div>
+    <div class="pcs"><small>Já comprometido nos próximos meses</small><b class="num">${fmt(futT)}</b><span>${fut.length} mês(es) · ${fmt(futT-futE)} lançado + ${fmt(futE)} previsão</span></div>`;
+  // gráfico de barras empilhadas
+  const svg=$('fhSvg'); const W=svg.clientWidth||1200, H=300, pl=64, pr=10, pt=18, pb=28; const M=Math.max(1,...tots)*1.1;
+  const y=v=>pt+(H-pt-pb)*(1-v/M); const bw=(W-pl-pr)/Math.max(1,idx.length);
+  let h=''; for(let k=0;k<=4;k++){ const v=M*k/4; h+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v>=1000?(v/1000).toFixed(1).replace('.',',')+' mil':Math.round(v)}</text>`; }
+  if(media){ h+=`<line x1="${pl}" x2="${W-pr}" y1="${y(media)}" y2="${y(media)}" stroke="var(--yd)" stroke-dasharray="5 4"/><text x="${W-pr}" y="${y(media)-4}" text-anchor="end" style="fill:var(--yd);font-weight:800">média ${fmt(media)}</text>`; }
+  idx.forEach((i,j)=>{ const x=pl+j*bw+bw*.15, w=Math.max(2,bw*.7); let acc=0; const op=isFut(i)?.45:1;
+    for(const sr of series){ const v=Math.max(0,cell(i,sr)); if(!v) continue; h+=`<rect class="bar" data-i="${i}" data-c="${esc(sr.card||FH.card)}" x="${x}" y="${y(acc+v)}" width="${w}" height="${y(acc)-y(acc+v)}" fill="${sr.c}" opacity="${op}"><title>${esc(sr.n)} — ${MES[DATA[i].m]}/${DATA[i].y}: ${fmt(v)}</title></rect>`; acc+=v; }
+    if(i===nowI) h+=`<rect x="${pl+j*bw+1}" y="${pt-6}" width="${bw-2}" height="${H-pt-pb+6}" fill="none" stroke="var(--yd)" stroke-width="1.5" rx="6"/>`;
+    if(tots[j] && (idx.length<=24 || j%2===0)) h+=`<text x="${x+w/2}" y="${y(tots[j])-4}" text-anchor="middle" style="font-size:10px">${tots[j]>=1000?(tots[j]/1000).toFixed(1).replace('.',','):Math.round(tots[j])}</text>`;
+    if(idx.length<=24 || j%2===0) h+=`<text x="${x+w/2}" y="${H-10}" text-anchor="middle">${MES[DATA[i].m].slice(0,3)}${DATA[i].m===0||j===0?'/'+String(DATA[i].y).slice(2):''}</text>`; });
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.innerHTML=h;
+  svg.querySelectorAll('rect.bar').forEach(r=>r.onclick=()=>fhOpen(+r.dataset.i, one?FH.card:r.dataset.c));
+  $('fhLeg').innerHTML=series.map(sr=>`<span><i style="background:${sr.c}"></i>${esc(sr.n)}</span>`).join('')+`<span><i style="background:var(--yd);height:2px"></i>média dos meses passados</span>`;
+  // tabela
+  const cols=one?[FH.card]:cards.filter(c=>idx.some(i=>fhVal(DATA[i],c).tot));
+  let t=`<table class="rtab"><thead><tr><th>Mês</th>${cols.map(c=>`<th><i style="display:inline-block;width:9px;height:9px;border-radius:3px;background:${fhColor(c)};margin-right:5px"></i>${esc(c)}</th>`).join('')}${one?'<th>Lançado</th><th>Previsão</th><th>Lanç.</th>':'<th>Total</th>'}<th>Variação</th></tr></thead><tbody>`;
+  let prev=null;
+  for(const i of idx){ const d=DATA[i]; const T=fhVal(d,FH.card); const dv=prev!=null&&prev? (T.tot-prev)/prev*100 : null;
+    t+=`<tr class="${i===nowI?'now':''} ${isFut(i)?'fut':''}"><td>${MES[d.m]}/${d.y}${d.closed?' 🔒':''}${i===nowI?' · atual':''}</td>`+
+      cols.map(c=>{ const v=fhVal(d,c); return `<td class="num clk" data-i="${i}" data-c="${esc(c)}" title="Abrir a fatura">${v.n?fmt(v.tot):'—'}</td>`; }).join('')+
+      (one?`<td class="num">${fmt(T.real)}</td><td class="num" style="color:#6d28d9">${T.est?fmt(T.est):'—'}</td><td>${T.n}</td>`:`<td class="num b"><b>${fmt(T.tot)}</b></td>`)+
+      `<td class="num ${dv==null?'':dv>0?'neg':'pos'}">${dv==null?'':(dv>0?'▲ +':'▼ ')+Math.round(dv)+'%'}</td></tr>`; prev=T.tot; }
+  t+=`</tbody><tfoot><tr><td>Total do período</td>${cols.map(c=>`<td class="num">${fmt(idx.reduce((s,i)=>s+fhVal(DATA[i],c).tot,0))}</td>`).join('')}${one?`<td class="num">${fmt(idx.reduce((s,i)=>s+fhVal(DATA[i],FH.card).real,0))}</td><td class="num">${fmt(idx.reduce((s,i)=>s+fhVal(DATA[i],FH.card).est,0))}</td><td></td>`:`<td class="num">${fmt(tots.reduce((a,b)=>a+b,0))}</td>`}<td></td></tr></tfoot></table>`;
+  $('fhTbl').innerHTML=t;
+  $('fhTbl').querySelectorAll('td.clk').forEach(td=>td.onclick=()=>fhOpen(+td.dataset.i,td.dataset.c));
+}
+function fhOpen(i,card){ closeOv('ovFat'); cur=i; render(); if(card&&card!=='TODOS') openFatura(card); }
+$('txHist').onclick=openFatHist; $('fhEst').onchange=renderFatHist;
+window.addEventListener('resize',()=>{ if($('ovFat').classList.contains('on')) renderFatHist(); });
 function allCards(){
   const seen=new Map();
   for(const d of DATA){ for(const it of d.sec.cartoes){ const n=it.n; if(norm(n)&&!PEOPLE.includes(norm(n))) seen.set(norm(n),n); } for(const t of d.tx) seen.set(norm(t.card),t.card); }
