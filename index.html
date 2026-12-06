@@ -870,9 +870,10 @@ body.locked .more{display:none}
 </div>
 <div class="ov" id="ovCfg" style="z-index:30">
   <div class="modal" style="width:min(680px,100%)">
-    <div class="mhead"><div class="cardico"></div><div><h2>Previsões fixas</h2><p id="cfgSub"></p></div><button class="close" data-close="ovCfg">✕</button></div>
+    <div class="mhead"><div class="cardico"></div><div><h2 id="cfgTitle">Previsões fixas</h2><p id="cfgSub"></p></div><button class="close" data-close="ovCfg">✕</button></div>
     <div class="mbody">
-      <p class="hint" style="margin:0 0 10px">Despesas que se repetem todo mês neste cartão (mercado, combustível, assinaturas…). Elas entram como <b>PREVISÃO</b> ao <b>copiar a fatura anterior</b> e nos meses gerados automaticamente, e são baixadas quando a compra real é lançada ou importada.</p>
+      <p class="hint" id="cfgHintFat" style="margin:0 0 10px;display:none">Estas são as <b>previsões desta fatura</b>, agrupadas (ex.: 4× R$ 650 = uma linha com Qtd 4). Edite à vontade — por exemplo, troque <b>4 × 650</b> por <b>1 × 2.600</b> — e clique em <b>Aplicar…</b> para escolher se vale para <b>esta fatura e as próximas</b>, <b>só as próximas</b> ou <b>só esta</b>. O valor mostrado é o <b>previsto original</b>; o que já foi abatido por compras continua abatido.</p>
+      <p class="hint" id="cfgHintStd" style="margin:0 0 10px">Despesas que se repetem todo mês neste cartão (mercado, combustível, assinaturas…). Elas entram como <b>PREVISÃO</b> ao <b>copiar a fatura anterior</b> e nos meses gerados automaticamente, e são baixadas quando a compra real é lançada ou importada.</p>
       <div class="tplrow" style="font-size:10.5px;font-weight:800;color:var(--tx3);text-transform:uppercase"><span>Descrição</span><span class="r">Qtd/mês</span><span class="r">Valor</span><span></span></div>
       <div id="cfgList" class="tlist" style="max-height:40vh"></div>
       <button class="addrow" id="cfgAdd">＋ Previsão fixa</button>
@@ -1043,7 +1044,7 @@ body.locked .more{display:none}
 </div>
 <div class="ov" id="ov">
   <div class="modal">
-    <div class="mhead"><div class="cardico"></div><div><h2 id="fTitle">Fatura</h2><p id="fSub"></p></div><button class="btn" id="fCfg" style="margin-left:auto;background:rgba(255,255,255,.1);color:#fff;border-color:transparent;box-shadow:none" title="Despesas previstas fixas deste cartão">⚙ Previsões fixas</button><button class="close" id="fClose" style="margin-left:8px" title="Fechar (Esc)">✕</button></div>
+    <div class="mhead"><div class="cardico"></div><div><h2 id="fTitle">Fatura</h2><p id="fSub"></p></div><button class="btn" id="fCfg" style="margin-left:auto;background:rgba(255,255,255,.1);color:#fff;border-color:transparent;box-shadow:none" title="Editar as previsões desta fatura e aplicar nesta e/ou nas próximas">◷ Configurar previsões</button><button class="close" id="fClose" style="margin-left:8px" title="Fechar (Esc)">✕</button></div>
     <div class="mbody">
       <div class="mk">
         <div class="card"><small>Total da fatura</small><div class="v num" id="fTot">—</div></div>
@@ -1059,6 +1060,7 @@ body.locked .more{display:none}
         <button class="btn" id="fImp" title="Importar o arquivo da fatura exportado pelo banco">⤓ Importar do banco</button>
         <button class="btn" id="fClrOk" title="Remove a marcação de conferido de todas as linhas desta fatura">⟲ Desmarcar conferidos</button>
         <button class="btn" id="fParc" title="Lançar compra parcelada neste cartão">＋ Parcelado</button>
+        <button class="btn" id="fPrevCfg" title="Editar as previsões desta fatura e aplicar nesta e/ou nas próximas">◷ Configurar previsões</button>
         <button class="btn primary" id="fPaid">✓ Marcar como paga</button>
       </div>
       <div class="fbar">
@@ -1843,10 +1845,41 @@ function groupTpl(list){ const out=[], idx={};
   for(const x of list){ const k=norm(x.d)+'|'+n0(x.v).toFixed(2)+'|'+norm(x.who||''); if(idx[k]===undefined){ idx[k]=out.length; out.push({d:x.d,v:n0(x.v),who:x.who||'',q:0}); } out[idx[k]].q+=(x.q||1); }
   return out; }
 const tplSummary=list=>groupTpl(list).map(x=>`${splitP(x.d).d}${x.q>1?' ×'+x.q:''} (${fmt(x.v)})`).join(', ');
+let CFG_FAT=false;
+/* previsto original de uma previsão = o que resta + o que já foi abatido por compras vinculadas */
+const estPlan=(t,list)=>r2(n0(t.v)+(t.id?list.filter(x=>x.pd===t.id).reduce((a,x)=>a+n0(x.pdv),0):0));
 function openCfg(){
-  const c=CARDCFG[norm(FCARD)]; CFGL=groupTpl(c&&c.prev?c.prev:[]);
-  $('cfgSub').textContent=FCARD; const inFat=$('ov').classList.contains('on'); $('cfgFrom').style.display=$('cfgApply').style.display=inFat?'':'none'; renderCfg(); openOv('ovCfg');
+  const c=CARDCFG[norm(FCARD)]; const inFat=$('ov').classList.contains('on'); CFG_FAT=inFat;
+  const est=inFat?FLIST.filter(t=>t.est):[];
+  CFGL = inFat ? groupTpl(est.map(t=>({d:splitP(t.d).d,v:estPlan(t,FLIST),who:t.who||''}))) : groupTpl(c&&c.prev?c.prev:[]);
+  const m=DATA[cur];
+  $('cfgTitle').textContent=inFat?'Configurar previsões':'Previsões fixas';
+  $('cfgSub').textContent=inFat?`${FCARD} · fatura de ${MES_NOME[m.m]} ${m.y}`:FCARD;
+  $('cfgHintFat').style.display=inFat?'':'none'; $('cfgHintStd').style.display=inFat?'none':'';
+  $('cfgFrom').textContent=inFat?'Carregar padrão do cartão':'Usar previsões desta fatura';
+  $('cfgFrom').title=inFat?'Troca a lista pelas previsões fixas salvas como padrão deste cartão':'Substitui o padrão pelas previsões que estão nesta fatura';
+  $('cfgFrom').style.display=inFat?'':'none'; $('cfgApply').style.display='none';
+  $('cfgSave').textContent=inFat?'Aplicar…':'Salvar';
+  renderCfg(); openOv('ovCfg');
 }
+/* troca as previsões de uma lista de lançamentos pelas novas, sem perder os vínculos das compras já abatidas */
+function applyPrevList(L,items,card){
+  const old=L.filter(t=>t.est); const kidsOf=e=>e.id?L.filter(x=>x.pd===e.id):[];
+  const used=new Set(); const neu=[];
+  for(const it of items){ const k=ruleKey(it.d);
+    const reuse=old.find(e=>!used.has(e)&&ruleKey(e.d)===k);
+    const o={d:it.d,v:n0(it.v),who:it.who||(reuse&&reuse.who)||'',cat:(reuse&&reuse.cat)||'',rep:(reuse&&reuse.rep)||'',card:(reuse&&reuse.card)||card,est:true};
+    if(reuse){ used.add(reuse); if(reuse.id) o.id=reuse.id; if(reuse.ok) o.ok=true; if(reuse.dt) o.dt=reuse.dt; }
+    neu.push(o); }
+  // compras ligadas a previsões que sumiram/foram agrupadas vão para a nova previsão de mesmo nome
+  for(const e of old){ if(used.has(e)) continue; const k=ruleKey(e.d); const alvo=neu.find(n=>ruleKey(n.d)===k);
+    for(const x of kidsOf(e)){ if(alvo){ if(!alvo.id) alvo.id=newPid(); x.pd=alvo.id; } else { delete x.pd; delete x.pdv; } } }
+  // valor restante = previsto − já abatido
+  for(const n of neu){ if(!n.id) continue; const ab=L.filter(x=>!x.est&&x.pd===n.id).reduce((a,x)=>a+n0(x.pdv),0); n.v=r2(Math.max(0,n0(n.v)-ab)); }
+  const rest=L.filter(t=>!t.est); L.length=0; L.push(...neu,...rest);
+  return {antes:old.length,depois:neu.length};
+}
+function cfgItems(){ const list=[]; for(const x of CFGL.filter(x=>norm(x.d))) for(let k=0;k<(x.q||1);k++) list.push({d:x.d,v:n0(x.v),who:x.who||''}); return list; }
 function renderCfg(){
   $('cfgList').innerHTML = CFGL.length ? CFGL.map((x,i)=>`<div class="tplrow" data-i="${i}"><input data-f="d" value="${esc(x.d)}" placeholder="Descrição"><input class="r num" data-f="q" type="number" min="1" max="31" value="${x.q||1}" title="Quantas vezes por mês"><input class="r num" data-f="v" inputmode="decimal" value="${fmtIn(x.v)}" placeholder="0,00"><button class="del" title="Remover">🗑</button></div>`).join('')
     : '<div class="empty">Nenhuma previsão fixa. Clique em “＋ Previsão fixa” ou em “Usar previsões desta fatura”.</div>';
@@ -1858,10 +1891,27 @@ $('cfgList').addEventListener('change',e=>{ const r=e.target.closest('.tplrow');
   else CFGL[i][f]=e.target.value.trim().toUpperCase(); renderCfg(); });
 $('cfgList').addEventListener('click',e=>{ const b=e.target.closest('.del'); if(!b) return; CFGL.splice(+b.closest('.tplrow').dataset.i,1); renderCfg(); });
 $('cfgAdd').onclick=()=>{ CFGL.push({d:'',v:0,who:'ZE',q:1}); renderCfg(); const ins=$('cfgList').querySelectorAll('input[data-f=d]'); ins[ins.length-1]?.focus(); };
-$('cfgFrom').onclick=()=>{ const e=FLIST.filter(t=>t.est); if(!e.length) return toast('Esta fatura não tem previsões'); CFGL=groupTpl(e.map(t=>({d:splitP(t.d).d,v:n0(t.v),who:t.who||''}))); renderCfg(); };
+$('cfgFrom').onclick=()=>{ if(CFG_FAT){ const c=CARDCFG[norm(FCARD)]; if(!c||!c.prev||!c.prev.length) return toast('Este cartão não tem previsões fixas salvas'); CFGL=groupTpl(c.prev); renderCfg(); return toast('Padrão do cartão carregado — clique em Aplicar… para usar'); }
+  const e=FLIST.filter(t=>t.est); if(!e.length) return toast('Esta fatura não tem previsões'); CFGL=groupTpl(e.map(t=>({d:splitP(t.d).d,v:n0(t.v),who:t.who||''}))); renderCfg(); };
 function saveCfg(){ const list=[]; for(const x of CFGL.filter(x=>norm(x.d))) for(let k=0;k<(x.q||1);k++) list.push({d:x.d,v:n0(x.v),who:x.who||''});
   const c=CARDCFG[norm(FCARD)]||{name:FCARD}; c.name=c.name||FCARD; c.prev=list; CARDCFG[norm(FCARD)]=c; saveCards(); }
-$('cfgSave').onclick=()=>{ saveCfg(); closeOv('ovCfg'); toast('✓ Previsões fixas de '+FCARD+' salvas'); };
+$('cfgSave').onclick=async()=>{
+  if(!CFG_FAT){ saveCfg(); closeOv('ovCfg'); return toast('✓ Previsões fixas de '+FCARD+' salvas'); }
+  const items=cfgItems(); const m=DATA[cur]; const lockAtual=!!m.closed;
+  const futN=DATA.slice(cur+1).filter(d=>!d.closed).length;
+  const tot=items.reduce((a,x)=>a+n0(x.v),0);
+  const op=await askChoice('Aplicar previsões',`${items.length} previsão(ões) · total ${fmt(tot)} por fatura.\n\nOnde aplicar?${lockAtual?'\n(esta fatura está fechada — só é possível aplicar nas próximas)':''}`,
+    [ ...(lockAtual?[]:[{t:`Esta fatura e as próximas (${futN} mês(es))`,v:'ambas'}]), {t:'Somente nas próximas faturas',v:'prox'}, ...(lockAtual?[]:[{t:'Somente nesta fatura',v:'atual'}]) ],
+    'previsões do cartão '+FCARD);
+  if(!op) return;
+  takeSnap('antes de configurar previsões '+FCARD+' '+m.key);
+  let nM=0;
+  if(op!=='prox'){ applyPrevList(FLIST,items,FCARD); commitFatura(); nM++; }
+  if(op!=='atual'){ saveCfg(); nM+=forwardFrom(cur,FCARD,L=>{ applyPrevList(L,items,FCARD); }); refreshAll(); }
+  closeOv('ovCfg'); if(FCARD) renderFatura(true);
+  toast(`✓ Previsões aplicadas ${op==='ambas'?'nesta fatura e nas próximas':op==='prox'?'nas próximas faturas':'somente nesta fatura'} (${nM} fatura(s))${op!=='atual'?' · padrão do cartão atualizado':''}`);
+};
+$('fPrevCfg').onclick=openCfg;
 $('cfgApply').onclick=()=>{ if(DATA[cur]?.closed) return toast('🔒 Mês fechado — reabra para editar'); saveCfg();
   const add=tplAdds(FCARD,FLIST); if(!add.length){ closeOv('ovCfg'); return toast('Todas as previsões fixas já estão nesta fatura'); }
   FLIST.push(...add); commitFatura(); closeOv('ovCfg'); renderFatura(true); toast(`✓ ${add.length} previsão(ões) incluída(s) nesta fatura`); };
