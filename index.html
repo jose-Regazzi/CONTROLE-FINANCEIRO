@@ -513,7 +513,7 @@ body.locked .pcin{pointer-events:none}
 .fbar select:focus{border-color:var(--yd)}
 .mini.cpy{color:var(--tx);background:var(--card)}
 body.locked #copyPrev{display:none}
-.mk2{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:-4px 0 14px}
+.mk2{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:-4px 0 14px}
 .mk2 .dc{padding:10px 12px;display:grid;gap:2px;cursor:pointer;transition:.15s}
 .mk2 .dc:hover{border-color:var(--yd)}
 .mk2 .dc.on{border-color:#111;box-shadow:0 0 0 1.5px #111}
@@ -2496,9 +2496,11 @@ function renderFatura(rows){
   { const pp=t=>{ const p=splitP(t.d).p; return p?p.split('/').map(Number):null; };
     const par=FLIST.filter(t=>!t.est&&pp(t)), recL=FLIST.filter(t=>t.rec&&!pp(t)), vis=FLIST.filter(t=>!t.est&&!pp(t)&&!t.rec), est=FLIST.filter(t=>t.est), okL=FLIST.filter(t=>t.ok);
     const S=a=>a.reduce((s,t)=>s+n0(t.v),0), fut=par.reduce((s,t)=>{ const [a,n]=pp(t); return s+n0(t.v)*(n-a); },0);
+    const fimL=par.filter(t=>{ const [a,n]=pp(t); return n>1&&a===n; });
     const tot=S(FLIST)||1, bar=(v,c)=>`<div class="bar"><i style="width:${Math.min(100,v/tot*100)}%;background:${c}"></i></div>`;
     $('fDash').innerHTML=`
       <div class="card dc" data-f="parc"><small>💳 Parceladas</small><b class="num">${fmt(S(par))}</b><span>${par.length} item(ns) · faltam <b>${fmt(fut)}</b> nas próximas faturas</span>${bar(S(par),'var(--k)')}</div>
+      <div class="card dc" data-f="fim" title="Última parcela nesta fatura — a partir da próxima, este valor deixa de ser cobrado"><small>🏁 Encerram no mês</small><b class="num" style="color:var(--green)">${fmt(S(fimL))}</b><span>${fimL.length} parcela(s) final(is) · a próxima fatura fica <b>${fmt(S(fimL))}</b> menor</span>${bar(S(fimL),'var(--green)')}</div>
       <div class="card dc" data-f="recs"><small>🔁 Recorrentes</small><b class="num">${fmt(S(recL))}</b><span>${recL.length} assinatura(s) · ${fmt(S(recL)*12)}/ano</span>${bar(S(recL),'#0891b2')}</div>
       <div class="card dc" data-f="vista"><small>🛒 À vista (reais)</small><b class="num">${fmt(S(vis))}</b><span>${vis.length} item(ns)</span>${bar(S(vis),'var(--yd)')}</div>
       <div class="card dc" data-f="est"><small>◷ Previsões</small><b class="num">${fmt(S(est))}</b><span>${est.length} item(ns) ainda estimados</span>${bar(S(est),'#7c3aed')}</div>
@@ -2526,7 +2528,7 @@ function renderFatura(rows){
   const q=norm($('fSearch').value);
   const F=$('fFilt').value, SO=$('fSort').value;
   const pp=t=>{ const p=splitP(t.d).p; if(!p) return null; const [a,n]=p.split('/').map(Number); return {a,n,rest:n-a}; };
-  const flt=t=>F==='all'||(F==='rep'&&t.rep)||(F.startsWith('cat:')&&norm(t.cat)===norm(F.slice(4)))||(F==='est'&&t.est)||(F==='real'&&!t.est)||(F==='parc'&&pp(t))||(F==='recs'&&t.rec)||(F==='vista'&&!pp(t)&&!t.rec)||(F==='pend'&&!t.ok)||(F==='ok'&&t.ok);
+  const flt=t=>F==='all'||(F==='rep'&&t.rep)||(F.startsWith('cat:')&&norm(t.cat)===norm(F.slice(4)))||(F==='est'&&t.est)||(F==='real'&&!t.est)||(F==='parc'&&pp(t))||(F==='fim'&&!t.est&&pp(t)&&pp(t).n>1&&pp(t).rest===0)||(F==='recs'&&t.rec)||(F==='vista'&&!pp(t)&&!t.rec)||(F==='pend'&&!t.ok)||(F==='ok'&&t.ok);
   const byV=(a,b)=>n0(FLIST[b].v)-n0(FLIST[a].v);
   const cmp={prev:(a,b)=>(FLIST[b].est-FLIST[a].est)||(a-b), val:byV, data:(a,b)=>(FLIST[b].est-FLIST[a].est)||String(FLIST[b].dt||'').localeCompare(String(FLIST[a].dt||''))||(a-b),
     desc:(a,b)=>splitP(FLIST[a].d).d.localeCompare(splitP(FLIST[b].d).d,'pt-BR'),
