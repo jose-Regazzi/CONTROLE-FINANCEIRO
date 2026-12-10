@@ -258,6 +258,58 @@ body .wrap{max-width:1880px}
 .rtab tbody tr{cursor:pointer}.rtab tbody tr:hover{background:var(--ytint)}.rtab tr.cur{background:var(--ytint);box-shadow:inset 3px 0 0 var(--y)}.rtab tr.cl td{color:var(--tx2)}
 .rtab tfoot td{font-weight:900;border-top:2px solid var(--line);border-bottom:0}
 .pcsum{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+/* ===== simulador de investimentos ===== */
+.simg{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
+.simg>*{min-width:0}
+.simp{padding:14px;display:grid;gap:14px;position:sticky;top:0}
+.simsec{display:grid;gap:8px}
+.simsec>h4{margin:0;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.7px;color:var(--tx3);display:flex;align-items:center;gap:6px}
+.simsec>h4:after{content:"";flex:1;height:1px;background:var(--line)}
+.sf{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--tx2)}
+.sf small{display:block;font-size:10.5px;font-weight:600;color:var(--tx3)}
+.sinp{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;min-width:0}
+.sinp:focus-within{border-color:var(--yd);box-shadow:0 0 0 3px var(--ytint)}
+.sinp span{font-size:11px;font-weight:800;color:var(--tx3);flex:none}
+.sinp input,.sinp select{border:0;background:transparent;font:inherit;font-weight:800;color:var(--tx);padding:7px 4px;width:100%;min-width:0;text-align:right;outline:none}
+.sinp select{text-align:left;cursor:pointer}
+.schips{display:flex;flex-wrap:wrap;gap:4px}
+.schip{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 8px;font:inherit;font-size:11px;font-weight:800;color:var(--tx2);cursor:pointer}
+.schip:hover{border-color:var(--yd)}.schip.on{background:#111;color:var(--y);border-color:#111}
+body.dark .schip.on{background:var(--y);color:#111}
+.spull{border:1px dashed rgba(21,128,61,.45);background:rgba(21,128,61,.06);color:var(--green);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;text-align:left}
+.spull:hover{background:rgba(21,128,61,.12)}
+.sassets{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:6px;display:grid;gap:2px;max-height:220px;overflow:auto}
+.sasset{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:6px;align-items:center;font-size:12px;padding:4px 6px;border-radius:7px;cursor:pointer}
+.sasset:hover{background:var(--card2)}.sasset b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saps{display:grid;gap:4px}
+.sap{display:grid;grid-template-columns:minmax(0,1fr) 110px 26px;gap:4px;align-items:center}
+.sap input{border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-size:12px;font-weight:700;color:var(--tx);padding:5px 6px;min-width:0}
+.sap input.v{text-align:right}
+.sap button{border:0;background:transparent;color:var(--red);font-weight:900;cursor:pointer;font-size:14px}
+.saddb{border:1px dashed var(--line);background:transparent;border-radius:8px;padding:6px;font:inherit;font-size:12px;font-weight:800;color:var(--tx2);cursor:pointer}
+.saddb:hover{border-color:var(--yd);color:var(--tx)}
+.srange{width:100%;accent-color:#ca8a04}
+.shero{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.shc{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 12px;display:grid;gap:2px;min-width:0}
+.shc small{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shc b{font-size:19px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shc span{font-size:11px;color:var(--tx3)}
+.shc.main{background:linear-gradient(135deg,#111,#2a2a2a);border-color:#111;color:#fff}.shc.main small{color:#bbb}.shc.main b{color:var(--y);font-size:23px}.shc.main span{color:#ccc}
+.shc.gr b{color:var(--green)}
+.schart{position:relative;padding:12px 12px 6px;margin-bottom:12px}
+.schart svg{width:100%;height:320px;display:block}
+.stip{position:absolute;pointer-events:none;background:#111;color:#fff;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.55;box-shadow:0 10px 26px rgba(0,0,0,.3);display:none;z-index:2;min-width:190px}
+.stip b{color:var(--y)}.stip .r{display:flex;justify-content:space-between;gap:12px}
+.ssens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.ssv{border:1px solid var(--line);border-radius:11px;padding:7px 9px;background:var(--card);cursor:pointer;display:grid;gap:3px}
+.ssv small{font-size:10.5px;font-weight:900;color:var(--tx3)}.ssv b{font-size:13px;font-weight:900}
+.ssv i{display:block;height:5px;border-radius:9px;background:var(--green);opacity:.75}
+.ssv.on{border-color:#111;box-shadow:0 0 0 1.5px #111}.ssv:hover{border-color:var(--yd)}
+.sreal{border:1px solid rgba(202,138,4,.4);background:var(--ytint);border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.sreal b.pos{color:var(--green)}.sreal b.neg{color:var(--red)}
+.ssc{display:flex;gap:6px;flex-wrap:wrap}
+.ssc .schip{display:inline-flex;gap:6px;align-items:center}.ssc .schip em{font-style:normal;color:var(--red);font-weight:900}
+@media(max-width:1000px){.simg{grid-template-columns:1fr}.simp{position:static}.shero{grid-template-columns:repeat(2,minmax(0,1fr))}.ssens{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pcs{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;min-width:150px}
 .pcs small{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--tx3)}.pcs b.num{font-size:16px;font-weight:900}.pcs span{font-size:11px;color:var(--tx3)}.pcs span b{color:var(--tx)}
 .pcs.tot{background:#111;border-color:#111}.pcs.tot small{color:var(--y)}.pcs.tot b.num{color:#fff}.pcs.tot span{color:#aaa}.pcs.tot span b{color:var(--y)}
@@ -778,6 +830,7 @@ body.locked .more{display:none}
       <div class="card pcard" data-p="graf"><span class="pc-ic">📊</span><b>Gráficos</b><small>categorias no ano</small></div>
       <div class="card pcard" data-p="evo"><span class="pc-ic">📈</span><b>Evolução</b><small>entradas × despesas</small></div>
       <div class="card pcard" data-p="res"><span class="pc-ic">📋</span><b>Resumo</b><small>previsto mês a mês</small></div>
+      <div class="card pcard" data-p="sim"><span class="pc-ic">🌱</span><b>Simulador</b><small>rendimento de investimentos</small></div>
     </div>
     <div class="card compc">
       <h3>🧭 Composição das despesas <span class="pill" id="compMode">realizado</span><button class="mini" id="catBtn" style="margin-left:8px">🏷️ Custos por categoria</button></h3>
@@ -990,6 +1043,53 @@ body.locked .more{display:none}
 <div class="ov" id="ovParc" style="z-index:40"><div class="modal" style="width:min(1100px,100%)">
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">🧾</div><div><h2 id="parcH">Compras parceladas</h2><p id="parcSub"></p></div><button class="close" data-close="ovParc">✕</button></div>
   <div class="mbody"><div class="pcsum" id="parcSum"></div><div class="rtwrap" id="parcTbl"></div></div></div></div>
+<div class="ov" id="ovSim" style="z-index:40"><div class="modal" style="width:min(1360px,100%)">
+  <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">🌱</div><div><h2>Simulador de investimentos</h2><p style="text-transform:none">estimativa independente · não altera seus lançamentos</p></div><button class="close" data-close="ovSim">✕</button></div>
+  <div class="mbody"><div class="simg">
+    <div class="card simp" id="simP">
+      <div class="simsec"><h4>Ponto de partida</h4>
+        <label class="sf">Começar em<span class="sinp"><input type="month" id="sIni" style="text-align:left"></span></label>
+        <label class="sf">Já investido<span class="sinp"><span>R$</span><input id="sV0" inputmode="decimal"></span></label>
+        <button class="spull" id="sPull" type="button">↧ Puxar dos meus investimentos</button>
+        <div class="sassets" id="sAssets" style="display:none"></div>
+      </div>
+      <div class="simsec"><h4>Aportes</h4>
+        <label class="sf">Aporte mensal<span class="sinp"><span>R$</span><input id="sAp" inputmode="decimal"></span></label>
+        <button class="spull" id="sPullAp" type="button" style="font-size:11.5px">↧ Usar minha média real de aportes</button>
+        <label class="sf"><span>Reajuste do aporte<small>aumenta todo ano</small></span><span class="sinp"><input id="sReaj" inputmode="decimal"><span>% a.a.</span></span></label>
+        <label class="sf"><span>Aporte extra anual<small>ex.: 13º, PLR, bônus</small></span><span class="sinp"><span>R$</span><input id="sEx" inputmode="decimal"></span></label>
+        <label class="sf">no mês de<span class="sinp"><select id="sExM"></select></span></label>
+        <div class="saps" id="sAps"></div>
+        <button class="saddb" id="sApAdd" type="button">＋ Aporte ou retirada avulsa</button>
+      </div>
+      <div class="simsec"><h4>Rentabilidade</h4>
+        <label class="sf">Rendimento bruto<span class="sinp"><input id="sTx" inputmode="decimal"><span>% a.a.</span></span></label>
+        <div class="schips" id="sTxC"></div>
+        <label class="sf"><span>Imposto de renda<small>sobre o lucro, no resgate</small></span><span class="sinp"><input id="sIr" inputmode="decimal"><span>%</span></span></label>
+        <div class="schips" id="sIrC"></div>
+        <label class="sf"><span>Inflação (IPCA)<small>para valores de hoje</small></span><span class="sinp"><input id="sIpca" inputmode="decimal"><span>% a.a.</span></span></label>
+      </div>
+      <div class="simsec"><h4>Prazo e meta</h4>
+        <label class="sf">Prazo<span class="sinp"><input id="sAnos" inputmode="numeric"><span>anos</span></span></label>
+        <input type="range" class="srange" id="sAnosR" min="1" max="40">
+        <label class="sf"><span>Meta<small>em valores de hoje (opcional)</small></span><span class="sinp"><span>R$</span><input id="sMeta" inputmode="decimal"></span></label>
+        <label class="fhchk" style="margin:0"><input type="checkbox" id="sReal"> comparar com meu patrimônio real</label>
+      </div>
+      <div class="simsec"><h4>Cenários salvos</h4>
+        <div class="ssc" id="sSc"></div>
+        <button class="saddb" id="sScSave" type="button">💾 Salvar este cenário</button>
+      </div>
+    </div>
+    <div>
+      <div class="shero" id="sHero"></div>
+      <div class="sreal" id="sRealBox" style="display:none"></div>
+      <div class="card schart"><svg id="sSvg"></svg><div class="stip" id="sTip"></div><div class="glegend" id="sLeg"></div></div>
+      <div class="seg-l" style="margin:0 0 6px">E se o rendimento for diferente? <span style="text-transform:none;font-weight:600">(líquido em valores de hoje ao final do prazo — clique para usar)</span></div>
+      <div class="ssens" id="sSens"></div>
+      <div class="rtwrap" id="sTbl" style="max-height:420px"></div>
+      <p class="hint" style="margin-top:8px">Simulação com juros compostos mensais (taxa anual convertida para mensal). O IR é estimado sobre o lucro total no resgate; “valores de hoje” descontam a inflação informada. É uma estimativa — rendimentos reais variam.</p>
+    </div>
+  </div></div></div></div>
 <div class="pdpop" id="pdPop"></div>
 <div class="catpop" id="catPop"><input id="cpQ" placeholder="Buscar ou criar categoria…" autocomplete="off"><div id="cpL"></div><div class="cpf"><button id="cpClr">✕ Sem categoria</button><button id="cpCfg">⚙ Gerenciar</button></div></div>
 <div class="ov" id="ovCats" style="z-index:57">
@@ -2260,8 +2360,146 @@ const PANEL={ovGraf:renderGraf,ovRes:renderRes,ovParc:renderParc};
 $('catBtn').onclick=()=>{ renderDonut(); openOv('ovCat'); };
 document.querySelectorAll('.pcard').forEach(el=>el.onclick=()=>{ const p=el.dataset.p; PYR=null;
   if(p==='evo'){ openOv('ovEvo'); setTimeout(renderChart,30); }
+  else if(p==='sim'){ openSim(); }
   else if(p==='cat'){ renderDonut(); openOv('ovCat'); }
   else { if(p==='parc'||p==='rec') PMODE=p; const id={graf:'ovGraf',res:'ovRes',parc:'ovParc',rec:'ovParc'}[p]; openOv(id); setTimeout(PANEL[id],30); } });
+/* =================== SIMULADOR DE INVESTIMENTOS ===================
+   Dados próprios (localStorage cf_invsim + backup.invsim). Campos só são ADICIONADOS;
+   simNorm() completa qualquer versão antiga com valores padrão. */
+const SIM_DEF={v:1,ini:'',v0:0,ap:0,reaj:0,ex:0,exM:11,aps:[],tx:12,ir:17.5,ipca:4,anos:10,meta:0,real:true};
+function simNorm(o){ o=(o&&typeof o==='object')?o:{}; const p={...SIM_DEF,...(o.p||{})}; p.aps=Array.isArray(p.aps)?p.aps.filter(a=>a&&typeof a==='object').map(a=>({m:String(a.m||''),v:n0(a.v)})):[];
+  return {v:1,p,sc:Array.isArray(o.sc)?o.sc.filter(x=>x&&x.nome).map(x=>({nome:String(x.nome),p:{...SIM_DEF,...(x.p||{})}})):[]}; }
+let INVSIM=simNorm(null); try{ INVSIM=simNorm(JSON.parse(localStorage.getItem('cf_invsim')||'null')); }catch(e){}
+const saveSim=()=>{ try{ localStorage.setItem('cf_invsim',JSON.stringify(INVSIM)); }catch(e){} };
+const ymKey=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
+const ymNow=()=>{ const d=new Date(); return ymKey(d.getFullYear(),d.getMonth()); };
+const pNum=t=>{ let x=String(t??'').trim().replace(/^R\$\s*/,''); if(/^-?\d{1,3}(\.\d{3})+$/.test(x)) x=x.replace(/\./g,''); const v=parseBR(x); return isFinite(v)?v:0; }; // 500.000 = quinhentos mil
+/* histórico real: total investido e aportes líquidos por mês (só meses até hoje) */
+function simRealHist(){ const out={}, hoje=ymNow();
+  for(const m of DATA){ const k=ymKey(m.y,m.m); if(k>hoje||!(m.inv||[]).length) continue;
+    out[k]={tot:r2(m.inv.reduce((s,a)=>s+n0(a.atual),0)), ap:r2(m.inv.reduce((s,a)=>s+n0(a.ap)-n0(a.ret),0))}; }
+  return out; }
+function simRun(p){
+  const i=Math.pow(1+n0(p.tx)/100,1/12)-1, ir=n0(p.ir)/100, inf=n0(p.ipca)/100, n=Math.max(1,Math.min(600,Math.round(n0(p.anos)*12)));
+  const [y0,m0]=(p.ini||ymNow()).split('-').map(Number); const extra={}; for(const a of p.aps){ if(a.m) extra[a.m]=(extra[a.m]||0)+n0(a.v); }
+  const rows=[]; let bal=n0(p.v0), inv=n0(p.v0);
+  for(let k=0;k<=n;k++){ const d=new Date(y0,m0-1+k,1), key=ymKey(d.getFullYear(),d.getMonth());
+    let ap=0, juros=0;
+    if(k>0){ juros=bal*i; ap=n0(p.ap)*Math.pow(1+n0(p.reaj)/100,Math.floor((k-1)/12)); if(n0(p.ex)&&d.getMonth()===+p.exM) ap+=n0(p.ex); }
+    ap+=extra[key]||0; if(bal+juros+ap<0) ap=-(bal+juros);
+    bal+=juros+ap; inv+=ap;
+    const lucro=Math.max(0,bal-inv), liq=bal-lucro*ir, hoje=liq/Math.pow(1+inf,k/12);
+    rows.push({k,key,y:d.getFullYear(),m:d.getMonth(),ap,juros,bal,inv,liq,hoje}); }
+  const last=rows[rows.length-1];
+  const nLiqA=n0(p.tx)/100*(1-ir), realA=(1+nLiqA)/(1+inf)-1; const renda=last.hoje*(Math.pow(1+realA,1/12)-1);
+  const meta=n0(p.meta)>0?rows.find(r=>r.hoje>=n0(p.meta)):null;
+  return {rows,last,renda,meta,i};
+}
+const SIMMES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ymBR=k=>{ const [y,m]=k.split('-'); return SIMMES[+m-1]+'/'+y; };
+function simFill(){ const p=INVSIM.p; $('sIni').value=p.ini||ymNow(); $('sV0').value=fmtIn(n0(p.v0)); $('sAp').value=fmtIn(n0(p.ap)); $('sReaj').value=fmtIn(n0(p.reaj)); $('sEx').value=fmtIn(n0(p.ex));
+  $('sExM').innerHTML=MES_NOME.map((n,i)=>`<option value="${i}" ${+p.exM===i?'selected':''}>${n}</option>`).join('');
+  $('sTx').value=fmtIn(n0(p.tx)); $('sIr').value=fmtIn(n0(p.ir)); $('sIpca').value=fmtIn(n0(p.ipca)); $('sAnos').value=n0(p.anos); $('sAnosR').value=n0(p.anos); $('sMeta').value=n0(p.meta)?fmtIn(n0(p.meta)):''; $('sReal').checked=!!p.real;
+  simAps(); }
+function simAps(){ $('sAps').innerHTML=INVSIM.p.aps.map((a,j)=>`<div class="sap" data-j="${j}"><input type="month" class="m" value="${esc(a.m)}"><input class="v" inputmode="decimal" value="${fmtIn(n0(a.v))}" title="Use valor negativo para retirada"><button type="button" title="Remover">✕</button></div>`).join(''); }
+function simRead(){ const p=INVSIM.p;
+  p.ini=$('sIni').value||ymNow(); p.v0=pNum($('sV0').value); p.ap=pNum($('sAp').value); p.reaj=pNum($('sReaj').value); p.ex=pNum($('sEx').value); p.exM=+$('sExM').value;
+  p.tx=pNum($('sTx').value); p.ir=Math.min(100,Math.max(0,pNum($('sIr').value))); p.ipca=pNum($('sIpca').value); p.anos=Math.max(1,Math.min(50,Math.round(pNum($('sAnos').value)||1))); p.meta=pNum($('sMeta').value); p.real=$('sReal').checked;
+  p.aps=[...$('sAps').querySelectorAll('.sap')].map(r=>({m:r.querySelector('.m').value,v:pNum(r.querySelector('.v').value)}));
+  saveSim(); }
+function openSim(){ simFill(); openOv('ovSim'); setTimeout(renderSim,30); }
+function renderSim(){
+  const p=INVSIM.p, R=simRun(p), L=R.last;
+  // presets
+  $('sTxC').innerHTML=[6,8,10,12,14,16].map(v=>`<button type="button" class="schip ${Math.abs(n0(p.tx)-v)<1e-9?'on':''}" data-v="${v}">${v}%</button>`).join('');
+  $('sIrC').innerHTML=[[0,'isento'],[15,'15%'],[17.5,'17,5%'],[22.5,'22,5%']].map(([v,t])=>`<button type="button" class="schip ${Math.abs(n0(p.ir)-v)<1e-9?'on':''}" data-v="${v}">${t}</button>`).join('');
+  $('sTxC').querySelectorAll('.schip').forEach(b=>b.onclick=()=>{ $('sTx').value=fmtIn(+b.dataset.v); simRead(); renderSim(); });
+  $('sIrC').querySelectorAll('.schip').forEach(b=>b.onclick=()=>{ $('sIr').value=fmtIn(+b.dataset.v); simRead(); renderSim(); });
+  // cenários
+  $('sSc').innerHTML=INVSIM.sc.length?INVSIM.sc.map((c,j)=>`<span class="schip" data-j="${j}" title="Carregar este cenário">${esc(c.nome)} <em data-del="${j}" title="Excluir">✕</em></span>`).join(''):'<span class="hint" style="margin:0">Nenhum cenário salvo.</span>';
+  $('sSc').querySelectorAll('.schip').forEach(b=>b.onclick=e=>{ const d=e.target.closest('[data-del]');
+    if(d){ e.stopPropagation(); const c=INVSIM.sc[+d.dataset.del]; INVSIM.sc.splice(+d.dataset.del,1); saveSim(); renderSim(); return toast('Cenário “'+c.nome+'” excluído'); }
+    const c=INVSIM.sc[+b.dataset.j]; INVSIM.p={...SIM_DEF,...JSON.parse(JSON.stringify(c.p))}; saveSim(); simFill(); renderSim(); toast('Cenário “'+c.nome+'” carregado'); });
+  // cartões de resultado
+  const anos=n0(p.anos), juros=L.bal-L.inv, mult=L.inv>0?L.bal/L.inv:0;
+  $('sHero').innerHTML=`
+    <div class="shc main"><small>Patrimônio em ${ymBR(L.key)}</small><b class="num">${fmt(L.bal)}</b><span>bruto · ${anos} ano(s)</span></div>
+    <div class="shc"><small>Total que você investe</small><b class="num">${fmt(L.inv)}</b><span>${fmt(n0(p.v0))} inicial + aportes</span></div>
+    <div class="shc gr"><small>Juros ganhos</small><b class="num">${fmt(juros)}</b><span>${mult?'dinheiro × '+mult.toLocaleString('pt-BR',{maximumFractionDigits:2}):''}</span></div>
+    <div class="shc"><small>Líquido após IR</small><b class="num">${fmt(L.liq)}</b><span>IR estimado ${fmt(L.bal-L.liq)}</span></div>
+    <div class="shc"><small>Em valores de hoje</small><b class="num">${fmt(L.hoje)}</b><span>descontando ${fmtIn(n0(p.ipca))}% a.a. de inflação</span></div>
+    <div class="shc gr"><small>Renda mensal possível</small><b class="num">${fmt(R.renda)}</b><span>sem consumir o principal (valores de hoje)</span></div>
+    <div class="shc"><small>Rendimento</small><b class="num">${(R.i*100).toLocaleString('pt-BR',{maximumFractionDigits:3})}% a.m.</b><span>${fmtIn(n0(p.tx))}% a.a. bruto</span></div>
+    <div class="shc ${R.meta?'gr':''}"><small>Meta</small><b class="num">${n0(p.meta)>0?(R.meta?ymBR(R.meta.key):'não atinge'):'—'}</b><span>${n0(p.meta)>0?(R.meta?'em '+Math.floor(R.meta.k/12)+' ano(s) e '+(R.meta.k%12)+' mês(es)':'faltam '+fmt(n0(p.meta)-L.hoje)+' (hoje)'):'defina uma meta ao lado'}</span></div>`;
+  // comparação com o real
+  const H=simRealHist(); const realPts=p.real?R.rows.filter(r=>H[r.key]).map(r=>({...r,real:H[r.key].tot})):[];
+  if(realPts.length){ const u=realPts[realPts.length-1], dif=u.real-u.bal;
+    $('sRealBox').style.display=''; $('sRealBox').innerHTML=`<span>📍 <b>Real × planejado</b> em ${ymBR(u.key)}</span><span>real <b>${fmt(u.real)}</b></span><span>planejado <b>${fmt(u.bal)}</b></span><span>diferença <b class="${dif>=0?'pos':'neg'}">${dif>=0?'+':''}${fmt(dif)}</b> ${Math.abs(dif)<1?'— exatamente no plano':dif>0?'— à frente do plano 🎉':'— abaixo do plano'}</span>`; }
+  else { $('sRealBox').style.display=p.real?'':'none'; $('sRealBox').innerHTML=p.real?'📍 Sem histórico real de investimentos dentro do período simulado (ajuste “Começar em” para um mês que já passou).':''; }
+  // gráfico
+  simChart(R,realPts,p);
+  // sensibilidade
+  const deltas=[-4,-2,0,2,4].map(d=>Math.max(0,n0(p.tx)+d)); const vals=deltas.map(t=>simRun({...p,tx:t}).last.hoje); const mx=Math.max(1,...vals);
+  $('sSens').innerHTML=deltas.map((t,j)=>`<div class="ssv ${j===2?'on':''}" data-t="${t}"><small>${fmtIn(t)}% a.a.</small><b class="num">${fmt(vals[j])}</b><i style="width:${Math.max(4,vals[j]/mx*100)}%"></i></div>`).join('');
+  $('sSens').querySelectorAll('.ssv').forEach(b=>b.onclick=()=>{ $('sTx').value=fmtIn(+b.dataset.t); simRead(); renderSim(); });
+  // tabela ano a ano
+  const by=[]; for(const r of R.rows){ if(r.k===0) continue; let g=by[by.length-1]; if(!g||g.y!==r.y){ g={y:r.y,ap:0,j:0,last:r}; by.push(g); } g.ap+=r.ap; g.j+=r.juros; g.last=r; }
+  const rr=k=>{ const x=H[k]; return x?fmt(x.tot):''; };
+  $('sTbl').innerHTML=`<table class="rtab"><thead><tr><th>Ano</th><th>Aportes no ano</th><th>Juros no ano</th><th>Total investido</th><th>Patrimônio bruto</th><th>Líquido após IR</th><th>Em valores de hoje</th>${realPts.length?'<th>Real</th>':''}</tr></thead><tbody>`+
+    by.map(g=>`<tr class="${g.y===new Date().getFullYear()?'now':''}"><td><b>${g.y}</b> <small style="color:var(--tx3)">até ${SIMMES[g.last.m]}</small></td><td>${fmt(g.ap)}</td><td style="color:var(--green)">${fmt(g.j)}</td><td>${fmt(g.last.inv)}</td><td class="b">${fmt(g.last.bal)}</td><td>${fmt(g.last.liq)}</td><td>${fmt(g.last.hoje)}</td>${realPts.length?`<td>${rr(g.last.key)||[...R.rows].reverse().filter(r=>r.y===g.y&&H[r.key]).map(r=>fmt(H[r.key].tot))[0]||''}</td>`:''}</tr>`).join('')+
+    `</tbody><tfoot><tr><td>Total</td><td>${fmt(by.reduce((a,g)=>a+g.ap,0))}</td><td>${fmt(by.reduce((a,g)=>a+g.j,0))}</td><td>${fmt(L.inv)}</td><td>${fmt(L.bal)}</td><td>${fmt(L.liq)}</td><td>${fmt(L.hoje)}</td>${realPts.length?'<td></td>':''}</tr></tfoot></table>`;
+}
+function simChart(R,realPts,p){
+  const svg=$('sSvg'), W=svg.clientWidth||900, Hh=320, pl=62, pr=14, pt=14, pb=28; svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const rows=R.rows, n=rows.length-1; const mx=Math.max(1,...rows.map(r=>r.bal),...realPts.map(r=>r.real),n0(p.meta)>0?n0(p.meta):0)*1.06;
+  const x=k=>pl+(W-pl-pr)*(n?k/n:0), y=v=>pt+(Hh-pt-pb)*(1-Math.max(0,v)/mx);
+  const path=f=>rows.map((r,j)=>(j?'L':'M')+x(r.k).toFixed(1)+','+y(f(r)).toFixed(1)).join('');
+  const area=f=>path(f)+`L${x(n)},${y(0)}L${x(0)},${y(0)}Z`;
+  let g=''; for(let t=0;t<=4;t++){ const v=mx/1.06*t/4, yy=y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--tx3)">${v>=1e6?(v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':v>=1e3?Math.round(v/1e3).toLocaleString('pt-BR')+' mil':Math.round(v)}</text>`; }
+  const step=Math.max(1,Math.ceil(n/12/12))*12; let xl='';
+  for(const r of rows) if(r.k%step===0||r.k===n) xl+=`<text x="${x(r.k)}" y="${Hh-8}" text-anchor="middle" font-size="10" fill="var(--tx3)">${r.k===0?ymBR(r.key):r.y}</text>`;
+  let meta=''; if(n0(p.meta)>0){ const yy=y(n0(p.meta)); meta=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="#7c3aed" stroke-dasharray="6 4"/><text x="${W-pr}" y="${yy-5}" text-anchor="end" font-size="10.5" font-weight="800" fill="#7c3aed">meta ${fmt(n0(p.meta))} (hoje)</text>`;
+    if(R.meta) meta+=`<circle cx="${x(R.meta.k)}" cy="${y(R.meta.hoje)}" r="5" fill="#7c3aed"/>`; }
+  const real=realPts.length?`<path d="${realPts.map((r,j)=>(j?'L':'M')+x(r.k).toFixed(1)+','+y(r.real).toFixed(1)).join('')}" fill="none" stroke="#ca8a04" stroke-width="2.5"/>`+realPts.map(r=>`<circle cx="${x(r.k)}" cy="${y(r.real)}" r="3.5" fill="#facc15" stroke="#a16207"/>`).join(''):'';
+  svg.innerHTML=`<defs><linearGradient id="sgJ" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a34a" stop-opacity=".55"/><stop offset="1" stop-color="#16a34a" stop-opacity=".12"/></linearGradient></defs>${g}
+    <path d="${area(r=>r.bal)}" fill="url(#sgJ)"/><path d="${area(r=>Math.min(r.inv,r.bal))}" fill="var(--tx3)" fill-opacity=".28"/>
+    <path d="${path(r=>r.bal)}" fill="none" stroke="#15803d" stroke-width="2.5"/><path d="${path(r=>r.inv)}" fill="none" stroke="var(--tx2)" stroke-width="1.5"/>
+    <path d="${path(r=>r.hoje)}" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>${meta}${real}${xl}
+    <line id="sGuide" x1="0" x2="0" y1="${pt}" y2="${Hh-pb}" stroke="var(--tx)" stroke-opacity=".35" style="display:none"/><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Hh-pt-pb}" fill="transparent" id="sHit"/>`;
+  $('sLeg').innerHTML=`<span><i style="background:#16a34a;opacity:.6"></i>Juros acumulados</span><span><i style="background:var(--tx3);opacity:.5"></i>Total investido</span><span><i style="background:#15803d"></i>Patrimônio bruto</span><span><i style="background:#2563eb"></i>Líquido em valores de hoje</span>${realPts.length?'<span><i style="background:#facc15"></i>Seu patrimônio real</span>':''}${n0(p.meta)>0?'<span><i style="background:#7c3aed"></i>Meta</span>':''}`;
+  const tip=$('sTip'), guide=svg.querySelector('#sGuide'), byK={}; realPts.forEach(r=>byK[r.k]=r.real);
+  const hit=svg.querySelector('#sHit');
+  hit.onmousemove=e=>{ const b=svg.getBoundingClientRect(), sx=(e.clientX-b.left)*W/b.width; const k=Math.max(0,Math.min(n,Math.round((sx-pl)/(W-pl-pr)*n))); const r=rows[k];
+    guide.setAttribute('x1',x(k)); guide.setAttribute('x2',x(k)); guide.style.display='';
+    tip.innerHTML=`<b>${ymBR(r.key)}</b> · mês ${k}<div class="r"><span>Aporte</span><span>${fmt(r.ap)}</span></div><div class="r"><span>Juros do mês</span><span>${fmt(r.juros)}</span></div><div class="r"><span>Investido</span><span>${fmt(r.inv)}</span></div><div class="r"><span>Patrimônio</span><b>${fmt(r.bal)}</b></div><div class="r"><span>Líquido hoje</span><span>${fmt(r.hoje)}</span></div>${byK[k]!=null?`<div class="r"><span>Real</span><b>${fmt(byK[k])}</b></div>`:''}`;
+    tip.style.display='block'; const px=(x(k)/W)*b.width; tip.style.left=Math.min(b.width-210,Math.max(0,px+14))+'px'; tip.style.top='18px'; };
+  hit.onmouseleave=()=>{ tip.style.display='none'; guide.style.display='none'; };
+}
+(function simWire(){
+  const re=()=>{ simRead(); renderSim(); };
+  ['sIni','sExM','sReal'].forEach(id=>$(id).addEventListener('change',re));
+  ['sV0','sAp','sReaj','sEx','sTx','sIr','sIpca','sMeta'].forEach(id=>{ $(id).addEventListener('input',()=>{ clearTimeout(simWire.t); simWire.t=setTimeout(re,250); }); $(id).addEventListener('change',re); $(id).addEventListener('blur',()=>{ const v=pNum($(id).value); if($(id).value!=='') $(id).value=fmtIn(v); }); });
+  $('sAnos').addEventListener('input',()=>{ $('sAnosR').value=$('sAnos').value; clearTimeout(simWire.t); simWire.t=setTimeout(re,250); });
+  $('sAnosR').addEventListener('input',()=>{ $('sAnos').value=$('sAnosR').value; re(); });
+  $('sAps').addEventListener('input',()=>{ clearTimeout(simWire.t); simWire.t=setTimeout(re,300); });
+  $('sAps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; b.closest('.sap').remove(); re(); });
+  $('sApAdd').onclick=()=>{ simRead(); INVSIM.p.aps.push({m:INVSIM.p.ini||ymNow(),v:0}); saveSim(); simAps(); const L=$('sAps').querySelectorAll('.sap .v'); L[L.length-1]?.focus(); };
+  $('sPull').onclick=()=>{ const box=$('sAssets'); if(box.style.display!=='none'){ box.style.display='none'; return; }
+    const m=DATA[cur]; const L=(m&&m.inv||[]).filter(a=>norm(a.n)&&n0(a.atual));
+    if(!L.length){ return toast('Nenhum investimento com saldo em '+(m?MES_NOME[m.m]+' '+m.y:'este mês')); }
+    box.innerHTML=`<div class="seg-l" style="padding:2px 6px 4px">${MES_NOME[m.m]} ${m.y} · marque o que entra</div>`+L.map((a,j)=>`<label class="sasset"><input type="checkbox" checked data-v="${n0(a.atual)}"><b title="${esc(a.n)}">${esc(a.n)}</b><span class="num">${fmt(a.atual)}</span></label>`).join('')+
+      `<div style="display:flex;gap:6px;padding:6px 4px 2px"><button class="btn primary" id="sUse" type="button" style="flex:1;justify-content:center;padding:7px"></button></div>`;
+    const upd=()=>{ const t=[...box.querySelectorAll('input[type=checkbox]:checked')].reduce((s,c)=>s+ +c.dataset.v,0); $('sUse').textContent='Usar '+fmt(t)+' como já investido'; $('sUse').dataset.t=t; };
+    box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=upd); upd(); box.style.display='';
+    $('sUse').onclick=()=>{ $('sV0').value=fmtIn(r2(+$('sUse').dataset.t)); $('sIni').value=ymKey(m.y,m.m); box.style.display='none'; re(); toast('✓ Ponto de partida: '+fmt(+$('sUse').dataset.t)+' em '+MES_NOME[m.m]+' '+m.y); }; };
+  $('sPullAp').onclick=()=>{ const H=simRealHist(); const ks=Object.keys(H).sort().slice(-6).filter(k=>H[k].ap);
+    if(!ks.length) return toast('Ainda não há aportes registrados nos investimentos');
+    const med=r2(ks.reduce((s,k)=>s+H[k].ap,0)/ks.length); $('sAp').value=fmtIn(med); re(); toast(`✓ Média dos aportes de ${ks.length} mês(es): ${fmt(med)}`); };
+  $('sScSave').onclick=async()=>{ simRead(); const nome=(prompt('Nome do cenário:',`${fmtIn(INVSIM.p.tx)}% · ${fmt(INVSIM.p.ap)}/mês · ${INVSIM.p.anos} anos`)||'').trim(); if(!nome) return;
+    const j=INVSIM.sc.findIndex(c=>c.nome===nome); const c={nome,p:JSON.parse(JSON.stringify(INVSIM.p))}; if(j>=0) INVSIM.sc[j]=c; else INVSIM.sc.push(c); saveSim(); renderSim(); toast('💾 Cenário “'+nome+'” salvo'); };
+})();
+window.addEventListener('resize',()=>{ if($('ovSim').classList.contains('on')) renderSim(); });
+
 function renderChart(){
   if(!DATA.length) return;
   const m=DATA[cur]; const ms=DATA.filter(d=>d.y===m.y);
@@ -3010,7 +3248,7 @@ function applyState(o,mt){
   if(DATA.length) takeSnap('antes de receber dados da nuvem');
   SUPPRESS=true;
   try{
-    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); }
+    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); }
     lsSet('cf_raw',JSON.stringify(RAW)); lsSet('cf_info',INFO); saveEdits(); saveTx(); saveCustom(); saveOrder();
   } finally { SUPPRESS=false; }
   lsSet('cf_mtime',String(mt)); lsSet('cf_synced',String(mt)); if(SESS) lsSet('cf_owner',SESS.uid);
@@ -3073,7 +3311,7 @@ const T0=Date.now(); window.addEventListener('storage',e=>{ if(e.key==='cf_mtime
 window.addEventListener('online',()=>{ if(SESS) sbPull(false); });
 setTimeout(()=>{ $('sbUrl').value=SB.url||''; $('sbKey').value=SB.key||''; if(SB_DEFAULT_URL&&SB_DEFAULT_KEY) document.querySelectorAll('.sbcfg').forEach(l=>l.style.display='none'); if(SESS){ $('sbEmail').value=SESS.email||''; sbPull(false); } paintSync(); },50);
 
-function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE,pdrule:PDRULE}; }
+function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE,pdrule:PDRULE,invsim:INVSIM}; }
 function backupFile(){
   const d=new Date(), nm=`controle_financeiro_backup_${d.toISOString().slice(0,10)}.json`;
   return new File([JSON.stringify(backupObj())],nm,{type:'application/json'});
@@ -3086,7 +3324,7 @@ $('bkFile').onchange=async e=>{
   try{
     const o=JSON.parse(await f.text()); if(o.app!=='controle-financeiro'||!o.raw) throw new Error('arquivo não é um backup do app');
     if(DATA.length && !confirm('Substituir os dados deste aparelho pelo backup de '+new Date(o.date).toLocaleString('pt-BR')+'?')) return;
-    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); }
+    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); }
     try{ localStorage.setItem('cf_raw',JSON.stringify(RAW)); localStorage.setItem('cf_info',INFO); }catch(_){} touched();
     saveEdits(); saveTx(); saveCustom();
     DATA=parseAll(RAW); ensureMonths(); consolidate(); fixCardPrev(); pickDefault(); closeOv('ovData'); render(); toast(`✓ Backup carregado · ${DATA.length} meses`);
