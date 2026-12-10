@@ -315,7 +315,7 @@ body.dark .schip.on{background:var(--y);color:#111}
 .aptcard .t em{font-style:normal;font-size:11px;color:var(--green);font-weight:900}
 .aptcard .big{font-size:20px;font-weight:900}.aptcard .big small{font-size:11px;color:var(--tx3);font-weight:700}
 .aptcard>small{font-size:11px;color:var(--tx3);font-weight:600}
-.aptg{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.aptg>*{min-width:0}
+.aptg{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}.aptg>*{min-width:0}
 .aptl{padding:14px;display:grid;gap:14px;position:sticky;top:0}
 .alist{display:grid;gap:6px}
 .areg{border:1px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);display:grid;gap:1px}
@@ -337,7 +337,10 @@ body.dark .schip.on{background:var(--y);color:#111}
 .atb{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--tx2);cursor:pointer;text-align:left}
 .atb:hover:not(:disabled){border-color:var(--yd);color:var(--tx)}.atb:disabled{opacity:.42;cursor:default}
 .abar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
-.achart{position:relative;padding:10px 12px 6px;margin-bottom:12px}.achart svg{width:100%;height:230px;display:block}
+.achart{position:relative;padding:10px 12px 6px}.achart svg{width:100%;height:380px;display:block}
+.atab{font-size:12px}.atab th{white-space:normal;line-height:1.15;vertical-align:bottom;padding:7px 6px;font-size:10px}.atab td{padding:6px 6px}
+.atab td.ri{background:rgba(21,128,61,.06)}.atab th.ri{color:var(--green)}
+#aTbl{max-height:max(440px,calc(100vh - 330px))}
 #aHero .shc b{font-size:16.5px}#aHero .shc.main b{font-size:19px}
 .atab tbody tr{cursor:default}
 .atab td.ed{cursor:text}.atab td.ed:hover{background:var(--ytint);box-shadow:inset 0 0 0 1px var(--yd)}
@@ -1127,18 +1130,21 @@ body.locked .more{display:none}
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">💰</div><div><h2>Plano de aportes</h2><p style="text-transform:none">estimado × real, mês a mês · é o que o simulador usa</p></div><button class="close" data-close="ovApt">✕</button></div>
   <div class="mbody"><div class="aptg">
     <div class="card aptl">
+      <button class="aptcard" id="aGrafCard" type="button" title="Abrir o gráfico estimado × real"></button>
       <div class="simsec"><h4>Aportes fixos</h4><div class="alist" id="aRegs"></div><div id="aRegF"></div><button class="saddb" id="aRegAdd" type="button">＋ Novo aporte fixo</button></div>
       <div class="simsec"><h4>Aportes específicos</h4><div class="alist" id="aAvs"></div><div id="aAvF"></div><button class="saddb" id="aAvAdd" type="button">＋ Aporte ou retirada específica</button></div>
       <div class="simsec"><h4>Ferramentas</h4><div class="atools" id="aTools"></div>
-        <label class="fhchk" style="margin:0"><input type="checkbox" id="aUsaReal"> usar o real na projeção principal (meses que já passaram)</label></div>
+        <label class="fhchk" style="margin:0"><input type="checkbox" id="aUsaReal"> usar o real na projeção principal (onde houver valor real)</label></div>
     </div>
     <div>
       <div class="shero" id="aHero"></div>
-      <div class="card achart"><svg id="aSvg"></svg><div class="stip" id="aTip"></div><div class="glegend" id="aLeg"></div></div>
-      <div class="abar"><div class="seg" id="aView"><button data-v="m">Mensal</button><button data-v="a">Anual</button></div><label class="fhchk" style="margin:0"><input type="checkbox" id="aSoAp"> só meses com aporte</label><span class="hint" style="margin:0">Clique em <b>Fixos</b> ou <b>Real</b> para digitar o valor daquele mês (vazio desfaz) · em <b>Específicos</b> para lançar um aporte avulso</span></div>
-      <div class="rtwrap" id="aTbl" style="max-height:600px"></div>
+      <div class="abar"><div class="seg" id="aView"><button data-v="m">Mensal</button><button data-v="a">Anual</button></div><label class="fhchk" style="margin:0"><input type="checkbox" id="aSoAp"> só meses com aporte</label><span class="hint" style="margin:0">Clique em <b>Fixos</b> ou <b>Real</b> para digitar o valor daquele mês (vazio desfaz) · em <b>Específicos</b> para lançar um aporte avulso · valores em R$</span></div>
+      <div class="rtwrap" id="aTbl"></div>
     </div>
   </div></div></div></div>
+<div class="ov" id="ovAptG" style="z-index:50"><div class="modal" style="width:min(1300px,100%)">
+  <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">📊</div><div><h2>Aportes: estimado × real</h2><p style="text-transform:none">passe o mouse para ver o mês · clique numa barra para ir até ele na tabela</p></div><button class="close" data-close="ovAptG">✕</button></div>
+  <div class="mbody"><div class="card achart"><svg id="aSvg"></svg><div class="stip" id="aTip"></div><div class="glegend" id="aLeg"></div></div></div></div></div>
 <div class="pdpop" id="pdPop"></div>
 <div class="catpop" id="catPop"><input id="cpQ" placeholder="Buscar ou criar categoria…" autocomplete="off"><div id="cpL"></div><div class="cpf"><button id="cpClr">✕ Sem categoria</button><button id="cpCfg">⚙ Gerenciar</button></div></div>
 <div class="ov" id="ovCats" style="z-index:57">
@@ -2462,7 +2468,7 @@ function simRun(p,H){ H=H||simRealHist();
   const [y0,m0]=(p.ini||ymNow()).split('-').map(Number), now=ymNow();
   const rows=[]; let bal=n0(p.v0), inv=n0(p.v0);
   for(let k=0;k<=n;k++){ const d=new Date(y0,m0-1+k,1), key=ymKey(d.getFullYear(),d.getMonth());
-    const pm=simPlanMes(p,key), rl=simRealMes(p,H,key); let ap=(p.usaReal&&rl&&key<=now)?rl.v:pm.est;
+    const pm=simPlanMes(p,key), rl=simRealMes(p,H,key); let ap=(p.usaReal&&rl)?rl.v:pm.est;
     const juros=k>0?bal*i:0; if(bal+juros+ap<0) ap=-(bal+juros);
     bal+=juros+ap; inv+=ap;
     const lucro=Math.max(0,bal-inv), liq=bal-lucro*ir, hoje=liq/Math.pow(1+inf,k/12);
@@ -2635,19 +2641,24 @@ function renderApt(){
     <div class="shc"><small>Média real (últ. 6 meses)</small><b class="num">${med?fmt(med):'—'}</b><span>dos investimentos do app</span></div>
     <div class="shc"><small>Saldo final planejado</small><b class="num">${fmt(RP.last.bal)}</b><span>só com o estimado</span></div>
     <div class="shc ${dS>=0?'gr':''}"><small>Saldo final c/ real</small><b class="num">${fmt(RR.last.bal)}</b><span>${Math.abs(dS)<1?'igual ao planejado':(dS>0?'+':'')+fmt(dS)+' vs. plano'}</span></div>`;
-  aptChart(rows,now);
+  { const nR=comReal.length+rows.filter(r=>r.key>now&&r.rl).length;
+    $('aGrafCard').innerHTML=`<span class="t">📊 Gráfico estimado × real <em>abrir ›</em></span><span class="big">${fmt(estP)} <small>estimado no prazo</small></span><small>${nR?`${nR} mês(es) com real · ${fmt(sum(rows.filter(r=>r.rl),r=>r.rl.v))} aportado de fato`:'nenhum mês com valor real ainda'}</small>`; }
+  if($('ovAptG').classList.contains('on')) aptChart(rows,now);
   // ---- tabela ----
   document.querySelectorAll('#aView button').forEach(b=>b.classList.toggle('on',b.dataset.v===APTV)); $('aSoAp').checked=APTSO;
-  const mu=t=>`<span class="mu">${t}</span>`, f0=v=>Math.abs(v)>0.004?fmt(v):mu('–'), dcls=v=>v>0.004?'pos':v<-0.004?'neg':'';
-  const head=`<thead><tr><th>${APTV==='a'?'Ano':'Mês'}</th><th>Fixos</th><th>Específicos</th><th>Estimado</th><th>Real</th><th>Real − est.</th><th>Investido (plano)</th><th>Investido (c/ real)</th><th>Saldo planejado</th><th>Saldo c/ real</th><th>Patrimônio no app</th></tr></thead>`;
+  const fv=v=>(+v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const mu=t=>`<span class="mu">${t}</span>`, f0=v=>Math.abs(v)>0.004?fv(v):mu('–'), dcls=v=>v>0.004?'pos':v<-0.004?'neg':'', sg=v=>(v>0.004?'+':'')+fv(v);
+  // investido real acumulado: valor inicial + só os aportes com valor real (até o último mês com real)
+  const invR=[]; let cr=n0(p.v0), lastR=-1; rows.forEach((r,j)=>{ if(r.rl){ cr+=r.rl.v; lastR=j; } invR[j]=cr; });
+  const head=`<thead><tr><th>${APTV==='a'?'Ano':'Mês'}</th><th>Fixos</th><th>Especí&shy;ficos</th><th>Estimado</th><th class="ri">Real</th><th>Real − estimado</th><th>Investido estimado</th><th class="ri">Investido real</th><th>Saldo estimado</th><th class="ri">Saldo com real</th><th>Patrimônio no app</th></tr></thead>`;
   const yrs=[]; rows.forEach((r,j)=>{ let g=yrs[yrs.length-1]; if(!g||g.y!==r.y){ g={y:r.y,L:[]}; yrs.push(g); } g.L.push(j); });
   const ysum=g=>{ const L=g.L.map(j=>rows[j]), R2=L.filter(r=>r.rl); return {fix:sum(L,r=>r.pm.fix),av:sum(L,r=>r.pm.av),est:sum(L,r=>r.pm.est),real:sum(R2,r=>r.rl.v),nR:R2.length,dif:sum(R2,r=>r.rl.v-r.pm.est),j:g.L[g.L.length-1]}; };
-  const tail=j=>{ const r=rows[j], x=RR.rows[j], h=H[r.key]; return `<td>${fmt(r.inv)}</td><td>${fmt(x.inv)}</td><td class="b">${fmt(r.bal)}</td><td class="b">${fmt(x.bal)}</td><td>${h?fmt(h.tot):''}</td>`; };
+  const tail=j=>{ const r=rows[j], x=RR.rows[j], h=H[r.key]; return `<td>${fv(r.inv)}</td><td class="ri">${j<=lastR?fv(invR[j]):''}</td><td class="b">${fv(r.bal)}</td><td class="b ri">${fv(x.bal)}</td><td>${h?fv(h.tot):''}</td>`; };
   let body='';
-  if(APTV==='a'){ for(const g of yrs){ const t=ysum(g); body+=`<tr class="${g.y===new Date().getFullYear()?'now':''}"><td><b>${g.y}</b> <small style="color:var(--tx3)">até ${SIMMES[rows[t.j].m]}</small></td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td class="b">${fmt(t.est)}</td><td>${t.nR?fmt(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?(t.dif>0?'+':'')+fmt(t.dif):''}</td>${tail(t.j)}</tr>`; } }
+  if(APTV==='a'){ for(const g of yrs){ const t=ysum(g); body+=`<tr class="${g.y===new Date().getFullYear()?'now':''}"><td><b>${g.y}</b> <small style="color:var(--tx3)">até ${SIMMES[rows[t.j].m]}</small></td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td class="b">${fv(t.est)}</td><td class="ri">${t.nR?fv(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?sg(t.dif):''}</td>${tail(t.j)}</tr>`; } }
   else for(const g of yrs){ const t=ysum(g);
     const L=g.L.filter(j=>!APTSO||Math.abs(rows[j].pm.est)>0.004||rows[j].rl); if(!L.length) continue;
-    body+=`<tr class="yh"><td>${g.y}</td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td>${fmt(t.est)}</td><td>${t.nR?fmt(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?(t.dif>0?'+':'')+fmt(t.dif):''}</td><td colspan="5"></td></tr>`;
+    body+=`<tr class="yh"><td>${g.y}</td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td>${fv(t.est)}</td><td class="ri">${t.nR?fv(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?sg(t.dif):''}</td><td colspan="5"></td></tr>`;
     for(const j of L){ const r=rows[j], pm=r.pm, rl=r.rl, k=r.key;
       const fixT=pm.aj?`Ajustado na tabela (o fixo daria ${fmt(pm.reg)}). Apague o valor para voltar ao fixo.`:'Clique para digitar outro valor só neste mês';
       const realT=rl?(rl.src==='man'?'Digitado por você — apague para voltar ao do app':'Vindo dos investimentos do app — clique para corrigir'):'Clique para informar o aporte real deste mês';
@@ -2655,13 +2666,13 @@ function renderApt(){
         <td class="ed" data-ed="fix" data-k="${k}" title="${fixT}">${f0(pm.fix)}${pm.aj?'<span class="atag aj">ajuste</span>':''}</td>
         <td class="ed" data-ed="av" data-k="${k}" title="Lançar aporte/retirada específica neste mês">${f0(pm.av)}</td>
         <td class="b">${f0(pm.est)}</td>
-        <td class="ed" data-ed="real" data-k="${k}" title="${realT}">${rl?fmt(rl.v)+`<span class="atag ${rl.src}">${rl.src==='man'?'digitado':'app'}</span>`:(k<=now?mu('sem registro'):'')}</td>
-        <td class="${rl?dcls(rl.v-pm.est):''}">${rl?(rl.v-pm.est>0.004?'+':'')+fmt(rl.v-pm.est):''}</td>${tail(j)}</tr>`; } }
+        <td class="ed ri" data-ed="real" data-k="${k}" title="${realT}">${rl?fv(rl.v)+`<span class="atag ${rl.src}">${rl.src==='man'?'dig.':'app'}</span>`:(k<=now?mu('sem registro'):'')}</td>
+        <td class="${rl?dcls(rl.v-pm.est):''}">${rl?sg(rl.v-pm.est):''}</td>${tail(j)}</tr>`; } }
   const T=sum(rows,r=>r.pm.est), TR=sum(rows.filter(r=>r.rl),r=>r.rl.v);
-  $('aTbl').innerHTML=`<table class="rtab atab">${head}<tbody>${body||'<tr><td colspan="11" style="text-align:center;color:var(--tx3);padding:18px">Nenhum mês com aporte.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td>${fmt(sum(rows,r=>r.pm.fix))}</td><td>${fmt(sum(rows,r=>r.pm.av))}</td><td>${fmt(T)}</td><td>${fmt(TR)}</td><td></td><td>${fmt(RP.last.inv)}</td><td>${fmt(RR.last.inv)}</td><td>${fmt(RP.last.bal)}</td><td>${fmt(RR.last.bal)}</td><td></td></tr></tfoot></table>`;
+  $('aTbl').innerHTML=`<table class="rtab atab">${head}<tbody>${body||'<tr><td colspan="11" style="text-align:center;color:var(--tx3);padding:18px">Nenhum mês com aporte.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td>${fv(sum(rows,r=>r.pm.fix))}</td><td>${fv(sum(rows,r=>r.pm.av))}</td><td>${fv(T)}</td><td class="ri">${fv(TR)}</td><td></td><td>${fv(RP.last.inv)}</td><td class="ri">${lastR>=0?fv(invR[lastR]):''}</td><td>${fv(RP.last.bal)}</td><td class="ri">${fv(RR.last.bal)}</td><td></td></tr></tfoot></table>`;
 }
 function aptChart(rows,now){
-  const svg=$('aSvg'), W=svg.clientWidth||900, Hh=230, pl=58, pr=10, pt=12, pb=26; svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const svg=$('aSvg'), W=svg.clientWidth||900, Hh=380, pl=58, pr=10, pt=12, pb=26; svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
   const vals=rows.flatMap(r=>[r.pm.est,r.rl?r.rl.v:0]); const mx=Math.max(1,...vals)*1.08, mn=Math.min(0,...vals)*1.08;
   const n=rows.length, bw=(W-pl-pr)/n, x=j=>pl+bw*j, y=v=>pt+(Hh-pt-pb)*(mx-v)/(mx-mn||1), y0=y(0);
   let g=''; for(let t=0;t<=4;t++){ const v=mn+(mx-mn)*t/4/1.0, yy=y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--tx3)">${Math.abs(v)>=1e3?(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v)}</text>`; }
@@ -2678,9 +2689,10 @@ function aptChart(rows,now){
     tip.style.display='block'; const px=((x(j)+bw/2)/W)*bb.width; tip.style.left=Math.min(bb.width-210,Math.max(0,px+12))+'px'; tip.style.top='14px'; };
   hit.onmouseleave=()=>{ tip.style.display='none'; };
   hit.onclick=e=>{ const bb=svg.getBoundingClientRect(), sx=(e.clientX-bb.left)*W/bb.width, j=Math.max(0,Math.min(n-1,Math.floor((sx-pl)/bw)));
-    if(APTV!=='m'){ APTV='m'; renderApt(); } const td=$('aTbl').querySelector(`td[data-ed="fix"][data-k="${rows[j].key}"]`); if(td){ td.scrollIntoView({block:'center',behavior:'smooth'}); td.parentElement.style.outline='2px solid var(--y)'; setTimeout(()=>td.parentElement.style.outline='',1600); } };
+    closeOv('ovAptG'); if(APTV!=='m'||APTSO){ APTV='m'; APTSO=false; renderApt(); } const td=$('aTbl').querySelector(`td[data-ed="fix"][data-k="${rows[j].key}"]`); if(td){ td.scrollIntoView({block:'center',behavior:'smooth'}); td.parentElement.style.outline='2px solid var(--y)'; setTimeout(()=>td.parentElement.style.outline='',1600); } };
 }
 (function aptWire(){
+  $('aGrafCard').onclick=()=>{ openOv('ovAptG'); setTimeout(renderApt,30); };
   $('aView').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; APTV=b.dataset.v; renderApt(); };
   $('aSoAp').onchange=()=>{ APTSO=$('aSoAp').checked; renderApt(); };
   $('aUsaReal').onchange=()=>aptMut(p=>{ p.usaReal=$('aUsaReal').checked; },$('aUsaReal').checked?'A projeção principal agora usa o real nos meses passados':'A projeção principal voltou a usar só o estimado');
