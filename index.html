@@ -309,6 +309,45 @@ body.dark .schip.on{background:var(--y);color:#111}
 .sreal b.pos{color:var(--green)}.sreal b.neg{color:var(--red)}
 .ssc{display:flex;gap:6px;flex-wrap:wrap}
 .ssc .schip{display:inline-flex;gap:6px;align-items:center}.ssc .schip em{font-style:normal;color:var(--red);font-weight:900}
+.aptcard{border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(21,128,61,.09),transparent 70%);padding:10px 12px;text-align:left;font:inherit;cursor:pointer;display:grid;gap:3px;color:var(--tx)}
+.aptcard:hover{border-color:var(--green);box-shadow:0 0 0 3px rgba(21,128,61,.12)}
+.aptcard .t{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:900}
+.aptcard .t em{font-style:normal;font-size:11px;color:var(--green);font-weight:900}
+.aptcard .big{font-size:20px;font-weight:900}.aptcard .big small{font-size:11px;color:var(--tx3);font-weight:700}
+.aptcard>small{font-size:11px;color:var(--tx3);font-weight:600}
+.aptg{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}.aptg>*{min-width:0}
+.aptl{padding:14px;display:grid;gap:14px;position:sticky;top:0}
+.alist{display:grid;gap:6px}
+.areg{border:1px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);display:grid;gap:1px}
+.areg.off{opacity:.5}.areg.edit{border-color:var(--yd);box-shadow:0 0 0 2px var(--ytint)}
+.areg .h{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:900;min-width:0}
+.areg .h b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.areg .h .v{font-weight:900;white-space:nowrap}.areg .h .v.neg{color:var(--red)}
+.areg small{font-size:11px;color:var(--tx3)}
+.aact{display:flex;gap:1px;flex:none}.aact button{border:0;background:transparent;cursor:pointer;font-size:13px;padding:2px 5px;border-radius:6px;color:var(--tx2)}
+.aact button:hover{background:var(--card2)}.aact button.del{color:var(--red)}
+.aform{border:1px solid var(--yd);border-radius:12px;padding:10px;display:grid;gap:7px;background:var(--ytint)}
+.aform .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.aform label{display:grid;gap:3px;font-size:11px;font-weight:800;color:var(--tx2)}
+.aform label small{font-weight:600;color:var(--tx3)}
+.aform input,.aform select{border:1px solid var(--line);border-radius:8px;background:var(--card);font:inherit;font-size:12.5px;font-weight:700;color:var(--tx);padding:6px 7px;min-width:0}
+.aform .prev{font-size:11.5px;color:var(--tx2);font-weight:600}
+.aform .btns{display:flex;gap:6px;justify-content:flex-end}
+.atools{display:grid;gap:5px}
+.atb{border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;font-weight:800;color:var(--tx2);cursor:pointer;text-align:left}
+.atb:hover:not(:disabled){border-color:var(--yd);color:var(--tx)}.atb:disabled{opacity:.42;cursor:default}
+.abar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 8px}
+.achart{position:relative;padding:10px 12px 6px;margin-bottom:12px}.achart svg{width:100%;height:230px;display:block}
+#aHero .shc b{font-size:16.5px}#aHero .shc.main b{font-size:19px}
+.atab tbody tr{cursor:default}
+.atab td.ed{cursor:text}.atab td.ed:hover{background:var(--ytint);box-shadow:inset 0 0 0 1px var(--yd)}
+.atab td.ed input{width:104px;border:1px solid var(--yd);border-radius:6px;padding:3px 5px;font:inherit;font-weight:800;text-align:right;background:var(--card);color:var(--tx)}
+.atab td.pos{color:var(--green)}.atab td.neg{color:var(--red)}.atab td .mu{color:var(--tx3);font-weight:500}
+.atab tr.yh td{background:var(--card2);font-weight:900;border-bottom:1px solid var(--line)}
+.atab tr.fut td{color:var(--tx2)}
+.atag{font-size:9px;font-weight:900;border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px;text-transform:uppercase}
+.atag.app{background:rgba(21,128,61,.13);color:var(--green)}.atag.man{background:rgba(202,138,4,.2);color:#a16207}.atag.aj{background:rgba(124,58,237,.13);color:#7c3aed}
+@media(max-width:1000px){.aptg{grid-template-columns:1fr}.aptl{position:static}}
 @media(max-width:1000px){.simg{grid-template-columns:1fr}.simp{position:static}.shero{grid-template-columns:repeat(2,minmax(0,1fr))}.ssens{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pcs{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;min-width:150px}
 .pcs small{font-size:10.5px;font-weight:800;text-transform:uppercase;color:var(--tx3)}.pcs b.num{font-size:16px;font-weight:900}.pcs span{font-size:11px;color:var(--tx3)}.pcs span b{color:var(--tx)}
@@ -1054,13 +1093,7 @@ body.locked .more{display:none}
         <div class="sassets" id="sAssets" style="display:none"></div>
       </div>
       <div class="simsec"><h4>Aportes</h4>
-        <label class="sf">Aporte mensal<span class="sinp"><span>R$</span><input id="sAp" inputmode="decimal"></span></label>
-        <button class="spull" id="sPullAp" type="button" style="font-size:11.5px">↧ Usar minha média real de aportes</button>
-        <label class="sf"><span>Reajuste do aporte<small>aumenta todo ano</small></span><span class="sinp"><input id="sReaj" inputmode="decimal"><span>% a.a.</span></span></label>
-        <label class="sf"><span>Aporte extra anual<small>ex.: 13º, PLR, bônus</small></span><span class="sinp"><span>R$</span><input id="sEx" inputmode="decimal"></span></label>
-        <label class="sf">no mês de<span class="sinp"><select id="sExM"></select></span></label>
-        <div class="saps" id="sAps"></div>
-        <button class="saddb" id="sApAdd" type="button">＋ Aporte ou retirada avulsa</button>
+        <button class="aptcard" id="sAptCard" type="button" title="Abrir o plano de aportes"></button>
       </div>
       <div class="simsec"><h4>Rentabilidade</h4>
         <label class="sf">Rendimento bruto<span class="sinp"><input id="sTx" inputmode="decimal"><span>% a.a.</span></span></label>
@@ -1088,6 +1121,22 @@ body.locked .more{display:none}
       <div class="ssens" id="sSens"></div>
       <div class="rtwrap" id="sTbl" style="max-height:420px"></div>
       <p class="hint" style="margin-top:8px">Simulação com juros compostos mensais (taxa anual convertida para mensal). O IR é estimado sobre o lucro total no resgate; “valores de hoje” descontam a inflação informada. É uma estimativa — rendimentos reais variam.</p>
+    </div>
+  </div></div></div></div>
+<div class="ov" id="ovApt" style="z-index:45"><div class="modal" style="width:min(1400px,100%)">
+  <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">💰</div><div><h2>Plano de aportes</h2><p style="text-transform:none">estimado × real, mês a mês · é o que o simulador usa</p></div><button class="close" data-close="ovApt">✕</button></div>
+  <div class="mbody"><div class="aptg">
+    <div class="card aptl">
+      <div class="simsec"><h4>Aportes fixos</h4><div class="alist" id="aRegs"></div><div id="aRegF"></div><button class="saddb" id="aRegAdd" type="button">＋ Novo aporte fixo</button></div>
+      <div class="simsec"><h4>Aportes específicos</h4><div class="alist" id="aAvs"></div><div id="aAvF"></div><button class="saddb" id="aAvAdd" type="button">＋ Aporte ou retirada específica</button></div>
+      <div class="simsec"><h4>Ferramentas</h4><div class="atools" id="aTools"></div>
+        <label class="fhchk" style="margin:0"><input type="checkbox" id="aUsaReal"> usar o real na projeção principal (meses que já passaram)</label></div>
+    </div>
+    <div>
+      <div class="shero" id="aHero"></div>
+      <div class="card achart"><svg id="aSvg"></svg><div class="stip" id="aTip"></div><div class="glegend" id="aLeg"></div></div>
+      <div class="abar"><div class="seg" id="aView"><button data-v="m">Mensal</button><button data-v="a">Anual</button></div><label class="fhchk" style="margin:0"><input type="checkbox" id="aSoAp"> só meses com aporte</label><span class="hint" style="margin:0">Clique em <b>Fixos</b> ou <b>Real</b> para digitar o valor daquele mês (vazio desfaz) · em <b>Específicos</b> para lançar um aporte avulso</span></div>
+      <div class="rtwrap" id="aTbl" style="max-height:600px"></div>
     </div>
   </div></div></div></div>
 <div class="pdpop" id="pdPop"></div>
@@ -2366,30 +2415,58 @@ document.querySelectorAll('.pcard').forEach(el=>el.onclick=()=>{ const p=el.data
 /* =================== SIMULADOR DE INVESTIMENTOS ===================
    Dados próprios (localStorage cf_invsim + backup.invsim). Campos só são ADICIONADOS;
    simNorm() completa qualquer versão antiga com valores padrão. */
-const SIM_DEF={v:1,ini:'',v0:0,ap:0,reaj:0,ex:0,exM:11,aps:[],tx:12,ir:17.5,ipca:4,anos:10,meta:0,real:true};
-function simNorm(o){ o=(o&&typeof o==='object')?o:{}; const p={...SIM_DEF,...(o.p||{})}; p.aps=Array.isArray(p.aps)?p.aps.filter(a=>a&&typeof a==='object').map(a=>({m:String(a.m||''),v:n0(a.v)})):[];
-  return {v:1,p,sc:Array.isArray(o.sc)?o.sc.filter(x=>x&&x.nome).map(x=>({nome:String(x.nome),p:{...SIM_DEF,...(x.p||{})}})):[]}; }
-let INVSIM=simNorm(null); try{ INVSIM=simNorm(JSON.parse(localStorage.getItem('cf_invsim')||'null')); }catch(e){}
-const saveSim=()=>{ try{ localStorage.setItem('cf_invsim',JSON.stringify(INVSIM)); }catch(e){} };
+const SIM_DEF={v:2,ini:'',v0:0,ap:0,reaj:0,ex:0,exM:11,aps:[],regras:null,ovr:{},reais:{},usaReal:false,tx:12,ir:17.5,ipca:4,anos:10,meta:0,real:true};
+/* MIGRAÇÃO v1 → v2 (dez/2026): "aporte mensal + reajuste + extra anual" viraram REGRAS de aportes fixos (p.regras),
+   e entraram p.ovr (ajuste do estimado por mês), p.reais (real digitado por mês) e p.usaReal.
+   Campos ap / reaj / ex / exM: OBSOLETOS desde v2 — mantidos intactos para compatibilidade; remoção prevista v5. */
+const simId=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const ymKey=(y,m)=>y+'-'+String(m+1).padStart(2,'0');
 const ymNow=()=>{ const d=new Date(); return ymKey(d.getFullYear(),d.getMonth()); };
+const ymAdd=(k,n)=>{ const [y,m]=k.split('-').map(Number); const d=new Date(y,m-1+n,1); return ymKey(d.getFullYear(),d.getMonth()); };
+const ymDiff=(a,b)=>{ const [y1,m1]=a.split('-').map(Number),[y2,m2]=b.split('-').map(Number); return (y2-y1)*12+(m2-m1); };
+const isYM=k=>/^\d{4}-\d{2}$/.test(String(k||''));
+const simNumMap=o=>{ const r={}; if(o&&typeof o==='object') for(const k in o) if(isYM(k)&&o[k]!==null&&o[k]!==''&&isFinite(+o[k])) r[k]=+o[k]; return r; };
+const SIMFREQ={1:'mensal',2:'bimestral',3:'trimestral',4:'quadrimestral',6:'semestral',12:'anual'};
+function simNormP(src){ const p={...SIM_DEF,...(src&&typeof src==='object'?src:{})};
+  p.aps=Array.isArray(p.aps)?p.aps.filter(a=>a&&typeof a==='object').map(a=>({id:String(a.id||simId()),m:String(a.m||''),v:n0(a.v),nome:String(a.nome||'')})):[];
+  if(!Array.isArray(p.regras)){ const ini=isYM(p.ini)?p.ini:ymNow(); p.regras=[];
+    if(n0(p.ap)) p.regras.push({id:simId(),nome:'Aporte mensal',v:n0(p.ap),cada:1,de:ymAdd(ini,1),ate:'',reaj:n0(p.reaj),on:true});
+    if(n0(p.ex)){ let k=ymAdd(ini,1); for(let t=0;t<12&&+k.slice(5)-1!==+p.exM;t++) k=ymAdd(k,1); p.regras.push({id:simId(),nome:'Aporte extra anual',v:n0(p.ex),cada:12,de:k,ate:'',reaj:0,on:true}); } }
+  p.regras=p.regras.filter(r=>r&&typeof r==='object').map(r=>({id:String(r.id||simId()),nome:String(r.nome||''),v:n0(r.v),cada:SIMFREQ[+r.cada]?+r.cada:1,de:isYM(r.de)?r.de:'',ate:isYM(r.ate)?r.ate:'',reaj:n0(r.reaj),on:r.on!==false}));
+  p.ovr=simNumMap(p.ovr); p.reais=simNumMap(p.reais); p.usaReal=!!p.usaReal; p.v=2; return p; }
+function simNorm(o){ o=(o&&typeof o==='object')?o:{};
+  return {v:2,p:simNormP(o.p),sc:Array.isArray(o.sc)?o.sc.filter(x=>x&&x.nome).map(x=>({nome:String(x.nome),p:simNormP(x.p)})):[]}; }
+let INVSIM=simNorm(null);
+try{ const raw=localStorage.getItem('cf_invsim'), o=JSON.parse(raw||'null');
+  if(o&&o.v!==2){ localStorage.setItem('cf_invsim_bak_v'+(o.v||1),raw); }            // backup antes de migrar
+  INVSIM=simNorm(o);
+  if(o&&o.v!==2){ localStorage.setItem('cf_invsim',JSON.stringify(INVSIM)); console.info('[simulador] dados migrados v'+(o.v||1)+' → v2 (backup em cf_invsim_bak_v'+(o.v||1)+')'); }
+}catch(e){ console.warn('[simulador] não foi possível ler cf_invsim',e); }
+const saveSim=()=>{ try{ localStorage.setItem('cf_invsim',JSON.stringify(INVSIM)); }catch(e){} };
 const pNum=t=>{ let x=String(t??'').trim().replace(/^R\$\s*/,''); if(/^-?\d{1,3}(\.\d{3})+$/.test(x)) x=x.replace(/\./g,''); const v=parseBR(x); return isFinite(v)?v:0; }; // 500.000 = quinhentos mil
+/* valor de uma regra fixa num mês (0 se não cai nesse mês) */
+function simRegVal(r,key){ if(!r.on||!r.de||key<r.de||(r.ate&&key>r.ate)) return 0; const d=ymDiff(r.de,key); if(d%r.cada) return 0; return n0(r.v)*Math.pow(1+n0(r.reaj)/100,Math.floor(d/12)); }
+/* estimado do mês: fixos (ou o ajuste digitado na tabela) + específicos */
+function simPlanMes(p,key){ let reg=0; for(const r of p.regras) reg+=simRegVal(r,key);
+  const aj=Object.prototype.hasOwnProperty.call(p.ovr,key), fix=aj?p.ovr[key]:reg; let av=0; for(const a of p.aps) if(a.m===key) av+=n0(a.v);
+  return {reg,aj,fix,av,est:fix+av}; }
+/* real do mês: digitado tem prioridade; senão vem dos investimentos do app */
+function simRealMes(p,H,key){ if(Object.prototype.hasOwnProperty.call(p.reais,key)) return {v:p.reais[key],src:'man'}; const h=H[key]; return h?{v:h.ap,src:'app'}:null; }
 /* histórico real: total investido e aportes líquidos por mês (só meses até hoje) */
 function simRealHist(){ const out={}, hoje=ymNow();
   for(const m of DATA){ const k=ymKey(m.y,m.m); if(k>hoje||!(m.inv||[]).length) continue;
     out[k]={tot:r2(m.inv.reduce((s,a)=>s+n0(a.atual),0)), ap:r2(m.inv.reduce((s,a)=>s+n0(a.ap)-n0(a.ret),0))}; }
   return out; }
-function simRun(p){
+function simRun(p,H){ H=H||simRealHist();
   const i=Math.pow(1+n0(p.tx)/100,1/12)-1, ir=n0(p.ir)/100, inf=n0(p.ipca)/100, n=Math.max(1,Math.min(600,Math.round(n0(p.anos)*12)));
-  const [y0,m0]=(p.ini||ymNow()).split('-').map(Number); const extra={}; for(const a of p.aps){ if(a.m) extra[a.m]=(extra[a.m]||0)+n0(a.v); }
+  const [y0,m0]=(p.ini||ymNow()).split('-').map(Number), now=ymNow();
   const rows=[]; let bal=n0(p.v0), inv=n0(p.v0);
   for(let k=0;k<=n;k++){ const d=new Date(y0,m0-1+k,1), key=ymKey(d.getFullYear(),d.getMonth());
-    let ap=0, juros=0;
-    if(k>0){ juros=bal*i; ap=n0(p.ap)*Math.pow(1+n0(p.reaj)/100,Math.floor((k-1)/12)); if(n0(p.ex)&&d.getMonth()===+p.exM) ap+=n0(p.ex); }
-    ap+=extra[key]||0; if(bal+juros+ap<0) ap=-(bal+juros);
+    const pm=simPlanMes(p,key), rl=simRealMes(p,H,key); let ap=(p.usaReal&&rl&&key<=now)?rl.v:pm.est;
+    const juros=k>0?bal*i:0; if(bal+juros+ap<0) ap=-(bal+juros);
     bal+=juros+ap; inv+=ap;
     const lucro=Math.max(0,bal-inv), liq=bal-lucro*ir, hoje=liq/Math.pow(1+inf,k/12);
-    rows.push({k,key,y:d.getFullYear(),m:d.getMonth(),ap,juros,bal,inv,liq,hoje}); }
+    rows.push({k,key,y:d.getFullYear(),m:d.getMonth(),ap,juros,bal,inv,liq,hoje,pm,rl}); }
   const last=rows[rows.length-1];
   const nLiqA=n0(p.tx)/100*(1-ir), realA=(1+nLiqA)/(1+inf)-1; const renda=last.hoje*(Math.pow(1+realA,1/12)-1);
   const meta=n0(p.meta)>0?rows.find(r=>r.hoje>=n0(p.meta)):null;
@@ -2397,19 +2474,16 @@ function simRun(p){
 }
 const SIMMES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const ymBR=k=>{ const [y,m]=k.split('-'); return SIMMES[+m-1]+'/'+y; };
-function simFill(){ const p=INVSIM.p; $('sIni').value=p.ini||ymNow(); $('sV0').value=fmtIn(n0(p.v0)); $('sAp').value=fmtIn(n0(p.ap)); $('sReaj').value=fmtIn(n0(p.reaj)); $('sEx').value=fmtIn(n0(p.ex));
-  $('sExM').innerHTML=MES_NOME.map((n,i)=>`<option value="${i}" ${+p.exM===i?'selected':''}>${n}</option>`).join('');
-  $('sTx').value=fmtIn(n0(p.tx)); $('sIr').value=fmtIn(n0(p.ir)); $('sIpca').value=fmtIn(n0(p.ipca)); $('sAnos').value=n0(p.anos); $('sAnosR').value=n0(p.anos); $('sMeta').value=n0(p.meta)?fmtIn(n0(p.meta)):''; $('sReal').checked=!!p.real;
-  simAps(); }
-function simAps(){ $('sAps').innerHTML=INVSIM.p.aps.map((a,j)=>`<div class="sap" data-j="${j}"><input type="month" class="m" value="${esc(a.m)}"><input class="v" inputmode="decimal" value="${fmtIn(n0(a.v))}" title="Use valor negativo para retirada"><button type="button" title="Remover">✕</button></div>`).join(''); }
+function simFill(){ const p=INVSIM.p; $('sIni').value=p.ini||ymNow(); $('sV0').value=fmtIn(n0(p.v0));
+  $('sTx').value=fmtIn(n0(p.tx)); $('sIr').value=fmtIn(n0(p.ir)); $('sIpca').value=fmtIn(n0(p.ipca)); $('sAnos').value=n0(p.anos); $('sAnosR').value=n0(p.anos); $('sMeta').value=n0(p.meta)?fmtIn(n0(p.meta)):''; $('sReal').checked=!!p.real; }
 function simRead(){ const p=INVSIM.p;
-  p.ini=$('sIni').value||ymNow(); p.v0=pNum($('sV0').value); p.ap=pNum($('sAp').value); p.reaj=pNum($('sReaj').value); p.ex=pNum($('sEx').value); p.exM=+$('sExM').value;
+  p.ini=$('sIni').value||ymNow(); p.v0=pNum($('sV0').value);
   p.tx=pNum($('sTx').value); p.ir=Math.min(100,Math.max(0,pNum($('sIr').value))); p.ipca=pNum($('sIpca').value); p.anos=Math.max(1,Math.min(50,Math.round(pNum($('sAnos').value)||1))); p.meta=pNum($('sMeta').value); p.real=$('sReal').checked;
-  p.aps=[...$('sAps').querySelectorAll('.sap')].map(r=>({m:r.querySelector('.m').value,v:pNum(r.querySelector('.v').value)}));
   saveSim(); }
 function openSim(){ simFill(); openOv('ovSim'); setTimeout(renderSim,30); }
 function renderSim(){
-  const p=INVSIM.p, R=simRun(p), L=R.last;
+  const p=INVSIM.p, H=simRealHist(), R=simRun(p,H), L=R.last;
+  simAptCard(R);
   // presets
   $('sTxC').innerHTML=[6,8,10,12,14,16].map(v=>`<button type="button" class="schip ${Math.abs(n0(p.tx)-v)<1e-9?'on':''}" data-v="${v}">${v}%</button>`).join('');
   $('sIrC').innerHTML=[[0,'isento'],[15,'15%'],[17.5,'17,5%'],[22.5,'22,5%']].map(([v,t])=>`<button type="button" class="schip ${Math.abs(n0(p.ir)-v)<1e-9?'on':''}" data-v="${v}">${t}</button>`).join('');
@@ -2419,7 +2493,7 @@ function renderSim(){
   $('sSc').innerHTML=INVSIM.sc.length?INVSIM.sc.map((c,j)=>`<span class="schip" data-j="${j}" title="Carregar este cenário">${esc(c.nome)} <em data-del="${j}" title="Excluir">✕</em></span>`).join(''):'<span class="hint" style="margin:0">Nenhum cenário salvo.</span>';
   $('sSc').querySelectorAll('.schip').forEach(b=>b.onclick=e=>{ const d=e.target.closest('[data-del]');
     if(d){ e.stopPropagation(); const c=INVSIM.sc[+d.dataset.del]; INVSIM.sc.splice(+d.dataset.del,1); saveSim(); renderSim(); return toast('Cenário “'+c.nome+'” excluído'); }
-    const c=INVSIM.sc[+b.dataset.j]; INVSIM.p={...SIM_DEF,...JSON.parse(JSON.stringify(c.p))}; saveSim(); simFill(); renderSim(); toast('Cenário “'+c.nome+'” carregado'); });
+    const c=INVSIM.sc[+b.dataset.j]; INVSIM.p=simNormP(JSON.parse(JSON.stringify(c.p))); saveSim(); simFill(); renderSim(); toast('Cenário “'+c.nome+'” carregado'); });
   // cartões de resultado
   const anos=n0(p.anos), juros=L.bal-L.inv, mult=L.inv>0?L.bal/L.inv:0;
   $('sHero').innerHTML=`
@@ -2432,14 +2506,14 @@ function renderSim(){
     <div class="shc"><small>Rendimento</small><b class="num">${(R.i*100).toLocaleString('pt-BR',{maximumFractionDigits:3})}% a.m.</b><span>${fmtIn(n0(p.tx))}% a.a. bruto</span></div>
     <div class="shc ${R.meta?'gr':''}"><small>Meta</small><b class="num">${n0(p.meta)>0?(R.meta?ymBR(R.meta.key):'não atinge'):'—'}</b><span>${n0(p.meta)>0?(R.meta?'em '+Math.floor(R.meta.k/12)+' ano(s) e '+(R.meta.k%12)+' mês(es)':'faltam '+fmt(n0(p.meta)-L.hoje)+' (hoje)'):'defina uma meta ao lado'}</span></div>`;
   // comparação com o real
-  const H=simRealHist(); const realPts=p.real?R.rows.filter(r=>H[r.key]).map(r=>({...r,real:H[r.key].tot})):[];
+  const realPts=p.real?R.rows.filter(r=>H[r.key]).map(r=>({...r,real:H[r.key].tot})):[];
   if(realPts.length){ const u=realPts[realPts.length-1], dif=u.real-u.bal;
     $('sRealBox').style.display=''; $('sRealBox').innerHTML=`<span>📍 <b>Real × planejado</b> em ${ymBR(u.key)}</span><span>real <b>${fmt(u.real)}</b></span><span>planejado <b>${fmt(u.bal)}</b></span><span>diferença <b class="${dif>=0?'pos':'neg'}">${dif>=0?'+':''}${fmt(dif)}</b> ${Math.abs(dif)<1?'— exatamente no plano':dif>0?'— à frente do plano 🎉':'— abaixo do plano'}</span>`; }
   else { $('sRealBox').style.display=p.real?'':'none'; $('sRealBox').innerHTML=p.real?'📍 Sem histórico real de investimentos dentro do período simulado (ajuste “Começar em” para um mês que já passou).':''; }
   // gráfico
   simChart(R,realPts,p);
   // sensibilidade
-  const deltas=[-4,-2,0,2,4].map(d=>Math.max(0,n0(p.tx)+d)); const vals=deltas.map(t=>simRun({...p,tx:t}).last.hoje); const mx=Math.max(1,...vals);
+  const deltas=[-4,-2,0,2,4].map(d=>Math.max(0,n0(p.tx)+d)); const vals=deltas.map(t=>simRun({...p,tx:t},H).last.hoje); const mx=Math.max(1,...vals);
   $('sSens').innerHTML=deltas.map((t,j)=>`<div class="ssv ${j===2?'on':''}" data-t="${t}"><small>${fmtIn(t)}% a.a.</small><b class="num">${fmt(vals[j])}</b><i style="width:${Math.max(4,vals[j]/mx*100)}%"></i></div>`).join('');
   $('sSens').querySelectorAll('.ssv').forEach(b=>b.onclick=()=>{ $('sTx').value=fmtIn(+b.dataset.t); simRead(); renderSim(); });
   // tabela ano a ano
@@ -2477,13 +2551,11 @@ function simChart(R,realPts,p){
 }
 (function simWire(){
   const re=()=>{ simRead(); renderSim(); };
-  ['sIni','sExM','sReal'].forEach(id=>$(id).addEventListener('change',re));
-  ['sV0','sAp','sReaj','sEx','sTx','sIr','sIpca','sMeta'].forEach(id=>{ $(id).addEventListener('input',()=>{ clearTimeout(simWire.t); simWire.t=setTimeout(re,250); }); $(id).addEventListener('change',re); $(id).addEventListener('blur',()=>{ const v=pNum($(id).value); if($(id).value!=='') $(id).value=fmtIn(v); }); });
+  ['sIni','sReal'].forEach(id=>$(id).addEventListener('change',re));
+  ['sV0','sTx','sIr','sIpca','sMeta'].forEach(id=>{ $(id).addEventListener('input',()=>{ clearTimeout(simWire.t); simWire.t=setTimeout(re,250); }); $(id).addEventListener('change',re); $(id).addEventListener('blur',()=>{ const v=pNum($(id).value); if($(id).value!=='') $(id).value=fmtIn(v); }); });
   $('sAnos').addEventListener('input',()=>{ $('sAnosR').value=$('sAnos').value; clearTimeout(simWire.t); simWire.t=setTimeout(re,250); });
   $('sAnosR').addEventListener('input',()=>{ $('sAnos').value=$('sAnosR').value; re(); });
-  $('sAps').addEventListener('input',()=>{ clearTimeout(simWire.t); simWire.t=setTimeout(re,300); });
-  $('sAps').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; b.closest('.sap').remove(); re(); });
-  $('sApAdd').onclick=()=>{ simRead(); INVSIM.p.aps.push({m:INVSIM.p.ini||ymNow(),v:0}); saveSim(); simAps(); const L=$('sAps').querySelectorAll('.sap .v'); L[L.length-1]?.focus(); };
+  $('sAptCard').onclick=openApt;
   $('sPull').onclick=()=>{ const box=$('sAssets'); if(box.style.display!=='none'){ box.style.display='none'; return; }
     const m=DATA[cur]; const L=(m&&m.inv||[]).filter(a=>norm(a.n)&&n0(a.atual));
     if(!L.length){ return toast('Nenhum investimento com saldo em '+(m?MES_NOME[m.m]+' '+m.y:'este mês')); }
@@ -2492,13 +2564,164 @@ function simChart(R,realPts,p){
     const upd=()=>{ const t=[...box.querySelectorAll('input[type=checkbox]:checked')].reduce((s,c)=>s+ +c.dataset.v,0); $('sUse').textContent='Usar '+fmt(t)+' como já investido'; $('sUse').dataset.t=t; };
     box.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=upd); upd(); box.style.display='';
     $('sUse').onclick=()=>{ $('sV0').value=fmtIn(r2(+$('sUse').dataset.t)); $('sIni').value=ymKey(m.y,m.m); box.style.display='none'; re(); toast('✓ Ponto de partida: '+fmt(+$('sUse').dataset.t)+' em '+MES_NOME[m.m]+' '+m.y); }; };
-  $('sPullAp').onclick=()=>{ const H=simRealHist(); const ks=Object.keys(H).sort().slice(-6).filter(k=>H[k].ap);
-    if(!ks.length) return toast('Ainda não há aportes registrados nos investimentos');
-    const med=r2(ks.reduce((s,k)=>s+H[k].ap,0)/ks.length); $('sAp').value=fmtIn(med); re(); toast(`✓ Média dos aportes de ${ks.length} mês(es): ${fmt(med)}`); };
-  $('sScSave').onclick=async()=>{ simRead(); const nome=(prompt('Nome do cenário:',`${fmtIn(INVSIM.p.tx)}% · ${fmt(INVSIM.p.ap)}/mês · ${INVSIM.p.anos} anos`)||'').trim(); if(!nome) return;
+  $('sScSave').onclick=async()=>{ simRead(); const nome=(prompt('Nome do cenário:',`${fmtIn(INVSIM.p.tx)}% · ${fmt(simPlanMes(INVSIM.p,ymAdd(INVSIM.p.ini||ymNow(),1)).est)}/mês · ${INVSIM.p.anos} anos`)||'').trim(); if(!nome) return;
     const j=INVSIM.sc.findIndex(c=>c.nome===nome); const c={nome,p:JSON.parse(JSON.stringify(INVSIM.p))}; if(j>=0) INVSIM.sc[j]=c; else INVSIM.sc.push(c); saveSim(); renderSim(); toast('💾 Cenário “'+nome+'” salvo'); };
 })();
-window.addEventListener('resize',()=>{ if($('ovSim').classList.contains('on')) renderSim(); });
+window.addEventListener('resize',()=>{ if($('ovSim').classList.contains('on')) renderSim(); if($('ovApt').classList.contains('on')) renderApt(); });
+/* =================== PLANO DE APORTES (estimado × real) =================== */
+let APTV='m', APTSO=false, ARF=null, AAF=null; const APTU=[];
+function aptMut(fn,msg){ const b=JSON.stringify(INVSIM.p); fn(INVSIM.p); if(JSON.stringify(INVSIM.p)!==b){ APTU.push(b); if(APTU.length>40) APTU.shift(); } saveSim(); renderApt(); renderSim(); if(msg) toast(msg); }
+const regTxt=r=>`${fmt(r.v)} · ${SIMFREQ[r.cada]} · ${r.de?ymBR(r.de):'?'} → ${r.ate?ymBR(r.ate):'sem fim'}${n0(r.reaj)?` · +${fmtIn(r.reaj)}% a.a.`:''}`;
+function simAptCard(R){ const p=INVSIM.p, now=ymNow(), nx=R.rows.find(r=>r.k>0&&r.key>now)||R.rows[1]||R.rows[0];
+  const tot=R.rows.reduce((s,r)=>s+r.pm.est,0), rr=R.rows.filter(r=>r.key<=now&&r.rl), real=rr.reduce((s,r)=>s+r.rl.v,0);
+  const nR=p.regras.filter(r=>r.on).length, nA=p.aps.length;
+  $('sAptCard').innerHTML=`<span class="t">💰 Plano de aportes <em>abrir tabela ›</em></span>
+    <span class="big">${fmt(nx.pm.fix)} <small>fixo em ${ymBR(nx.key)}${nx.pm.av?` + ${fmt(nx.pm.av)} específico`:''}</small></span>
+    <small>${nR||nA?`${nR} fixo(s) · ${nA} específico(s) · ${fmt(tot)} no prazo`:'Nenhum aporte cadastrado — clique para montar o plano'}</small>
+    ${rr.length?`<small>real até hoje <b style="color:var(--tx)">${fmt(real)}</b> em ${rr.length} mês(es)${p.usaReal?' · usando o real na projeção':''}</small>`:''}`; }
+function openApt(){ simRead(); ARF=null; AAF=null; openOv('ovApt'); setTimeout(renderApt,30); }
+function aptRange(){ const p=INVSIM.p, ini=p.ini||ymNow(), n=Math.max(1,Math.min(600,Math.round(n0(p.anos)*12))); return {ini,fim:ymAdd(ini,n),n}; }
+function regPrev(r){ const {ini,fim}=aptRange(); let c=0,t=0,first=''; for(let k=ini;k<=fim;k=ymAdd(k,1)){ const v=simRegVal({...r,on:true},k); if(v){ c++; t+=v; if(!first&&k>ymNow()) first=k; } } return {c,t,first}; }
+function aRegForm(){ const f=ARF; $('aRegAdd').style.display=f?'none':''; if(!f){ $('aRegF').innerHTML=''; return; }
+  $('aRegF').innerHTML=`<div class="aform"><b style="font-size:12px">${f.id?'✎ Editar aporte fixo':'＋ Novo aporte fixo'}</b>
+    <label>Descrição<input id="fNome" value="${esc(f.nome)}" placeholder="ex.: Aporte mensal, 13º salário, PLR"></label>
+    <div class="row2"><label>Valor (R$)<input id="fV" inputmode="decimal" value="${f.v?fmtIn(f.v):''}" placeholder="0,00"></label>
+      <label>Repetir<select id="fCada">${Object.entries(SIMFREQ).map(([k,t])=>`<option value="${k}" ${+k===+f.cada?'selected':''}>${t}</option>`).join('')}</select></label></div>
+    <div class="row2"><label>A partir de<input type="month" id="fDe" value="${esc(f.de)}"></label><label><span>Até <small>(vazio = sem fim)</small></span><input type="month" id="fAte" value="${esc(f.ate)}"></label></div>
+    <label>Reajuste anual do valor (% a.a.)<input id="fReaj" inputmode="decimal" value="${n0(f.reaj)?fmtIn(f.reaj):''}" placeholder="0"></label>
+    <div class="row2"><button class="schip" type="button" data-q="12">fim em 1 ano</button><button class="schip" type="button" data-q="60">fim em 5 anos</button></div>
+    <div class="prev" id="fPrev"></div>
+    <div class="btns"><button class="btn" type="button" data-a="cx">Cancelar</button><button class="btn primary" type="button" data-a="ok">${f.id?'Salvar':'Adicionar'}</button></div></div>`;
+  aRegPrev(); }
+function aRegRead(){ return {...ARF,nome:$('fNome').value.trim(),v:pNum($('fV').value),cada:+$('fCada').value,de:$('fDe').value,ate:$('fAte').value,reaj:pNum($('fReaj').value)}; }
+function aRegPrev(){ const r=aRegRead(); if(!r.de||!r.v){ $('fPrev').textContent='Informe valor e mês inicial.'; return; }
+  if(r.ate&&r.ate<r.de){ $('fPrev').innerHTML='<b style="color:var(--red)">“Até” é antes de “a partir de”.</b>'; return; }
+  const x=regPrev(r); $('fPrev').innerHTML=x.c?`➜ <b>${x.c}</b> aporte(s) dentro do prazo simulado, somando <b>${fmt(x.t)}</b>${x.first?` · próximo em ${ymBR(x.first)}`:''}`:'Nenhum aporte cai dentro do prazo simulado.'; }
+function aAvForm(){ const f=AAF; $('aAvAdd').style.display=f?'none':''; if(!f){ $('aAvF').innerHTML=''; return; }
+  $('aAvF').innerHTML=`<div class="aform"><b style="font-size:12px">${f.id?'✎ Editar aporte específico':'＋ Aporte ou retirada específica'}</b>
+    <div class="row2"><label>Mês<input type="month" id="gM" value="${esc(f.m)}"></label><label>Tipo<select id="gT"><option value="ap" ${f.v>=0?'selected':''}>Aporte</option><option value="ret" ${f.v<0?'selected':''}>Retirada</option></select></label></div>
+    <label>Descrição<input id="gN" value="${esc(f.nome)}" placeholder="ex.: venda do carro, bônus, reforma"></label>
+    <label>Valor (R$)<input id="gV" inputmode="decimal" value="${f.v?fmtIn(Math.abs(f.v)):''}" placeholder="0,00"></label>
+    <div class="btns"><button class="btn" type="button" data-a="cx">Cancelar</button><button class="btn primary" type="button" data-a="ok">${f.id?'Salvar':'Adicionar'}</button></div></div>`; }
+function renderApt(){
+  const p=INVSIM.p, H=simRealHist(), now=ymNow();
+  const RP=simRun({...p,usaReal:false},H), RR=simRun({...p,usaReal:true},H), rows=RP.rows, fim=RP.last.key;
+  // ---- listas ----
+  $('aRegs').innerHTML=p.regras.length?p.regras.map(r=>{ const x=regPrev(r); return `<div class="areg ${r.on?'':'off'} ${ARF&&ARF.id===r.id?'edit':''}" data-id="${r.id}"><div class="h"><input type="checkbox" data-a="on" ${r.on?'checked':''} title="Ativar / pausar"><b title="${esc(r.nome)}">${esc(r.nome||'Aporte fixo')}</b><span class="aact"><button data-a="ed" title="Editar">✎</button><button data-a="dup" title="Duplicar">⧉</button><button data-a="del" class="del" title="Excluir">✕</button></span></div><small>${regTxt(r)}</small><small>${r.on?`${x.c} aporte(s) no prazo · ${fmt(x.t)}`:'pausado — não entra na simulação'}</small></div>`; }).join(''):'<span class="hint" style="margin:0">Nenhum aporte fixo. Use ＋ para criar (ex.: R$ 700 todo mês a partir de jan/2027).</span>';
+  const avs=[...p.aps].sort((a,b)=>(a.m||'').localeCompare(b.m||''));
+  $('aAvs').innerHTML=avs.length?avs.map(a=>`<div class="areg ${AAF&&AAF.id===a.id?'edit':''}" data-id="${a.id}"><div class="h"><b title="${esc(a.nome)}">${a.m?ymBR(a.m):'sem mês'} · ${esc(a.nome||(a.v<0?'Retirada':'Aporte'))}</b><span class="v ${a.v<0?'neg':''}">${fmt(a.v)}</span><span class="aact"><button data-a="ed" title="Editar">✎</button><button data-a="del" class="del" title="Excluir">✕</button></span></div>${!a.m||a.m<(p.ini||now)||a.m>fim?'<small style="color:var(--red)">fora do prazo simulado</small>':''}</div>`).join(''):'<span class="hint" style="margin:0">Nenhum. Use para bônus, venda de bens, retiradas…</span>';
+  aRegForm(); aAvForm();
+  // ---- ferramentas ----
+  const ksM=Object.keys(H).filter(k=>k<=now).sort().slice(-6).filter(k=>H[k].ap), med=ksM.length?r2(ksM.reduce((s,k)=>s+H[k].ap,0)/ksM.length):0;
+  const past=rows.filter(r=>r.key<=now), comReal=past.filter(r=>r.rl), semReal=past.filter(r=>!r.rl);
+  const nEq=comReal.filter(r=>Math.abs(r.rl.v-r.pm.est)>0.004).length, nAj=Object.keys(p.ovr).length, nMan=Object.keys(p.reais).length;
+  $('aTools').innerHTML=`<button class="atb" type="button" data-t="med" ${med?'':'disabled'}>↧ Criar aporte fixo com minha média real${med?` (${fmt(med)})`:''}</button>
+    <button class="atb" type="button" data-t="eq" ${nEq?'':'disabled'}>⟲ Estimado = real nos meses que já passaram${nEq?` (${nEq})`:''}</button>
+    <button class="atb" type="button" data-t="cpy" ${semReal.length?'':'disabled'}>✓ Marcar como realizado o estimado dos meses sem registro${semReal.length?` (${semReal.length})`:''}</button>
+    <button class="atb" type="button" data-t="lov" ${nAj?'':'disabled'}>✕ Desfazer ajustes digitados na tabela${nAj?` (${nAj})`:''}</button>
+    <button class="atb" type="button" data-t="lre" ${nMan?'':'disabled'}>✕ Apagar reais digitados${nMan?` (${nMan})`:''}</button>
+    <button class="atb" type="button" data-t="und" ${APTU.length?'':'disabled'}>↶ Desfazer última alteração${APTU.length?` (${APTU.length})`:''}</button>`;
+  $('aUsaReal').checked=!!p.usaReal;
+  // ---- resumo ----
+  const sum=(L,f)=>L.reduce((s,r)=>s+f(r),0), estP=sum(rows,r=>r.pm.est), nAp=rows.filter(r=>Math.abs(r.pm.est)>0.004).length;
+  const estAte=sum(past,r=>r.pm.est), realAte=sum(comReal,r=>r.rl.v), estCmp=sum(comReal,r=>r.pm.est), dif=realAte-estCmp;
+  const prox=rows.find(r=>r.key>now&&Math.abs(r.pm.est)>0.004), dS=RR.last.bal-RP.last.bal;
+  $('aHero').innerHTML=`
+    <div class="shc main"><small>Estimado no prazo</small><b class="num">${fmt(estP)}</b><span>${nAp} aporte(s) · ${ymBR(rows[0].key)} a ${ymBR(fim)}</span></div>
+    <div class="shc"><small>Estimado até hoje</small><b class="num">${fmt(estAte)}</b><span>${past.length} mês(es) já passaram</span></div>
+    <div class="shc gr"><small>Real até hoje</small><b class="num">${fmt(realAte)}</b><span>${comReal.length} mês(es) com registro${semReal.length?` · ${semReal.length} sem`:''}</span></div>
+    <div class="shc"><small>Real − estimado</small><b class="num" style="color:${dif<-0.004?'var(--red)':'var(--green)'}">${dif>=0?'+':''}${fmt(dif)}</b><span>${comReal.length?(Math.abs(dif)<1?'exatamente no plano':dif>0?'à frente do plano 🎉':'abaixo do plano'):'sem meses com registro ainda'}</span></div>
+    <div class="shc"><small>Próximo aporte</small><b class="num">${prox?fmt(prox.pm.est):'—'}</b><span>${prox?ymBR(prox.key):'nada estimado à frente'}</span></div>
+    <div class="shc"><small>Média real (últ. 6 meses)</small><b class="num">${med?fmt(med):'—'}</b><span>dos investimentos do app</span></div>
+    <div class="shc"><small>Saldo final planejado</small><b class="num">${fmt(RP.last.bal)}</b><span>só com o estimado</span></div>
+    <div class="shc ${dS>=0?'gr':''}"><small>Saldo final c/ real</small><b class="num">${fmt(RR.last.bal)}</b><span>${Math.abs(dS)<1?'igual ao planejado':(dS>0?'+':'')+fmt(dS)+' vs. plano'}</span></div>`;
+  aptChart(rows,now);
+  // ---- tabela ----
+  document.querySelectorAll('#aView button').forEach(b=>b.classList.toggle('on',b.dataset.v===APTV)); $('aSoAp').checked=APTSO;
+  const mu=t=>`<span class="mu">${t}</span>`, f0=v=>Math.abs(v)>0.004?fmt(v):mu('–'), dcls=v=>v>0.004?'pos':v<-0.004?'neg':'';
+  const head=`<thead><tr><th>${APTV==='a'?'Ano':'Mês'}</th><th>Fixos</th><th>Específicos</th><th>Estimado</th><th>Real</th><th>Real − est.</th><th>Investido (plano)</th><th>Investido (c/ real)</th><th>Saldo planejado</th><th>Saldo c/ real</th><th>Patrimônio no app</th></tr></thead>`;
+  const yrs=[]; rows.forEach((r,j)=>{ let g=yrs[yrs.length-1]; if(!g||g.y!==r.y){ g={y:r.y,L:[]}; yrs.push(g); } g.L.push(j); });
+  const ysum=g=>{ const L=g.L.map(j=>rows[j]), R2=L.filter(r=>r.rl); return {fix:sum(L,r=>r.pm.fix),av:sum(L,r=>r.pm.av),est:sum(L,r=>r.pm.est),real:sum(R2,r=>r.rl.v),nR:R2.length,dif:sum(R2,r=>r.rl.v-r.pm.est),j:g.L[g.L.length-1]}; };
+  const tail=j=>{ const r=rows[j], x=RR.rows[j], h=H[r.key]; return `<td>${fmt(r.inv)}</td><td>${fmt(x.inv)}</td><td class="b">${fmt(r.bal)}</td><td class="b">${fmt(x.bal)}</td><td>${h?fmt(h.tot):''}</td>`; };
+  let body='';
+  if(APTV==='a'){ for(const g of yrs){ const t=ysum(g); body+=`<tr class="${g.y===new Date().getFullYear()?'now':''}"><td><b>${g.y}</b> <small style="color:var(--tx3)">até ${SIMMES[rows[t.j].m]}</small></td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td class="b">${fmt(t.est)}</td><td>${t.nR?fmt(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?(t.dif>0?'+':'')+fmt(t.dif):''}</td>${tail(t.j)}</tr>`; } }
+  else for(const g of yrs){ const t=ysum(g);
+    const L=g.L.filter(j=>!APTSO||Math.abs(rows[j].pm.est)>0.004||rows[j].rl); if(!L.length) continue;
+    body+=`<tr class="yh"><td>${g.y}</td><td>${f0(t.fix)}</td><td>${f0(t.av)}</td><td>${fmt(t.est)}</td><td>${t.nR?fmt(t.real):''}</td><td class="${t.nR?dcls(t.dif):''}">${t.nR?(t.dif>0?'+':'')+fmt(t.dif):''}</td><td colspan="5"></td></tr>`;
+    for(const j of L){ const r=rows[j], pm=r.pm, rl=r.rl, k=r.key;
+      const fixT=pm.aj?`Ajustado na tabela (o fixo daria ${fmt(pm.reg)}). Apague o valor para voltar ao fixo.`:'Clique para digitar outro valor só neste mês';
+      const realT=rl?(rl.src==='man'?'Digitado por você — apague para voltar ao do app':'Vindo dos investimentos do app — clique para corrigir'):'Clique para informar o aporte real deste mês';
+      body+=`<tr class="${k===now?'now':k>now?'fut':''}"><td>${SIMMES[r.m]}/${r.y}${r.k===0?' <small style="color:var(--tx3)">início</small>':''}</td>
+        <td class="ed" data-ed="fix" data-k="${k}" title="${fixT}">${f0(pm.fix)}${pm.aj?'<span class="atag aj">ajuste</span>':''}</td>
+        <td class="ed" data-ed="av" data-k="${k}" title="Lançar aporte/retirada específica neste mês">${f0(pm.av)}</td>
+        <td class="b">${f0(pm.est)}</td>
+        <td class="ed" data-ed="real" data-k="${k}" title="${realT}">${rl?fmt(rl.v)+`<span class="atag ${rl.src}">${rl.src==='man'?'digitado':'app'}</span>`:(k<=now?mu('sem registro'):'')}</td>
+        <td class="${rl?dcls(rl.v-pm.est):''}">${rl?(rl.v-pm.est>0.004?'+':'')+fmt(rl.v-pm.est):''}</td>${tail(j)}</tr>`; } }
+  const T=sum(rows,r=>r.pm.est), TR=sum(rows.filter(r=>r.rl),r=>r.rl.v);
+  $('aTbl').innerHTML=`<table class="rtab atab">${head}<tbody>${body||'<tr><td colspan="11" style="text-align:center;color:var(--tx3);padding:18px">Nenhum mês com aporte.</td></tr>'}</tbody><tfoot><tr><td>Total</td><td>${fmt(sum(rows,r=>r.pm.fix))}</td><td>${fmt(sum(rows,r=>r.pm.av))}</td><td>${fmt(T)}</td><td>${fmt(TR)}</td><td></td><td>${fmt(RP.last.inv)}</td><td>${fmt(RR.last.inv)}</td><td>${fmt(RP.last.bal)}</td><td>${fmt(RR.last.bal)}</td><td></td></tr></tfoot></table>`;
+}
+function aptChart(rows,now){
+  const svg=$('aSvg'), W=svg.clientWidth||900, Hh=230, pl=58, pr=10, pt=12, pb=26; svg.setAttribute('viewBox',`0 0 ${W} ${Hh}`);
+  const vals=rows.flatMap(r=>[r.pm.est,r.rl?r.rl.v:0]); const mx=Math.max(1,...vals)*1.08, mn=Math.min(0,...vals)*1.08;
+  const n=rows.length, bw=(W-pl-pr)/n, x=j=>pl+bw*j, y=v=>pt+(Hh-pt-pb)*(mx-v)/(mx-mn||1), y0=y(0);
+  let g=''; for(let t=0;t<=4;t++){ const v=mn+(mx-mn)*t/4/1.0, yy=y(v); g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${pl-6}" y="${yy+4}" text-anchor="end" font-size="10" fill="var(--tx3)">${Math.abs(v)>=1e3?(v/1e3).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil':Math.round(v)}</text>`; }
+  let b=''; rows.forEach((r,j)=>{ const e=r.pm.est, w=Math.max(1,bw*.78), xx=x(j)+(bw-w)/2;
+    if(Math.abs(e)>0.004) b+=`<rect x="${xx.toFixed(1)}" y="${Math.min(y(e),y0).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,Math.abs(y(e)-y0)).toFixed(1)}" rx="${Math.min(3,w/3)}" fill="${r.pm.av?'#ca8a04':'var(--tx3)'}" fill-opacity="${r.key>now?.3:.45}"/>`;
+    if(r.rl){ const v=r.rl.v, w2=Math.max(1,bw*.42), x2=x(j)+(bw-w2)/2; b+=`<rect x="${x2.toFixed(1)}" y="${Math.min(y(v),y0).toFixed(1)}" width="${w2.toFixed(1)}" height="${Math.max(1,Math.abs(y(v)-y0)).toFixed(1)}" rx="${Math.min(2,w2/3)}" fill="${v>=r.pm.est-0.004?'#16a34a':'#dc2626'}"/>`; } });
+  const ji=rows.findIndex(r=>r.key===now); const hj=ji>=0?`<line x1="${x(ji)+bw/2}" x2="${x(ji)+bw/2}" y1="${pt}" y2="${Hh-pb}" stroke="#ca8a04" stroke-dasharray="4 3"/><text x="${x(ji)+bw/2+4}" y="${pt+9}" font-size="10" font-weight="800" fill="#a16207">hoje</text>`:'';
+  let xl=''; rows.forEach((r,j)=>{ if(r.m===0||(j===0&&r.m<10)) xl+=`<text x="${x(j)+2}" y="${Hh-8}" font-size="10" fill="var(--tx3)">${j===0&&r.m!==0?ymBR(r.key):r.y}</text>`; });
+  svg.innerHTML=`${g}<line x1="${pl}" x2="${W-pr}" y1="${y0}" y2="${y0}" stroke="var(--tx3)"/>${b}${hj}${xl}<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${Hh-pt-pb}" fill="transparent" id="aHit"/>`;
+  $('aLeg').innerHTML=`<span><i style="background:var(--tx3);opacity:.6"></i>Estimado (fixos)</span><span><i style="background:#ca8a04;opacity:.6"></i>Estimado c/ específico</span><span><i style="background:#16a34a"></i>Real ≥ estimado</span><span><i style="background:#dc2626"></i>Real abaixo</span>`;
+  const tip=$('aTip'), hit=svg.querySelector('#aHit');
+  hit.onmousemove=e=>{ const bb=svg.getBoundingClientRect(), sx=(e.clientX-bb.left)*W/bb.width, j=Math.max(0,Math.min(n-1,Math.floor((sx-pl)/bw))), r=rows[j];
+    tip.innerHTML=`<b>${ymBR(r.key)}</b><div class="r"><span>Fixos</span><span>${fmt(r.pm.fix)}${r.pm.aj?' (ajuste)':''}</span></div><div class="r"><span>Específicos</span><span>${fmt(r.pm.av)}</span></div><div class="r"><span>Estimado</span><b>${fmt(r.pm.est)}</b></div>${r.rl?`<div class="r"><span>Real (${r.rl.src==='man'?'digitado':'app'})</span><b>${fmt(r.rl.v)}</b></div><div class="r"><span>Diferença</span><span>${fmt(r.rl.v-r.pm.est)}</span></div>`:''}`;
+    tip.style.display='block'; const px=((x(j)+bw/2)/W)*bb.width; tip.style.left=Math.min(bb.width-210,Math.max(0,px+12))+'px'; tip.style.top='14px'; };
+  hit.onmouseleave=()=>{ tip.style.display='none'; };
+  hit.onclick=e=>{ const bb=svg.getBoundingClientRect(), sx=(e.clientX-bb.left)*W/bb.width, j=Math.max(0,Math.min(n-1,Math.floor((sx-pl)/bw)));
+    if(APTV!=='m'){ APTV='m'; renderApt(); } const td=$('aTbl').querySelector(`td[data-ed="fix"][data-k="${rows[j].key}"]`); if(td){ td.scrollIntoView({block:'center',behavior:'smooth'}); td.parentElement.style.outline='2px solid var(--y)'; setTimeout(()=>td.parentElement.style.outline='',1600); } };
+}
+(function aptWire(){
+  $('aView').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; APTV=b.dataset.v; renderApt(); };
+  $('aSoAp').onchange=()=>{ APTSO=$('aSoAp').checked; renderApt(); };
+  $('aUsaReal').onchange=()=>aptMut(p=>{ p.usaReal=$('aUsaReal').checked; },$('aUsaReal').checked?'A projeção principal agora usa o real nos meses passados':'A projeção principal voltou a usar só o estimado');
+  $('aRegAdd').onclick=()=>{ const {ini}=aptRange(); ARF={id:null,nome:'',v:0,cada:1,de:ymAdd(ymNow()>ini?ymNow():ini,1),ate:'',reaj:0,on:true}; aRegForm(); $('fV').focus(); };
+  $('aAvAdd').onclick=()=>{ AAF={id:null,m:ymAdd(ymNow(),1),nome:'',v:0}; aAvForm(); $('gV').focus(); };
+  $('aRegs').onclick=e=>{ const el=e.target.closest('[data-a]'), card=e.target.closest('.areg'); if(!el||!card) return; const id=card.dataset.id, a=el.dataset.a;
+    const r=INVSIM.p.regras.find(x=>x.id===id); if(!r) return;
+    if(a==='on') return aptMut(p=>{ p.regras.find(x=>x.id===id).on=el.checked; },(el.checked?'▶ ':'⏸ ')+(r.nome||'Aporte fixo')+(el.checked?' ativado':' pausado'));
+    if(a==='ed'){ ARF={...r}; renderApt(); $('fV').focus(); return; }
+    if(a==='dup') return aptMut(p=>{ const j=p.regras.findIndex(x=>x.id===id); p.regras.splice(j+1,0,{...r,id:simId(),nome:(r.nome||'Aporte fixo')+' (cópia)'}); },'⧉ Aporte fixo duplicado');
+    if(a==='del'){ if(ARF&&ARF.id===id) ARF=null; return aptMut(p=>{ p.regras=p.regras.filter(x=>x.id!==id); },'🗑 “'+(r.nome||'Aporte fixo')+'” excluído — ↶ Desfazer nas ferramentas'); } };
+  $('aRegF').addEventListener('input',()=>aRegPrev());
+  $('aRegF').onclick=e=>{ const q=e.target.closest('[data-q]'); if(q){ const de=$('fDe').value||ymNow(); $('fAte').value=ymAdd(de,+q.dataset.q-1); aRegPrev(); return; }
+    const b=e.target.closest('[data-a]'); if(!b) return; if(b.dataset.a==='cx'){ ARF=null; renderApt(); return; }
+    const r=aRegRead(); if(!r.v) return toast('Informe o valor do aporte'); if(!r.de) return toast('Informe o mês inicial'); if(r.ate&&r.ate<r.de) return toast('“Até” não pode ser antes do início');
+    const novo=!r.id; ARF=null; aptMut(p=>{ if(novo) p.regras.push({...r,id:simId(),on:true}); else { const j=p.regras.findIndex(x=>x.id===r.id); if(j>=0) p.regras[j]={...p.regras[j],...r}; } },novo?'＋ Aporte fixo adicionado':'✓ Aporte fixo atualizado'); };
+  $('aAvs').onclick=e=>{ const el=e.target.closest('[data-a]'), card=e.target.closest('.areg'); if(!el||!card) return; const id=card.dataset.id, a=INVSIM.p.aps.find(x=>x.id===id); if(!a) return;
+    if(el.dataset.a==='ed'){ AAF={...a}; renderApt(); $('gV').focus(); return; }
+    if(el.dataset.a==='del'){ if(AAF&&AAF.id===id) AAF=null; aptMut(p=>{ p.aps=p.aps.filter(x=>x.id!==id); },'🗑 Aporte específico excluído — ↶ Desfazer nas ferramentas'); } };
+  $('aAvF').onclick=e=>{ const b=e.target.closest('[data-a]'); if(!b) return; if(b.dataset.a==='cx'){ AAF=null; renderApt(); return; }
+    const m=$('gM').value, v=Math.abs(pNum($('gV').value))*($('gT').value==='ret'?-1:1), nome=$('gN').value.trim(); if(!m) return toast('Informe o mês'); if(!v) return toast('Informe o valor');
+    const id=AAF.id; AAF=null; aptMut(p=>{ if(!id) p.aps.push({id:simId(),m,v,nome}); else { const j=p.aps.findIndex(x=>x.id===id); if(j>=0) p.aps[j]={...p.aps[j],m,v,nome}; } },id?'✓ Aporte específico atualizado':(v<0?'＋ Retirada':'＋ Aporte')+' em '+ymBR(m)+' adicionado'); };
+  $('aTools').onclick=e=>{ const b=e.target.closest('[data-t]'); if(!b||b.disabled) return; const t=b.dataset.t, H=simRealHist(), now=ymNow();
+    const rows=simRun({...INVSIM.p,usaReal:false},H).rows;
+    if(t==='med'){ const ks=Object.keys(H).filter(k=>k<=now).sort().slice(-6).filter(k=>H[k].ap); const med=r2(ks.reduce((s,k)=>s+H[k].ap,0)/ks.length);
+      ARF={id:null,nome:'Aporte mensal (média real)',v:med,cada:1,de:ymAdd(now,1),ate:'',reaj:0,on:true}; renderApt(); $('fV').focus(); return toast(`Média de ${ks.length} mês(es): ${fmt(med)} — confira e clique em Adicionar`); }
+    if(t==='eq') return aptMut(p=>{ for(const r of rows) if(r.key<=now&&r.rl&&Math.abs(r.rl.v-r.pm.est)>0.004) p.ovr[r.key]=r2(r.rl.v-r.pm.av); },'⟲ Estimado igualado ao real nos meses passados');
+    if(t==='cpy') return aptMut(p=>{ for(const r of rows) if(r.key<=now&&!r.rl) p.reais[r.key]=r2(r.pm.est); },'✓ Meses sem registro marcados como realizados pelo estimado');
+    if(t==='lov'){ if(!confirm('Desfazer todos os ajustes digitados na coluna Fixos? Os meses voltam a seguir os aportes fixos.')) return; return aptMut(p=>{ p.ovr={}; },'Ajustes removidos'); }
+    if(t==='lre'){ if(!confirm('Apagar os valores reais digitados? Onde houver dados dos investimentos do app, eles voltam a valer.')) return; return aptMut(p=>{ p.reais={}; },'Reais digitados apagados'); }
+    if(t==='und'){ const b0=APTU.pop(); if(!b0) return; INVSIM.p=simNormP(JSON.parse(b0)); ARF=null; AAF=null; saveSim(); simFill(); renderApt(); renderSim(); toast('↶ Alteração desfeita'); } };
+  $('aTbl').onclick=e=>{ const td=e.target.closest('td.ed'); if(!td||td.querySelector('input')) return; const k=td.dataset.k, t=td.dataset.ed;
+    if(t==='av'){ AAF={id:null,m:k,nome:'',v:0}; aAvForm(); $('gV').focus(); $('aAvF').scrollIntoView({block:'nearest',behavior:'smooth'}); return; }
+    const p=INVSIM.p, curV=t==='fix'?simPlanMes(p,k).fix:(simRealMes(p,simRealHist(),k)||{}).v;
+    td.innerHTML=`<input inputmode="decimal" value="${curV!=null?fmtIn(curV):''}" placeholder="vazio = ${t==='fix'?'fixo':'app'}">`; const inp=td.querySelector('input'); inp.focus(); inp.select();
+    let done=false; const fin=save=>{ if(done) return; done=true; if(!save) return renderApt(); const raw=inp.value.trim();
+      aptMut(p=>{ if(t==='fix'){ if(raw==='') delete p.ovr[k]; else { const v=pNum(raw); if(Math.abs(v-simPlanMes({...p,ovr:{}},k).reg)<0.005) delete p.ovr[k]; else p.ovr[k]=v; } }
+        else { if(raw==='') delete p.reais[k]; else p.reais[k]=pNum(raw); } }); };
+    inp.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); fin(true); } else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); fin(false); } };
+    inp.onblur=()=>fin(true); };
+})();
 
 function renderChart(){
   if(!DATA.length) return;
