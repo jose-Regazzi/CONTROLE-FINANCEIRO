@@ -350,6 +350,21 @@ body.dark .schip.on{background:var(--y);color:#111}
 .atab tr.fut td{color:var(--tx2)}
 .atag{font-size:9px;font-weight:900;border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px;text-transform:uppercase}
 .atag.app{background:rgba(21,128,61,.13);color:var(--green)}.atag.man{background:rgba(202,138,4,.2);color:#a16207}.atag.aj{background:rgba(124,58,237,.13);color:#7c3aed}
+.rbar{height:6px;border-radius:9px;background:var(--card2);overflow:hidden;margin:3px 0 1px}.rbar i{display:block;height:100%;background:var(--green);border-radius:9px}
+.rcit{cursor:pointer}.rcit:hover{border-color:var(--yd)}.rcit.sel{border-color:#111;box-shadow:0 0 0 1.5px #111}body.dark .rcit.sel{border-color:var(--y);box-shadow:0 0 0 1.5px var(--y)}
+.rcit .h>span:first-child{font-size:15px}
+.rst{display:inline-block;font-size:10px;font-weight:900;border-radius:6px;padding:2px 7px;white-space:nowrap;text-transform:uppercase;letter-spacing:.3px}
+.rst.pago{background:rgba(21,128,61,.14);color:var(--green)}.rst.atrasado{background:rgba(220,38,38,.13);color:var(--red)}
+.rst.parcial{background:rgba(202,138,4,.2);color:#a16207}.rst.aberto{background:var(--card2);color:var(--tx2)}.rst.breve{background:rgba(37,99,235,.12);color:#2563eb}
+.rbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 9px;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;color:var(--tx2);white-space:nowrap}
+.rbtn.ok{border-color:rgba(21,128,61,.45);color:var(--green)}.rbtn.ok:hover{background:rgba(21,128,61,.1)}.rbtn:hover{border-color:var(--yd)}
+.rnav{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:13px}.rnav button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:900;color:var(--tx)}
+.rtb td .sub{display:block;font-size:10.5px;color:var(--tx3);font-weight:600}
+.rtb tr.st-pago td{color:var(--tx2)}.rtb tr.st-atrasado td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+.rmx td{text-align:center;padding:5px 4px;font-size:11px}.rmx td.c{cursor:pointer;border-left:1px solid var(--line)}.rmx td.c:hover{outline:2px solid var(--yd);outline-offset:-2px}
+.rmx td.c b{display:block;font-size:11.5px}.rmx td.c small{font-size:10px;color:var(--tx3)}
+.rmx td.pago{background:rgba(21,128,61,.12)}.rmx td.atrasado{background:rgba(220,38,38,.12)}.rmx td.parcial{background:rgba(202,138,4,.16)}
+.rempty{padding:26px;text-align:center;color:var(--tx3);font-size:13px}
 @media(max-width:1000px){.aptg{grid-template-columns:1fr}.aptl{position:static}}
 @media(max-width:1000px){.simg{grid-template-columns:1fr}.simp{position:static}.shero{grid-template-columns:repeat(2,minmax(0,1fr))}.ssens{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .pcs{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;min-width:150px}
@@ -873,6 +888,7 @@ body.locked .more{display:none}
       <div class="card pcard" data-p="evo"><span class="pc-ic">📈</span><b>Evolução</b><small>entradas × despesas</small></div>
       <div class="card pcard" data-p="res"><span class="pc-ic">📋</span><b>Resumo</b><small>previsto mês a mês</small></div>
       <div class="card pcard" data-p="sim"><span class="pc-ic">🌱</span><b>Simulador</b><small>rendimento de investimentos</small></div>
+      <div class="card pcard" data-p="rcb"><span class="pc-ic">📥</span><b>Recebíveis</b><small id="rcbPc">lotes, aluguéis, parcelas</small></div>
     </div>
     <div class="card compc">
       <h3>🧭 Composição das despesas <span class="pill" id="compMode">realizado</span><button class="mini" id="catBtn" style="margin-left:8px">🏷️ Custos por categoria</button></h3>
@@ -1145,6 +1161,20 @@ body.locked .more{display:none}
 <div class="ov" id="ovAptG" style="z-index:50"><div class="modal" style="width:min(1300px,100%)">
   <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">📊</div><div><h2>Aportes: estimado × real</h2><p style="text-transform:none">passe o mouse para ver o mês · clique numa barra para ir até ele na tabela</p></div><button class="close" data-close="ovAptG">✕</button></div>
   <div class="mbody"><div class="card achart"><svg id="aSvg"></svg><div class="stip" id="aTip"></div><div class="glegend" id="aLeg"></div></div></div></div></div>
+<div class="ov" id="ovRcb" style="z-index:40"><div class="modal" style="width:min(1400px,100%)">
+  <div class="mhead"><div class="logo" style="width:40px;height:40px;font-size:18px">📥</div><div><h2>Recebíveis</h2><p style="text-transform:none">o que outras pessoas te devem · controle independente, não altera seus lançamentos</p></div><button class="close" data-close="ovRcb">✕</button></div>
+  <div class="mbody"><div class="aptg">
+    <div class="card aptl">
+      <div class="simsec"><h4>Meus recebíveis</h4><div class="alist" id="rList"></div><div id="rForm"></div><button class="saddb" id="rAdd" type="button">＋ Novo recebível</button></div>
+      <div class="simsec"><h4>Ferramentas</h4><div class="atools" id="rTools"></div>
+        <label class="fhchk" style="margin:0"><input type="checkbox" id="rOff"> mostrar recebíveis encerrados/pausados</label></div>
+    </div>
+    <div>
+      <div class="shero" id="rHero"></div>
+      <div class="abar"><div class="seg" id="rView"><button data-v="mes">Mês</button><button data-v="atr">Atrasados</button><button data-v="cron">Cronograma</button><button data-v="ano">Visão anual</button></div><span class="rnav" id="rNav"></span><span class="hint" style="margin:0" id="rHint"></span></div>
+      <div class="rtwrap" id="rBody" style="max-height:max(440px,calc(100vh - 330px))"></div>
+    </div>
+  </div></div></div></div>
 <div class="pdpop" id="pdPop"></div>
 <div class="catpop" id="catPop"><input id="cpQ" placeholder="Buscar ou criar categoria…" autocomplete="off"><div id="cpL"></div><div class="cpf"><button id="cpClr">✕ Sem categoria</button><button id="cpCfg">⚙ Gerenciar</button></div></div>
 <div class="ov" id="ovCats" style="z-index:57">
@@ -2416,6 +2446,7 @@ $('catBtn').onclick=()=>{ renderDonut(); openOv('ovCat'); };
 document.querySelectorAll('.pcard').forEach(el=>el.onclick=()=>{ const p=el.dataset.p; PYR=null;
   if(p==='evo'){ openOv('ovEvo'); setTimeout(renderChart,30); }
   else if(p==='sim'){ openSim(); }
+  else if(p==='rcb'){ openRec(); }
   else if(p==='cat'){ renderDonut(); openOv('ovCat'); }
   else { if(p==='parc'||p==='rec') PMODE=p; const id={graf:'ovGraf',res:'ovRes',parc:'ovParc',rec:'ovParc'}[p]; openOv(id); setTimeout(PANEL[id],30); } });
 /* =================== SIMULADOR DE INVESTIMENTOS ===================
@@ -2734,6 +2765,176 @@ function aptChart(rows,now){
     inp.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); fin(true); } else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); fin(false); } };
     inp.onblur=()=>fin(true); };
 })();
+
+/* =================== RECEBÍVEIS (controle independente) ===================
+   Dados próprios: localStorage cf_receb + backup.receb. Versão 1 (dez/2026).
+   Campos só são ADICIONADOS; recNorm() completa qualquer versão com valores padrão. Pagamentos ficam em item.pg[AAAA-MM]. */
+const REC_TIPOS={lote:['🏡','Lote / imóvel'],aluguel:['🏠','Aluguel'],veiculo:['🚗','Veículo'],emprestimo:['🤝','Empréstimo'],servico:['🧰','Serviço / contrato'],outro:['📄','Outro']};
+const REC_DEF={id:'',nome:'',dev:'',tipo:'outro',v:0,n:0,cada:1,ini:'',dia:10,fim:'',reaj:0,ent:0,obs:'',on:true,pg:{},ovr:{}};
+function recNormIt(x){ const r={...REC_DEF,...(x&&typeof x==='object'?x:{})};
+  r.id=String(r.id||simId()); r.nome=String(r.nome||''); r.dev=String(r.dev||''); r.tipo=REC_TIPOS[r.tipo]?r.tipo:'outro'; r.v=n0(r.v); r.n=Math.max(0,Math.round(n0(r.n)));
+  r.cada=SIMFREQ[+r.cada]?+r.cada:1; r.ini=isYM(r.ini)?r.ini:ymNow(); r.dia=Math.min(31,Math.max(1,Math.round(n0(r.dia))||10)); r.fim=isYM(r.fim)?r.fim:''; r.reaj=n0(r.reaj); r.ent=n0(r.ent); r.obs=String(r.obs||''); r.on=r.on!==false;
+  const pg={}; if(r.pg&&typeof r.pg==='object') for(const k in r.pg){ const q=r.pg[k]; if(isYM(k)&&q&&typeof q==='object'&&isFinite(+q.v)) pg[k]={v:+q.v,d:String(q.d||''),obs:String(q.obs||'')}; }
+  r.pg=pg; r.ovr=simNumMap(r.ovr); return r; }
+function recNorm(o){ o=(o&&typeof o==='object')?o:{}; return {v:1,itens:Array.isArray(o.itens)?o.itens.filter(x=>x&&typeof x==='object').map(recNormIt):[]}; }
+let RECEB=recNorm(null);
+try{ RECEB=recNorm(JSON.parse(localStorage.getItem('cf_receb')||'null')); }
+catch(e){ try{ localStorage.setItem('cf_receb_bak_erro',localStorage.getItem('cf_receb')||''); }catch(_){} console.warn('[recebíveis] não foi possível ler cf_receb (cópia em cf_receb_bak_erro)',e); }
+const saveRec=()=>{ try{ localStorage.setItem('cf_receb',JSON.stringify(RECEB)); }catch(e){} };
+const isoHoje=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const dBR=iso=>iso?iso.split('-').reverse().join('/'):'';
+const hoje0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
+let RV='mes', RM=ymNow(), RY=new Date().getFullYear(), RSEL=null, RFRM=null, ROFF=false; const RECU=[];
+const recHor=()=>{ let h=ymAdd(ymNow(),24); const a=RY+'-12'; if(a>h) h=a; if(RM>h) h=RM; return h; };
+/* parcelas de um recebível (contínuos vão até o horizonte) */
+function recParcs(r,hor){ hor=hor||recHor(); const out=[], t0=hoje0(), lim=r.n||100000;
+  for(let j=0;j<lim&&j<1200;j++){ const key=ymAdd(r.ini,j*r.cada); if(r.fim&&key>r.fim) break; if(!r.n&&key>hor) break;
+    const aj=Object.prototype.hasOwnProperty.call(r.ovr,key), prev=aj?r.ovr[key]:r2(r.v*Math.pow(1+r.reaj/100,Math.floor(j*r.cada/12)));
+    const pg=r.pg[key]||null, rec=pg?pg.v:0, [y,m]=key.split('-').map(Number), venc=new Date(y,m-1,Math.min(r.dia,new Date(y,m,0).getDate()));
+    const late=venc<t0, dias=Math.round((venc-t0)/864e5);
+    const st=(prev>0&&rec>=prev-0.005)||(prev<=0&&pg)?'pago':rec>0.004?'parcial':late?'atrasado':'aberto';
+    out.push({it:r,j:j+1,key,venc,prev,rec,pg,aj,st,late,dias}); }
+  return out; }
+function recResumo(r){ const ps=recParcs(r), pagas=ps.filter(p=>p.st==='pago').length, recebido=ps.reduce((s,p)=>s+p.rec,0)+r.ent;
+  const total=r.n?ps.reduce((s,p)=>s+p.prev,0)+r.ent:null, saldo=r.n?ps.reduce((s,p)=>s+Math.max(0,p.prev-p.rec),0):null;
+  const atr=ps.filter(p=>p.late&&p.st!=='pago'), prox=ps.find(p=>p.st!=='pago'&&!p.late), ult=ps[ps.length-1];
+  return {ps,pagas,recebido,total,saldo,atr,prox,ult,fim:r.n?(r.fim&&ult&&ult.key<ymAdd(r.ini,(r.n-1)*r.cada)?r.fim:ymAdd(r.ini,(r.n-1)*r.cada)):r.fim}; }
+const recAtivos=()=>RECEB.itens.filter(r=>r.on);
+function recStLbl(p){ if(p.st==='pago') return `<span class="rst pago">✓ recebido${p.pg&&p.pg.d?' '+dBR(p.pg.d).slice(0,5):''}</span>`;
+  if(p.st==='parcial') return `<span class="rst parcial">parcial${p.late?' · atrasado':''}</span>`;
+  if(p.st==='atrasado') return `<span class="rst atrasado">atrasado ${-p.dias}d</span>`;
+  return p.dias<=7?`<span class="rst breve">${p.dias===0?'vence hoje':'vence em '+p.dias+'d'}</span>`:'<span class="rst aberto">a vencer</span>'; }
+function recPc(){ const el=$('rcbPc'); if(!el) return; const all=recAtivos().flatMap(r=>recParcs(r)); const atr=all.filter(p=>p.late&&p.st!=='pago');
+  const mes=all.filter(p=>p.key===ymNow()); el.textContent=!RECEB.itens.length?'lotes, aluguéis, parcelas':atr.length?`⚠ ${atr.length} atrasado(s)`:`${fmt(mes.reduce((s,p)=>s+p.prev,0))} no mês`; }
+function recMut(fn,msg){ const b=JSON.stringify(RECEB); fn(); if(JSON.stringify(RECEB)!==b){ RECU.push(b); if(RECU.length>40) RECU.shift(); } saveRec(); renderRec(); recPc(); if(msg) toast(msg); }
+function openRec(){ RFRM=null; openOv('ovRcb'); setTimeout(renderRec,30); }
+const recIt=id=>RECEB.itens.find(r=>r.id===id);
+function recForm(){ const f=RFRM; $('rAdd').style.display=f?'none':''; if(!f){ $('rForm').innerHTML=''; return; }
+  $('rForm').innerHTML=`<div class="aform"><b style="font-size:12px">${f.id?'✎ Editar recebível':'＋ Novo recebível'}</b>
+    <div class="row2"><label>Tipo<select id="qT">${Object.entries(REC_TIPOS).map(([k,[i,t]])=>`<option value="${k}" ${k===f.tipo?'selected':''}>${i} ${t}</option>`).join('')}</select></label><label>Quem paga<input id="qD" value="${esc(f.dev)}" placeholder="comprador, inquilino…"></label></div>
+    <label>Descrição<input id="qN" value="${esc(f.nome)}" placeholder="ex.: Lote 12 Qd B, Aluguel sala 3, Venda do Gol"></label>
+    <div class="row2"><label>Valor da parcela (R$)<input id="qV" inputmode="decimal" value="${f.v?fmtIn(f.v):''}" placeholder="0,00"></label><label><span>Nº de parcelas <small>(vazio = contínuo)</small></span><input id="qQ" inputmode="numeric" value="${f.n||''}" placeholder="contínuo"></label></div>
+    <div class="row2"><label>1º vencimento<input type="month" id="qI" value="${esc(f.ini)}"></label><label>Dia do vencimento<input id="qDia" inputmode="numeric" value="${f.dia}"></label></div>
+    <div class="row2"><label>Repetir<select id="qC">${Object.entries(SIMFREQ).map(([k,t])=>`<option value="${k}" ${+k===f.cada?'selected':''}>${t}</option>`).join('')}</select></label><label><span>Reajuste anual <small>(% a.a.)</small></span><input id="qR" inputmode="decimal" value="${f.reaj?fmtIn(f.reaj):''}" placeholder="0"></label></div>
+    <div class="row2"><label><span>Termina em <small>(opcional)</small></span><input type="month" id="qF" value="${esc(f.fim)}"></label><label><span>Entrada recebida <small>(R$)</small></span><input id="qE" inputmode="decimal" value="${f.ent?fmtIn(f.ent):''}" placeholder="0,00"></label></div>
+    <label>Observações<input id="qO" value="${esc(f.obs)}" placeholder="contrato, índice de reajuste, contato…"></label>
+    ${f.id?'':'<label class="fhchk" style="margin:0"><input type="checkbox" id="qPast"> marcar como recebidas as parcelas já vencidas</label>'}
+    <div class="prev" id="qPrev"></div>
+    <div class="btns"><button class="btn" type="button" data-a="cx">Cancelar</button><button class="btn primary" type="button" data-a="ok">${f.id?'Salvar':'Adicionar'}</button></div></div>`;
+  recPrev(); }
+function recRead(){ const q=$('qQ').value.trim(); return {...RFRM,tipo:$('qT').value,dev:$('qD').value.trim(),nome:$('qN').value.trim(),v:pNum($('qV').value),n:q?Math.max(0,Math.round(pNum(q))):0,ini:$('qI').value,dia:Math.min(31,Math.max(1,Math.round(pNum($('qDia').value))||10)),cada:+$('qC').value,reaj:pNum($('qR').value),fim:$('qF').value,ent:pNum($('qE').value),obs:$('qO').value.trim()}; }
+function recPrev(){ const r=recRead(); if(!r.v||!r.ini){ $('qPrev').textContent='Informe valor e 1º vencimento.'; return; }
+  const x=recResumo(recNormIt({...r,pg:RFRM.pg||{},ovr:RFRM.ovr||{}}));
+  $('qPrev').innerHTML=r.n?`➜ <b>${x.ps.length}</b> parcela(s) · total <b>${fmt(x.total)}</b>${r.ent?` (com entrada)`:''} · última em <b>${x.ult?ymBR(x.ult.key):'—'}</b>`:`➜ contínuo: ${fmt(r.v)} ${SIMFREQ[r.cada]}${r.fim?` até ${ymBR(r.fim)}`:' sem data para acabar'}${r.reaj?` · reajuste ${fmtIn(r.reaj)}% a cada 12 meses`:''}`; }
+function renderRec(){
+  const now=ymNow(), t0=hoje0(), IT=RECEB.itens, AT=recAtivos(), R={}; for(const r of IT) R[r.id]=recResumo(r);
+  if(RSEL&&!recIt(RSEL)) RSEL=null;
+  // lista
+  const vis=IT.filter(r=>ROFF||r.on);
+  $('rList').innerHTML=vis.length?vis.map(r=>{ const x=R[r.id], [ic]=REC_TIPOS[r.tipo], pct=r.n?Math.round(x.pagas/x.ps.length*100):0;
+    return `<div class="areg rcit ${r.on?'':'off'} ${RSEL===r.id?'sel':''}" data-id="${r.id}" title="Clique para ver o cronograma"><div class="h"><span>${ic}</span><b title="${esc(r.nome)}">${esc(r.nome||REC_TIPOS[r.tipo][1])}</b><span class="aact"><button data-a="ed" title="Editar">✎</button><button data-a="dup" title="Duplicar">⧉</button><button data-a="on" title="${r.on?'Encerrar / pausar':'Reativar'}">${r.on?'⏸':'▶'}</button><button data-a="del" class="del" title="Excluir">✕</button></span></div>
+      <small>${r.dev?esc(r.dev)+' · ':''}${fmt(r.v)} ${SIMFREQ[r.cada]} · ${r.n?r.n+'x':'contínuo'} desde ${ymBR(r.ini)}</small>
+      ${r.n?`<div class="rbar"><i style="width:${pct}%"></i></div><small>${x.pagas}/${x.ps.length} recebidas · falta ${fmt(x.saldo)}${x.atr.length?` · <b style="color:var(--red)">${x.atr.length} atrasada(s)</b>`:''}</small>`
+        :`<small>recebido ${fmt(x.recebido)}${x.prox?` · próximo ${dBR(isoD(x.prox.venc))}`:''}${x.atr.length?` · <b style="color:var(--red)">${x.atr.length} atrasado(s)</b>`:''}</small>`}</div>`; }).join('')
+    :'<span class="hint" style="margin:0">Nenhum recebível. Use ＋ para cadastrar parcelas de lote, aluguel, venda de veículo, empréstimos…</span>';
+  recForm();
+  // resumo
+  const all=AT.flatMap(r=>R[r.id].ps), sum=(L,f)=>L.reduce((s,p)=>s+f(p),0);
+  const mes=all.filter(p=>p.key===now), atr=all.filter(p=>p.late&&p.st!=='pago'), d30=all.filter(p=>p.st!=='pago'&&!p.late&&p.dias<=30);
+  const y=String(new Date().getFullYear()), ano=all.filter(p=>p.key.startsWith(y));
+  const saldo=AT.filter(r=>r.n).reduce((s,r)=>s+R[r.id].saldo,0), cont=AT.filter(r=>!r.n&&(!r.fim||r.fim>=now)).reduce((s,r)=>s+r.v/r.cada,0);
+  $('rHero').innerHTML=`
+    <div class="shc main"><small>A receber em ${ymBR(now)}</small><b class="num">${fmt(sum(mes,p=>p.prev))}</b><span>${mes.length} parcela(s) · recebido ${fmt(sum(mes,p=>p.rec))}</span></div>
+    <div class="shc gr"><small>Recebido no mês</small><b class="num">${fmt(sum(mes,p=>p.rec))}</b><span>falta ${fmt(sum(mes,p=>Math.max(0,p.prev-p.rec)))}</span></div>
+    <div class="shc"><small>Atrasado</small><b class="num" style="color:${atr.length?'var(--red)':'inherit'}">${fmt(sum(atr,p=>p.prev-p.rec))}</b><span>${atr.length?atr.length+' parcela(s) em atraso':'nada em atraso 🎉'}</span></div>
+    <div class="shc"><small>Próximos 30 dias</small><b class="num">${fmt(sum(d30,p=>p.prev-p.rec))}</b><span>${d30.length} parcela(s)</span></div>
+    <div class="shc gr"><small>Recebido em ${y}</small><b class="num">${fmt(sum(ano,p=>p.rec))}</b><span>de ${fmt(sum(ano,p=>p.prev))} previstos</span></div>
+    <div class="shc"><small>Saldo a receber</small><b class="num">${fmt(saldo)}</b><span>dos parcelados (até a última parcela)</span></div>
+    <div class="shc"><small>Contínuos por mês</small><b class="num">${fmt(cont)}</b><span>aluguéis e contratos sem fim</span></div>
+    <div class="shc"><small>Recebíveis ativos</small><b class="num">${AT.length}</b><span>${IT.length-AT.length?`${IT.length-AT.length} encerrado(s)/pausado(s)`:'nenhum encerrado'}</span></div>`;
+  // ferramentas
+  const mesAb=mes.filter(p=>p.st!=='pago');
+  $('rTools').innerHTML=`<button class="atb" type="button" data-t="mes" ${RV==='mes'&&all.some(p=>p.key===RM&&p.st!=='pago')?'':'disabled'}>✓ Marcar todo ${ymBR(RM)} como recebido</button>
+    <button class="atb" type="button" data-t="atr" ${atr.length?'':'disabled'}>✓ Marcar todos os atrasados como recebidos${atr.length?` (${atr.length})`:''}</button>
+    <button class="atb" type="button" data-t="csv" ${IT.length?'':'disabled'}>⤓ Exportar planilha (CSV)</button>
+    <button class="atb" type="button" data-t="und" ${RECU.length?'':'disabled'}>↶ Desfazer última alteração${RECU.length?` (${RECU.length})`:''}</button>`;
+  $('rOff').checked=ROFF;
+  // corpo
+  document.querySelectorAll('#rView button').forEach(b=>b.classList.toggle('on',b.dataset.v===RV));
+  $('rNav').innerHTML=RV==='mes'?`<button data-n="-1">‹</button><span>${MES_NOME[+RM.slice(5)-1]} ${RM.slice(0,4)}</span><button data-n="1">›</button>${RM!==now?'<button data-n="0" title="Mês atual" style="width:auto;padding:0 8px">hoje</button>':''}`
+    :RV==='ano'?`<button data-n="-1">‹</button><span>${RY}</span><button data-n="1">›</button>`:'';
+  $('rHint').innerHTML=RV==='cron'?'Clique em <b>Previsto</b>, <b>Recebido</b> ou <b>Data</b> para editar':RV==='ano'?'Clique numa célula para abrir aquele mês':'Clique em <b>Recebido</b> para lançar um valor parcial ou diferente';
+  const B=$('rBody');
+  const row=(p,showK)=>{ const r=p.it, [ic]=REC_TIPOS[r.tipo];
+    return `<tr class="st-${p.st}"><td>${dBR(isoD(p.venc))}</td><td style="text-align:left;white-space:normal">${ic} <b>${esc(r.nome||REC_TIPOS[r.tipo][1])}</b><span class="sub">${r.dev?esc(r.dev)+' · ':''}${r.n?`parcela ${p.j}/${r.n}`:`${SIMFREQ[r.cada]} · nº ${p.j}`}</span></td>
+      <td>${fmt(p.prev)}</td><td class="ed" data-f="rec" data-id="${r.id}" data-k="${p.key}">${p.rec?fmt(p.rec):'<span class="mu">–</span>'}</td><td>${recStLbl(p)}</td>
+      <td>${p.st==='pago'?`<button class="rbtn" data-act="undo" data-id="${r.id}" data-k="${p.key}" title="Desmarcar">↶</button>`:`<button class="rbtn ok" data-act="pay" data-id="${r.id}" data-k="${p.key}">✓ Recebido</button>`}</td></tr>`; };
+  const tbl=(L,tit)=>L.length?`<table class="rtab atab rtb"><thead><tr><th>Vencimento</th><th style="text-align:left">Recebível</th><th>Previsto</th><th>Recebido</th><th>Situação</th><th></th></tr></thead><tbody>${L.map(p=>row(p)).join('')}</tbody>
+    <tfoot><tr><td>${L.length} parcela(s)</td><td></td><td>${fmt(sum(L,p=>p.prev))}</td><td>${fmt(sum(L,p=>p.rec))}</td><td colspan="2" style="text-align:left">falta ${fmt(sum(L,p=>Math.max(0,p.prev-p.rec)))}</td></tr></tfoot></table>`:`<div class="rempty">${tit}</div>`;
+  if(RV==='mes') B.innerHTML=tbl(all.filter(p=>p.key===RM).sort((a,b)=>a.venc-b.venc),IT.length?'Nenhuma parcela neste mês.':'Cadastre um recebível no painel ao lado para começar.');
+  else if(RV==='atr') B.innerHTML=tbl(atr.sort((a,b)=>a.venc-b.venc),'Nada em atraso 🎉');
+  else if(RV==='cron'){ const r=RSEL&&recIt(RSEL);
+    if(!r){ B.innerHTML='<div class="rempty">Clique num recebível da lista ao lado para ver o cronograma completo.</div>'; }
+    else { const x=R[r.id]; let rest=x.ps.reduce((s,p)=>s+Math.max(0,p.prev-p.rec),0);
+      B.innerHTML=`<div style="padding:8px 10px;font-size:12.5px"><b>${REC_TIPOS[r.tipo][0]} ${esc(r.nome||REC_TIPOS[r.tipo][1])}</b>${r.dev?' · '+esc(r.dev):''}${r.obs?` · <span class="mu">${esc(r.obs)}</span>`:''}${r.ent?` · entrada ${fmt(r.ent)}`:''}</div>
+      <table class="rtab atab rtb"><thead><tr><th>Nº</th><th>Vencimento</th><th>Previsto</th><th>Recebido</th><th>Data do recebimento</th><th>Situação</th><th>${r.n?'Saldo restante':'Acumulado recebido'}</th><th></th></tr></thead><tbody>${(()=>{ let acc=r.ent; return x.ps.map(p=>{ rest-=Math.max(0,p.prev-p.rec); acc+=p.rec;
+        return `<tr class="st-${p.st} ${p.key===now?'now':''}"><td>${p.j}${r.n?'/'+r.n:''}</td><td>${dBR(isoD(p.venc))}</td><td class="ed" data-f="prev" data-id="${r.id}" data-k="${p.key}">${fmt(p.prev)}${p.aj?'<span class="atag aj">ajuste</span>':''}</td>
+          <td class="ed" data-f="rec" data-id="${r.id}" data-k="${p.key}">${p.rec?fmt(p.rec):'<span class="mu">–</span>'}</td><td class="ed" data-f="d" data-id="${r.id}" data-k="${p.key}">${p.pg&&p.pg.d?dBR(p.pg.d):'<span class="mu">–</span>'}</td>
+          <td>${recStLbl(p)}</td><td>${r.n?fmt(Math.max(0,rest)):fmt(acc)}</td><td>${p.st==='pago'?`<button class="rbtn" data-act="undo" data-id="${r.id}" data-k="${p.key}">↶</button>`:`<button class="rbtn ok" data-act="pay" data-id="${r.id}" data-k="${p.key}">✓</button>`}</td></tr>`; }).join(''); })()}</tbody>
+        <tfoot><tr><td>${x.pagas}/${x.ps.length}</td><td></td><td>${fmt(sum(x.ps,p=>p.prev))}</td><td>${fmt(sum(x.ps,p=>p.rec))}</td><td colspan="4" style="text-align:left">${r.n?`total do contrato ${fmt(x.total)} · recebido ${fmt(x.recebido)} · falta ${fmt(x.saldo)}`:`recebido até agora ${fmt(x.recebido)} (mostrando até ${ymBR(recHor())})`}</td></tr></tfoot></table>`; } }
+  else { const ks=Array.from({length:12},(_,m)=>RY+'-'+String(m+1).padStart(2,'0'));
+    const lin=AT.filter(r=>R[r.id].ps.some(p=>p.key.startsWith(RY+'-')));
+    B.innerHTML=lin.length?`<table class="rtab rmx"><thead><tr><th style="text-align:left">Recebível</th>${SIMMES.map(m=>`<th style="text-align:center">${m}</th>`).join('')}<th>Total</th></tr></thead><tbody>${lin.map(r=>{ const by={}; for(const p of R[r.id].ps) by[p.key]=p; let tp=0,tr=0;
+      return `<tr><td style="text-align:left;white-space:nowrap">${REC_TIPOS[r.tipo][0]} <b>${esc(r.nome||REC_TIPOS[r.tipo][1])}</b></td>${ks.map(k=>{ const p=by[k]; if(!p) return '<td></td>'; tp+=p.prev; tr+=p.rec;
+        return `<td class="c ${p.st}" data-k="${k}" title="${esc(r.nome)} · ${ymBR(k)}: previsto ${fmt(p.prev)}, recebido ${fmt(p.rec)}"><b>${fmtIn(p.rec||p.prev).replace(/,00$/,'')}</b><small>${p.st==='pago'?'✓':p.st==='atrasado'?'atrasado':p.st==='parcial'?'parcial':''}</small></td>`; }).join('')}<td><b>${fmt(tr)}</b><span class="sub">de ${fmt(tp)}</span></td></tr>`; }).join('')}</tbody>
+      <tfoot><tr><td>Recebido / previsto</td>${ks.map(k=>{ const L=all.filter(p=>p.key===k); return `<td style="text-align:center"><b style="display:block">${fmtIn(sum(L,p=>p.rec)).replace(/,00$/,'')}</b><small style="color:var(--tx3)">${fmtIn(sum(L,p=>p.prev)).replace(/,00$/,'')}</small></td>`; }).join('')}<td>${fmt(sum(all.filter(p=>p.key.startsWith(RY+'-')),p=>p.rec))}</td></tr></tfoot></table>`
+      :`<div class="rempty">Nenhuma parcela em ${RY}.</div>`; }
+}
+(function recWire(){
+  $('rView').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; RV=b.dataset.v; renderRec(); };
+  $('rNav').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; const n=+b.dataset.n;
+    if(RV==='mes') RM=n?ymAdd(RM,n):ymNow(); else RY+=n; renderRec(); };
+  $('rOff').onchange=()=>{ ROFF=$('rOff').checked; renderRec(); };
+  $('rAdd').onclick=()=>{ RFRM={...REC_DEF,id:null,ini:ymAdd(ymNow(),1),pg:{},ovr:{}}; recForm(); $('qN').focus(); };
+  $('rList').onclick=e=>{ const card=e.target.closest('.rcit'); if(!card) return; const id=card.dataset.id, r=recIt(id), a=e.target.closest('[data-a]');
+    if(!a){ RSEL=id; RV='cron'; renderRec(); return; }
+    const nm=r.nome||REC_TIPOS[r.tipo][1];
+    if(a.dataset.a==='ed'){ RFRM=JSON.parse(JSON.stringify(r)); RSEL=id; renderRec(); $('qN').focus(); return; }
+    if(a.dataset.a==='dup') return recMut(()=>{ const j=RECEB.itens.indexOf(r); RECEB.itens.splice(j+1,0,recNormIt({...JSON.parse(JSON.stringify(r)),id:simId(),nome:nm+' (cópia)',pg:{}})); },'⧉ Duplicado (sem os recebimentos)');
+    if(a.dataset.a==='on') return recMut(()=>{ r.on=!r.on; },r.on?'⏸ '+nm+' encerrado/pausado':'▶ '+nm+' reativado');
+    if(a.dataset.a==='del'){ const np=Object.keys(r.pg).length; if(np&&!confirm(`Excluir “${nm}” e os ${np} recebimento(s) registrados? (dá para desfazer em Ferramentas)`)) return; if(RFRM&&RFRM.id===id) RFRM=null;
+      return recMut(()=>{ RECEB.itens=RECEB.itens.filter(x=>x.id!==id); },'🗑 '+nm+' excluído — ↶ Desfazer nas ferramentas'); } };
+  $('rForm').addEventListener('input',()=>recPrev());
+  $('rForm').onclick=e=>{ const b=e.target.closest('[data-a]'); if(!b) return; if(b.dataset.a==='cx'){ RFRM=null; renderRec(); return; }
+    const r=recRead(); if(!r.v) return toast('Informe o valor da parcela'); if(!r.ini) return toast('Informe o 1º vencimento'); if(r.fim&&r.fim<r.ini) return toast('“Termina em” é antes do 1º vencimento');
+    const past=$('qPast')&&$('qPast').checked, novo=!r.id; RFRM=null;
+    recMut(()=>{ if(novo){ const it=recNormIt({...r,id:simId(),on:true,pg:{},ovr:{}}); if(past) for(const p of recParcs(it)) if(p.late) it.pg[p.key]={v:p.prev,d:isoD(p.venc),obs:''}; RECEB.itens.push(it); RSEL=it.id; }
+      else { const j=RECEB.itens.findIndex(x=>x.id===r.id); if(j>=0) RECEB.itens[j]=recNormIt({...RECEB.itens[j],...r}); } },novo?'＋ Recebível cadastrado':'✓ Recebível atualizado'); };
+  $('rTools').onclick=e=>{ const b=e.target.closest('[data-t]'); if(!b||b.disabled) return; const t=b.dataset.t;
+    if(t==='mes'||t==='atr'){ const L=recAtivos().flatMap(r=>recParcs(r)).filter(p=>p.st!=='pago'&&(t==='mes'?p.key===RM:p.late)); if(!confirm(`Marcar ${L.length} parcela(s) como recebidas (${fmt(L.reduce((s,p)=>s+p.prev-p.rec,0))})?`)) return;
+      return recMut(()=>{ for(const p of L) p.it.pg[p.key]={v:p.prev,d:p.late?isoD(p.venc):isoHoje(),obs:''}; },'✓ '+L.length+' parcela(s) marcadas como recebidas'); }
+    if(t==='und'){ const b0=RECU.pop(); if(!b0) return; RECEB=recNorm(JSON.parse(b0)); RFRM=null; saveRec(); renderRec(); recPc(); return toast('↶ Alteração desfeita'); }
+    if(t==='csv'){ const L=[['Recebível','Tipo','Quem paga','Parcela','Vencimento','Previsto','Recebido','Data recebimento','Situação']];
+      for(const r of RECEB.itens) for(const p of recParcs(r)) L.push([r.nome,REC_TIPOS[r.tipo][1],r.dev,r.n?p.j+'/'+r.n:p.j,dBR(isoD(p.venc)),fmtIn(p.prev),fmtIn(p.rec),p.pg?dBR(p.pg.d):'',p.st]);
+      const csv='\ufeff'+L.map(l=>l.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n'); const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='recebiveis.csv'; a.click(); return; } };
+  $('rBody').onclick=e=>{ const act=e.target.closest('[data-act]');
+    if(act){ const r=recIt(act.dataset.id), k=act.dataset.k; const p=recParcs(r).find(x=>x.key===k); if(!p) return;
+      if(act.dataset.act==='pay') return recMut(()=>{ r.pg[k]={v:p.prev,d:isoHoje(),obs:''}; },'✓ '+(r.nome||'Parcela')+' · '+ymBR(k)+' recebido');
+      return recMut(()=>{ delete r.pg[k]; },'↶ Recebimento desmarcado'); }
+    const c=e.target.closest('td.c'); if(c){ RM=c.dataset.k; RV='mes'; renderRec(); return; }
+    const td=e.target.closest('td.ed'); if(!td||td.querySelector('input')) return; const r=recIt(td.dataset.id), k=td.dataset.k, f=td.dataset.f, p=recParcs(r).find(x=>x.key===k); if(!p) return;
+    const cur=f==='prev'?fmtIn(p.prev):f==='rec'?(p.rec?fmtIn(p.rec):''):(p.pg&&p.pg.d)||isoHoje();
+    td.innerHTML=f==='d'?`<input type="date" value="${cur}" style="width:140px">`:`<input inputmode="decimal" value="${cur}" placeholder="${f==='rec'?'vazio = não recebido':'vazio = padrão'}">`;
+    const inp=td.querySelector('input'); inp.focus(); if(inp.select) inp.select();
+    let done=false; const fin=save=>{ if(done) return; done=true; if(!save) return renderRec(); const raw=inp.value.trim();
+      recMut(()=>{ if(f==='prev'){ if(raw==='') delete r.ovr[k]; else r.ovr[k]=pNum(raw); }
+        else if(f==='rec'){ if(raw===''||!pNum(raw)) delete r.pg[k]; else r.pg[k]={v:pNum(raw),d:(r.pg[k]&&r.pg[k].d)||isoHoje(),obs:(r.pg[k]&&r.pg[k].obs)||''}; }
+        else { if(r.pg[k]) r.pg[k].d=raw; else if(raw) r.pg[k]={v:p.prev,d:raw,obs:''}; } }); };
+    inp.onkeydown=ev=>{ if(ev.key==='Enter'){ ev.preventDefault(); fin(true); } else if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); fin(false); } };
+    inp.onblur=()=>fin(true); };
+  recPc();
+})();
+window.addEventListener('resize',()=>{ if($('ovRcb').classList.contains('on')) renderRec(); });
 
 function renderChart(){
   if(!DATA.length) return;
@@ -3483,7 +3684,7 @@ function applyState(o,mt){
   if(DATA.length) takeSnap('antes de receber dados da nuvem');
   SUPPRESS=true;
   try{
-    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); }
+    RAW=o.raw||EMBED; INFO=o.info||INFO; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; if(o.cards) CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); } if(o.receb&&typeof o.receb==='object'){ RECEB=recNorm(o.receb); saveRec(); recPc(); }
     lsSet('cf_raw',JSON.stringify(RAW)); lsSet('cf_info',INFO); saveEdits(); saveTx(); saveCustom(); saveOrder();
   } finally { SUPPRESS=false; }
   lsSet('cf_mtime',String(mt)); lsSet('cf_synced',String(mt)); if(SESS) lsSet('cf_owner',SESS.uid);
@@ -3546,7 +3747,7 @@ const T0=Date.now(); window.addEventListener('storage',e=>{ if(e.key==='cf_mtime
 window.addEventListener('online',()=>{ if(SESS) sbPull(false); });
 setTimeout(()=>{ $('sbUrl').value=SB.url||''; $('sbKey').value=SB.key||''; if(SB_DEFAULT_URL&&SB_DEFAULT_KEY) document.querySelectorAll('.sbcfg').forEach(l=>l.style.display='none'); if(SESS){ $('sbEmail').value=SESS.email||''; sbPull(false); } paintSync(); },50);
 
-function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE,pdrule:PDRULE,invsim:INVSIM}; }
+function backupObj(){ return {app:'controle-financeiro',v:1,date:new Date().toISOString(),info:INFO,raw:RAW,edits:EDITS,tx:TXED,custom:CUSTOM,order:ORDER,cards:CARDCFG,cats:TCATS,catrule:CATRULE,pdrule:PDRULE,invsim:INVSIM,receb:RECEB}; }
 function backupFile(){
   const d=new Date(), nm=`controle_financeiro_backup_${d.toISOString().slice(0,10)}.json`;
   return new File([JSON.stringify(backupObj())],nm,{type:'application/json'});
@@ -3559,7 +3760,7 @@ $('bkFile').onchange=async e=>{
   try{
     const o=JSON.parse(await f.text()); if(o.app!=='controle-financeiro'||!o.raw) throw new Error('arquivo não é um backup do app');
     if(DATA.length && !confirm('Substituir os dados deste aparelho pelo backup de '+new Date(o.date).toLocaleString('pt-BR')+'?')) return;
-    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); }
+    RAW=o.raw; INFO=o.info||f.name; EDITS=o.edits||{}; TXED=o.tx||{}; CUSTOM=o.custom||{}; ORDER=o.order||{}; saveOrder(); if(o.cards){ CARDCFG=o.cards; lsSet('cf_cards',JSON.stringify(CARDCFG)); } if(Array.isArray(o.cats)){ TCATS=o.cats; lsSet('cf_cats',JSON.stringify(TCATS)); } if(o.catrule){ CATRULE=o.catrule; lsSet('cf_catrule',JSON.stringify(CATRULE)); } if(o.pdrule){ PDRULE=o.pdrule; savePdRule(); } if(o.invsim&&typeof o.invsim==='object'){ INVSIM=simNorm(o.invsim); saveSim(); } if(o.receb&&typeof o.receb==='object'){ RECEB=recNorm(o.receb); saveRec(); recPc(); }
     try{ localStorage.setItem('cf_raw',JSON.stringify(RAW)); localStorage.setItem('cf_info',INFO); }catch(_){} touched();
     saveEdits(); saveTx(); saveCustom();
     DATA=parseAll(RAW); ensureMonths(); consolidate(); fixCardPrev(); pickDefault(); closeOv('ovData'); render(); toast(`✓ Backup carregado · ${DATA.length} meses`);
